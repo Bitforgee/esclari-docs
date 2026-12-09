@@ -1,6 +1,6 @@
-# Documentação do Univag One (BitForge)
+# Documentação do Esclari (BitForge)
 
-Documentação do Projeto Extensionista Integrador IV, organizada como o template de projeto da PUC Minas (`ICEI-PUC-Minas-PMV-ADS/IntApplicationProject-Template`), com as correções pedidas pelo professor nas aulas. Os arquivos estão em Markdown; o documento final nas normas da ABNT será montado a partir deles, na estrutura do Apêndice D.5 do manual do PEI (tabela no fim desta página). O código-fonte fica em [`src/`](../src/README.md) e as apresentações em [`presentation/`](../presentation/README.md).
+Documentação do Projeto Extensionista Integrador IV, organizada como o template de projeto da PUC Minas (`ICEI-PUC-Minas-PMV-ADS/IntApplicationProject-Template`), com as correções pedidas pelo professor nas aulas. Os arquivos estão em Markdown; o documento final nas normas da ABNT será montado a partir deles, na estrutura do Apêndice D.5 do manual do PEI (tabela no fim desta página). O código do produto fica no repositório [Bitforgee/Esclari](https://github.com/Bitforgee/Esclari); o protótipo e as fontes dos diagramas, em [`src/`](../src/README.md); e as apresentações em [`presentation/`](../presentation/README.md).
 
 **Entrega atual:** [Relatório periódico 3 (RP3)](relatorios-periodicos/rp3.md).
 

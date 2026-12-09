@@ -27,7 +27,7 @@ Segundo o relatório de responsividade, a largura da página também foi medida 
 
 ## Resultados do back-end
 
-Os testes de integração do back-end foram executados em 16/10/2026, quando o projeto ficava na pasta `backend/` do repositório `One`. O Quadro 9.2 mostra os resultados.
+Os testes de integração do back-end foram executados em 16/10/2026, quando o projeto ficava na pasta `backend/` do repositório `One`. O Quadro 9.2 mostra os resultados. <!-- nome-antigo: histórico -->
 
 Quadro 9.2 — Resultados dos testes do back-end
 
@@ -41,6 +41,8 @@ Quadro 9.2 — Resultados dos testes do back-end
 Fonte: elaborado pelos autores (2026).
 
 Total: 4 testes, 4 aprovados, 0 com falha.
+
+Os casos CT-01 a CT-04 verificavam o esqueleto de API que ficava neste repositório. O esqueleto foi removido, e por isso o plano de testes de software não descreve mais esses casos.
 
 ## Defeito encontrado
 
@@ -62,7 +64,7 @@ Fonte: elaborado pelos autores (2026), com base no relatório de homologação d
 
 ## Reexecução após a reorganização
 
-Em 20/10/2026, a documentação, o back-end e o protótipo foram reunidos em um só repositório. Para confirmar que nada quebrou, as suítes foram executadas de novo a partir das novas pastas. As do protótipo rodaram em `src/prototipo/`, com o servidor estático ativo na porta 4178. Os testes do back-end rodaram com `dotnet test src/backend/One.slnx`. O Quadro 9.4 mostra os resultados.
+Em 20/10/2026, a documentação, o back-end e o protótipo foram reunidos em um só repositório. Para confirmar que nada quebrou, as suítes foram executadas de novo a partir das novas pastas. As do protótipo rodaram em `src/prototipo/`, com o servidor estático ativo na porta 4178. Os testes do back-end rodaram com `dotnet test src/backend/One.slnx`. O Quadro 9.4 mostra os resultados. <!-- nome-antigo: histórico -->
 
 Quadro 9.4 — Reexecução dos testes em 20/10/2026
 
@@ -74,7 +76,7 @@ Quadro 9.4 — Reexecução dos testes em 20/10/2026
 | Acessibilidade estrutural (protótipo) | `node tests/a11y-check.mjs` | 0 avisos estruturais | 0 |
 | Ponta a ponta por CDP (protótipo) | `node tests/e2e.mjs` | 20/20 verificações ok | 0 |
 | Regressão do defeito D1 (protótipo) | `node tests/reclassificar-closed.mjs` | 4/4 ok | 0 |
-| Integração (back-end) | `dotnet test src/backend/One.slnx` | 4 aprovados, 0 com falha | 0 |
+| Integração (back-end) | `dotnet test src/backend/One.slnx` | 4 aprovados, 0 com falha | 0 | <!-- nome-antigo: histórico -->
 
 Fonte: elaborado pelos autores (2026).
 

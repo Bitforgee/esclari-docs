@@ -3,8 +3,8 @@ skinparam shadowing false
 
 |Usuário|
 start
-:Entrar no One com e-mail e senha (RNF-15);
-|One (sistema)|
+:Entrar no Esclari com e-mail e senha (RNF-15);
+|Esclari (sistema)|
 :Conferir a senha e se a conta está ativa (RNF-14);
 if (Acesso válido?) then ([sim])
 else ([não])
@@ -15,7 +15,7 @@ endif
 if (Mais de um perfil?) then ([sim])
   |Usuário|
   :Escolher com qual perfil entrar (RNF-16);
-  |One (sistema)|
+  |Esclari (sistema)|
 else ([não])
 endif
 :Abrir a tela inicial do perfil (RNF-16);
@@ -26,13 +26,13 @@ note right
 end note
 |Aluno|
 :Abrir o assistente e escrever a dúvida (RF-01);
-|One (sistema)|
+|Esclari (sistema)|
 :Procurar um artigo publicado sobre a dúvida (RF-02);
 if (Há artigo publicado?) then ([sim])
   :Responder com o artigo e a versão usados (RF-06);
   |Aluno|
   :Responder se a dúvida foi resolvida (RF-03);
-  |One (sistema)|
+  |Esclari (sistema)|
   if (Isso resolveu?) then ([não])
   else ([sim])
     :Encerrar a conversa como resolvida (RF-05);
@@ -44,13 +44,13 @@ endif
 :Oferecer abrir um chamado (RF-04);
 |Aluno|
 :Aceitar ou recusar o chamado;
-|One (sistema)|
+|Esclari (sistema)|
 if (Aluno confirma o chamado?) then ([sim])
 else ([não])
   :Encerrar a conversa como recusada;
   stop
 endif
-:Criar o chamado com o contexto da conversa e o protocolo ONE-n (RF-07 a RF-10);
+:Criar o chamado com o contexto da conversa e o protocolo ESC-NNNNNN (RF-07 a RF-10);
 :Rotear pela categoria ou para o setor de triagem (RF-11, RF-12);
 |Atendente|
 repeat
@@ -67,7 +67,7 @@ if (Aluno confirma a resolução?) then ([não])
   detach
 else ([sim])
 endif
-|One (sistema)|
+|Esclari (sistema)|
 :Fechar o chamado e manter cada passo no histórico (RF-16, RF-23);
 note right
   Se o aluno não responder em 7 dias,

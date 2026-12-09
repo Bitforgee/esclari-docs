@@ -7,9 +7,11 @@ Este capítulo descreve como o grupo organiza o trabalho: o controle de versão,
 O grupo usa o Git e o GitHub. Até 20/10/2026, o projeto ficava em dois repositórios da conta `Bitforgee`:
 
 - `prototipo-v1-one`: documentação de requisitos, pesquisas, roadmap e o protótipo visual navegável;
-- `One`: esta documentação e o código do produto, com o front-end em React e a API REST em ASP.NET Core.
+- `One`: esta documentação e o código do produto, com o front-end em React e a API REST em ASP.NET Core. <!-- nome-antigo: histórico -->
 
-Em 20/10/2026, os dois foram reunidos neste repositório, organizado como o modelo de projeto integrador da PUC Minas: a documentação em `docs/`, o código em `src/` (`src/backend/`, `src/frontend/` e `src/prototipo/`) e as apresentações em `presentation/`. O histórico de commits do One foi preservado. O protótipo entrou na versão publicada (commit `e10c6d3` de `prototipo-v1-one`), e aquele repositório continua publicando o site do protótipo.
+Em 20/10/2026, os dois foram reunidos neste repositório, organizado como o modelo de projeto integrador da PUC Minas: a documentação em `docs/`, o código em `src/` e as apresentações em `presentation/`. O histórico de commits do repositório `One` foi preservado. O protótipo entrou na versão publicada (commit `e10c6d3` de `prototipo-v1-one`), e aquele repositório continua publicando o site do protótipo. <!-- nome-antigo: histórico -->
+
+Depois, o código do produto saiu deste repositório e hoje fica em [Bitforgee/Esclari](https://github.com/Bitforgee/Esclari).
 
 O Manual do PEI IV pede a entrega do software em mídia física e/ou em repositório público Git; o grupo usa o GitHub.
 
@@ -75,10 +77,10 @@ Quadro 3.3 — Fases do projeto
 
 | Fase | Nome | Objetivo | Critério de saída |
 | --- | --- | --- | --- |
-| 1 | Descoberta | Provar que o problema existe, com números, e obter os dados do piloto. | Responder, com evidência: quem é o primeiro usuário, quais as cinco principais demandas, como são resolvidas hoje e qual melhoria mensurável o One deve produzir sobre uma baseline medida. |
+| 1 | Descoberta | Provar que o problema existe, com números, e obter os dados do piloto. | Responder, com evidência: quem é o primeiro usuário, quais as cinco principais demandas, como são resolvidas hoje e qual melhoria mensurável o Esclari deve produzir sobre uma baseline medida. |
 | 2 | Validação | Testar o fluxo com usuários reais antes de escrever código, com um protótipo navegável. | Requisitos sem perguntas abertas e marcados como acordados; protótipo testado e ajustado. |
 | 3 | MVP | Fazer o fluxo completo funcionar de ponta a ponta (fatia vertical). | Critérios de aceite AC1 a AC9 passando; verificação do repositório passando. |
-| 4 | Piloto | Usar o One na Univag, com uma coordenação, um ou dois cursos (ADS), três setores, 10 a 30 artigos, dois a cinco atendentes e um grupo controlado de alunos. | Saber se o aluno preferiu o One, se a coordenação recebeu menos perguntas repetitivas e quais funções não foram usadas ou foram pedidas, com comparação antes e depois. |
+| 4 | Piloto | Usar o Esclari na Univag, com uma coordenação, um ou dois cursos (ADS), três setores, 10 a 30 artigos, dois a cinco atendentes e um grupo controlado de alunos. | Saber se o aluno preferiu o Esclari, se a coordenação recebeu menos perguntas repetitivas e quais funções não foram usadas ou foram pedidas, com comparação antes e depois. |
 | 5 | Validação de produto | Evoluir com base na evidência do piloto, uma melhoria por vez, e incluir mais cursos. | Não definido no roadmap. |
 | 6 | Integrações | Integrar com sistemas acadêmicos, Moodle, Portal do Aluno e ERP. | Não definido no roadmap. |
 | 7 | Produto comercial | Atender várias instituições. | Não definido no roadmap. |
@@ -121,15 +123,15 @@ Quadro 3.4 — Ferramentas
 | SDK do .NET 10 | Execução e testes da API em ASP.NET Core. |
 | Comunicação do grupo | [a preencher pelo grupo] |
 
-Fonte: elaborado pelos autores (2026), com base nos READMEs dos repositórios `prototipo-v1-one` e `One`.
+Fonte: elaborado pelos autores (2026), com base nos READMEs dos repositórios `prototipo-v1-one` e `One`. <!-- nome-antigo: histórico -->
 
 ## Cronograma
 
-O cronograma segue o calendário do PEI IV, do Apêndice F do Manual do PEI. Os prazos de agosto e setembro (grupos, pitch, pesquisa de mercado e PM Canvas) já passaram. O Quadro 3.5 mostra as próximas entregas e a fase do One ligada a cada uma.
+O cronograma segue o calendário do PEI IV, do Apêndice F do Manual do PEI. Os prazos de agosto e setembro (grupos, pitch, pesquisa de mercado e PM Canvas) já passaram. O Quadro 3.5 mostra as próximas entregas e a fase do Esclari ligada a cada uma.
 
 Quadro 3.5 — Cronograma do PEI IV
 
-| Data (2026) | Entrega do PEI | Fase do One |
+| Data (2026) | Entrega do PEI | Fase do Esclari |
 | --- | --- | --- |
 | 02/10 | Apresentar a pesquisa sobre a temática (5 min); entregar pesquisas e justificativas no AVA | 1 |
 | 06–08/10 | Desenvolver o protótipo inicial | 2 |

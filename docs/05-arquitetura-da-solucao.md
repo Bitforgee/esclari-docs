@@ -1,12 +1,12 @@
 # Arquitetura da solução
 
-Este capítulo mostra como o One é estruturado: a situação atual e a proposta, as camadas da solução, as classes do domínio, os modelos de dados, as tecnologias e a hospedagem.
+Este capítulo mostra como o Esclari é estruturado: a situação atual e a proposta, as camadas da solução, as classes do domínio, os modelos de dados, as tecnologias e a hospedagem.
 
 ## Arquitetura atual e proposta
 
 Hoje não existe um sistema de atendimento. Os alunos falam com a coordenação pelo WhatsApp, por e-mail e pelo AVA, e nada disso fica registrado. Não há triagem dos pedidos nem dados sobre o que os alunos mais perguntam. Na semana anterior à segunda entrevista, foram cerca de 256 mensagens: 171 pelo WhatsApp, 70 por e-mail e 15 pelo AVA. A coordenadora atende uma demanda do começo ao fim, e as outras esperam. O que mais toma tempo é encontrar os dados do aluno, como curso e semestre. A Figura 1.1, no capítulo de contexto, mostra esse processo atual.
 
-A arquitetura proposta coloca o One entre o aluno e os setores. O aluno faz a pergunta em uma aplicação web progressiva, e o assistente procura a resposta nos artigos publicados pela instituição. Se a resposta não resolver, a conversa vira um chamado registrado, que segue para o setor responsável já com a transcrição, o curso e o semestre do aluno. O atendente trata o chamado no mesmo sistema. Cada passo fica no histórico com autor, data e hora, e o administrador acompanha os indicadores.
+A arquitetura proposta coloca o Esclari entre o aluno e os setores. O aluno faz a pergunta em uma aplicação web progressiva, e o assistente procura a resposta nos artigos publicados pela instituição. Se a resposta não resolver, a conversa vira um chamado registrado, que segue para o setor responsável já com a transcrição, o curso e o semestre do aluno. O atendente trata o chamado no mesmo sistema. Cada passo fica no histórico com autor, data e hora, e o administrador acompanha os indicadores.
 
 A diferença é que hoje não há software no caminho: a mensagem vai de uma pessoa para outra e fica presa no canal em que chegou. Na proposta, todo pedido passa por um servidor e fica gravado em um banco de dados, e por isso pode ser roteado, acompanhado e medido. O atendimento pelo WhatsApp fica fora do produto mínimo viável, então os canais atuais continuam existindo durante o piloto. Como o professor observou em 06/10, a arquitetura proposta ainda pode mudar durante a execução do projeto.
 
@@ -36,17 +36,17 @@ Fonte: elaborado pelos autores (2026).
 
 Um exemplo mostra o caminho de uma pergunta. O aluno escreve no front-end, que envia a mensagem à API. A API confere o usuário e o perfil, lê os artigos publicados no PostgreSQL e consulta o provedor de IA. Depois, grava a mensagem e uma cópia da resposta exibida (RF-06) e devolve a resposta ao front-end em JSON. Se o aluno aceitar abrir um chamado, a API cria o chamado, define o setor pela regra de roteamento (RF-12) e registra o evento no histórico.
 
-Hoje o back-end tem só a base: o projeto `src/backend/One.Api` responde `Healthy` em `GET /health` e publica o documento OpenAPI em `/openapi/v1.json`, apenas no ambiente de desenvolvimento. O projeto `src/backend/One.Api.Tests` tem 4 testes automatizados. A pasta `src/frontend/` ainda não tem código, porque o grupo vai escolher entre TypeScript e JavaScript. O protótipo visual (capítulo 4, código em `src/prototipo/`) não segue esta arquitetura: ele roda só no navegador, com dados simulados no `localStorage`, sem back-end, sem IA e sem autenticação real.
+O código do produto (API e front-end) fica no repositório [Bitforgee/Esclari](https://github.com/Bitforgee/Esclari). O protótipo visual (capítulo 4, código em `src/prototipo/`) não segue esta arquitetura: ele roda só no navegador, com dados simulados no `localStorage`, sem back-end, sem IA e sem autenticação real.
 
 ## Diagramas de sequência
 
 Os diagramas de sequência mostram o caminho de uma requisição pelas camadas da Figura 5.1, do usuário até o banco de dados e os serviços externos, e de volta. Eles detalham a entrada no sistema e os casos de uso do fluxo principal. As mensagens descrevem cada passo, e não o nome dos *endpoints*, que ainda não foram definidos. Os blocos `alt` separam os caminhos alternativos e de exceção das especificações de casos de uso.
 
-A Figura 5.2 mostra a entrada no One. Ela não é um caso de uso, porque entrar no sistema não é um objetivo do usuário, mas mostra o momento em que o perfil passa a ser conhecido: o sistema só sabe se a pessoa é aluno, atendente ou administrador depois do login. A API lê a conta pelo e-mail e compara a senha com o *hash* guardado (RNF-15). Se o e-mail ou a senha não conferem (exceção E1) ou se a conta está inativa (exceção E2, RNF-14), o acesso é recusado. Com o acesso válido, a API identifica os perfis do usuário (RF-29). Quem tem um perfil vai direto para a tela inicial dele; quem tem mais de um escolhe com qual perfil entrar (RNF-16). Os demais diagramas começam depois desse passo, com o perfil já identificado.
+A Figura 5.2 mostra a entrada no Esclari. Ela não é um caso de uso, porque entrar no sistema não é um objetivo do usuário, mas mostra o momento em que o perfil passa a ser conhecido: o sistema só sabe se a pessoa é aluno, atendente ou administrador depois do login. A API lê a conta pelo e-mail e compara a senha com o *hash* guardado (RNF-15). Se o e-mail ou a senha não conferem (exceção E1) ou se a conta está inativa (exceção E2, RNF-14), o acesso é recusado. Com o acesso válido, a API identifica os perfis do usuário (RF-29). Quem tem um perfil vai direto para a tela inicial dele; quem tem mais de um escolhe com qual perfil entrar (RNF-16). Os demais diagramas começam depois desse passo, com o perfil já identificado.
 
-Figura 5.2 — Diagrama de sequência de Entrar no One
+Figura 5.2 — Diagrama de sequência de Entrar no Esclari
 
-![Diagrama de sequência da entrada no One, com o login e a identificação do perfil](diagramas/sequencia-login.png)
+![Diagrama de sequência da entrada no Esclari, com o login e a identificação do perfil](diagramas/sequencia-login.png)
 
 Fonte: elaborado pelos autores (2026).
 
@@ -138,8 +138,7 @@ Quadro 5.2 — Tecnologias utilizadas
 | Protótipo visual | Bootstrap 5.3.3 e Bootstrap Icons 1.11.3, em arquivos locais | Componentes e ícones; o protótipo funciona *offline*, sem CDN |
 | Testes do protótipo | Node.js (só a biblioteca padrão) e Google Chrome em modo *headless* | Testes unitários, de integração, de navegação, ponta a ponta, de console e de acessibilidade |
 | Front-end (planejado) | React, Vite e vite-plugin-pwa | SPA/PWA instalável, com manifesto e *service worker* (RNF-01); linguagem, TypeScript ou JavaScript: [a preencher pelo grupo] |
-| Back-end | ASP.NET Core Web API, C# e .NET 10 | API REST; hoje só `GET /health` e o documento OpenAPI |
-| Testes do back-end | xUnit e Microsoft.AspNetCore.Mvc.Testing | 4 testes automatizados da API |
+| Back-end | ASP.NET Core Web API, C# e .NET 10 | API REST; o código fica no repositório [Bitforgee/Esclari](https://github.com/Bitforgee/Esclari) |
 | Autenticação (proposta) | ASP.NET Core Identity | Contas de usuário e senhas armazenadas como *hash* (RNF-15) |
 | Banco de dados (planejado) | PostgreSQL | Persistência dos dados do modelo lógico |
 | Serviço externo | Provedor de IA: [a preencher pelo grupo] | Interpretar a pergunta do aluno a partir dos artigos publicados (RNF-03) |
@@ -150,12 +149,12 @@ Quadro 5.2 — Tecnologias utilizadas
 
 Fonte: elaborado pelos autores (2026).
 
-A escolha do ASP.NET Core se apoia na seção 2.1.4 do Manual do PEI, que aceita outras tecnologias além de PHP, Java e Node.js (UNIVAG, 2026). O PostgreSQL é um banco relacional, e isso combina com o modelo de dados do One. As tabelas têm muitas relações entre si, e várias regras dos requisitos ficam garantidas por recursos do banco: chaves estrangeiras e únicas, a sequência do número ONE-n e o índice único parcial do setor de triagem. Na aula de 06/10, o professor lembrou que o banco relacional é o mais indicado quando os dados mudam com frequência e há relações entre vários registros.
+A escolha do ASP.NET Core se apoia na seção 2.1.4 do Manual do PEI, que aceita outras tecnologias além de PHP, Java e Node.js (UNIVAG, 2026). O PostgreSQL é um banco relacional, e isso combina com o modelo de dados do Esclari. As tabelas têm muitas relações entre si, e várias regras dos requisitos ficam garantidas por recursos do banco: chaves estrangeiras e únicas, a sequência do número ESC-NNNNNN e o índice único parcial do setor de triagem. Na aula de 06/10, o professor lembrou que o banco relacional é o mais indicado quando os dados mudam com frequência e há relações entre vários registros.
 
 ## Hospedagem
 
 O protótipo visual está publicado no GitHub Pages, em <https://bitforgee.github.io/prototipo-v1-one/>. A publicação é automática, pelo *workflow* do GitHub Actions `.github/workflows/deploy-pages.yml` do repositório `prototipo-v1-one`. Ele roda a cada *push* na branch `main` que altere a pasta `prototipo-visual/` ou o próprio *workflow*, e também pode ser disparado manualmente. Só a pasta `prototipo-visual/` é publicada; a documentação fica no repositório, mas não vira página do site. Como o protótipo não tem back-end, um serviço de arquivos estáticos como o GitHub Pages basta para ele.
 
-O código-fonte fica neste repositório Git (RNF-10): a API em `src/backend/`, o front-end em `src/frontend/` e o protótipo em `src/prototipo/`. O repositório `Bitforgee/prototipo-v1-one` continua no GitHub só para publicar o site do protótipo.
+O código do produto (API e front-end) fica no repositório [Bitforgee/Esclari](https://github.com/Bitforgee/Esclari). Este repositório guarda a documentação e o protótipo, em `src/prototipo/` (RNF-10). O repositório `Bitforgee/prototipo-v1-one` continua no GitHub só para publicar o site do protótipo.
 
 A hospedagem do front-end React, da API e do banco PostgreSQL ainda não foi definida: [a preencher pelo grupo]. Pelo calendário da disciplina, a aplicação precisa estar disponível para a banca em 20/11.

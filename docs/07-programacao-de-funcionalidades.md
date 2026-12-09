@@ -1,6 +1,6 @@
 # Programação de funcionalidades
 
-Este capítulo mostra o que já funciona no projeto. Hoje há duas partes: o protótipo visual, que simula o fluxo completo no navegador, e o back-end, que ainda tem só a estrutura inicial da API. Os requisitos citados usam a numeração nova do capítulo de especificação do projeto.
+Este capítulo mostra o que já funciona no protótipo visual, que simula o fluxo completo no navegador. O código do produto (API e front-end) fica no repositório [Bitforgee/Esclari](https://github.com/Bitforgee/Esclari). Os requisitos citados usam a numeração nova do capítulo de especificação do projeto.
 
 ## Funcionalidades do protótipo
 
@@ -14,7 +14,7 @@ Quadro 7.1 — Funcionalidades do protótipo visual
 | Assistente acadêmico em chat: responde só com artigos publicados, mostra o artigo usado, pergunta "Isso resolveu?" com Sim e Não, avisa quando não há artigo e oferece abrir solicitação | Aluno | RF-01, RF-02, RF-03, RF-04, RF-05, RF-06, RF-07 | Simulado no protótipo (sem back-end) |
 | Consulta à base de conhecimento: busca por palavra-chave, filtro por categoria e leitura do artigo | Aluno, Atendente | RF-24, RF-25 | Simulado no protótipo (sem back-end) |
 | Gestão da base de conhecimento: criar, editar, publicar e arquivar artigos nas situações rascunho, publicado e arquivado, com nova versão ao editar um artigo publicado | Administrador | RF-24, RF-25, RF-26 | Simulado no protótipo (sem back-end) |
-| Criação de solicitação: a partir da conversa ou do "Novo atendimento", com confirmação, contexto da conversa e protocolo `ONE-n` sequencial | Aluno | RF-08, RF-09, RF-10 | Simulado no protótipo (sem back-end) |
+| Criação de solicitação: a partir da conversa ou do "Novo atendimento", com confirmação, contexto da conversa e protocolo `ONE-n` sequencial | Aluno | RF-08, RF-09, RF-10 | Simulado no protótipo (sem back-end) | <!-- nome-antigo: histórico -->
 | Classificação e roteamento: setor definido pela categoria ou pela coordenação do curso, com setor de triagem quando não há regra | Aluno (automático na criação) | RF-11, RF-12 | Simulado no protótipo (sem back-end) |
 | Minhas solicitações: lista com busca e filtros; detalhe com histórico, resposta do aluno, confirmação ou rejeição da resolução e cancelamento | Aluno | RF-10, RF-15, RF-18 | Simulado no protótipo (sem back-end) |
 | Fila do setor e visões por estado: em atendimento, aguardando aluno e resolvidos | Atendente | RF-11, RF-15 | Simulado no protótipo (sem back-end) |
@@ -42,39 +42,9 @@ O assistente não usa inteligência artificial. Ele compara palavras-chave da pe
 
 O protótipo tem verificações automáticas próprias. Segundo o README e o relatório de homologação, a suíte de unidade e integração tem 67 testes, o teste de navegação tem 20 cenários e o teste ponta a ponta no navegador tem 20 verificações, todos aprovados. Esses números foram copiados dos relatórios e não foram executados de novo para este documento.
 
-## Back-end
+## Código do produto
 
-O back-end fica em `src/backend/`. É uma ASP.NET Core Web API em .NET 10, no projeto `src/backend/One.Api`.
-
-Hoje a API tem só a estrutura inicial:
-
-- `GET /health` responde `Healthy`, para verificar se a API está no ar.
-- Em ambiente de desenvolvimento, o documento OpenAPI fica em `/openapi/v1.json`. Em produção, esse endereço não existe.
-- O endpoint de exemplo do modelo do .NET (`/weatherforecast`) foi removido.
-
-O projeto `src/backend/One.Api.Tests` tem 4 testes de integração, escritos com xUnit e `WebApplicationFactory`:
-
-1. `GET /health` responde 200 com o texto `Healthy`.
-2. O documento OpenAPI é servido em desenvolvimento.
-3. O documento OpenAPI não é servido em produção.
-4. O endpoint de exemplo `/weatherforecast` responde 404.
-
-Os 4 testes passaram em 16/10/2026 e de novo em 20/10/2026, com `dotnet test src/backend/One.slnx`, depois da reorganização do repositório.
-
-Ainda não há endpoints de negócio, banco de dados nem autenticação. A pasta `src/frontend/` também ainda não tem código: o grupo vai escolher entre TypeScript e JavaScript antes de criar o projeto React.
-
-O próximo passo planejado é a primeira fatia vertical, descrita na Fase 3 do roadmap do projeto. A ideia é ter o fluxo completo de ponta a ponta, e não módulos pela metade. A ordem prevista dos módulos é:
-
-1. Identidade e acesso.
-2. Base de conhecimento, com versões e publicação.
-3. Assistente que só responde com a base, com Sim e Não.
-4. Conversa que vira chamado com o contexto.
-5. Roteamento por categoria, setor ou coordenação do curso, com triagem.
-6. Ciclo de vida e atendimento: estados, encaminhamento, notas e e-mail.
-7. Histórico auditável.
-8. Indicadores, em um painel mínimo.
-
-O roadmap marca a demonstração das funcionalidades implementadas para 27, 28 e 30/10/2026.
+O código do produto (API e front-end) fica no repositório [Bitforgee/Esclari](https://github.com/Bitforgee/Esclari).
 
 ## Instruções de acesso
 
@@ -99,20 +69,8 @@ node tests/a11y-check.mjs      # acessibilidade estrutural
 node tests/e2e.mjs             # ponta a ponta no navegador
 ```
 
-Para rodar a API, é preciso ter o SDK do .NET 10. A partir da raiz do repositório:
-
-```bash
-dotnet run --project src/backend/One.Api
-```
-
-A API sobe em `http://localhost:5221`. O endereço `http://localhost:5221/health` deve responder `Healthy`.
-
-Para rodar os testes da API:
-
-```bash
-dotnet test src/backend/One.slnx
-```
+Para rodar a API e o front-end do produto, siga o README do repositório [Bitforgee/Esclari](https://github.com/Bitforgee/Esclari).
 
 ## Repositório
 
-Documentação, back-end, front-end e protótipo ficam neste repositório. As instruções completas de execução estão em [`src/README.md`](../src/README.md). O repositório `Bitforgee/prototipo-v1-one` continua no GitHub só para publicar o protótipo no GitHub Pages.
+A documentação e o protótipo ficam neste repositório, e o código do produto fica em [Bitforgee/Esclari](https://github.com/Bitforgee/Esclari). As instruções de execução do protótipo estão em [`src/README.md`](../src/README.md). O repositório `Bitforgee/prototipo-v1-one` continua no GitHub só para publicar o protótipo no GitHub Pages.

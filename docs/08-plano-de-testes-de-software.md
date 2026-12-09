@@ -1,13 +1,14 @@
 # Plano de testes de software
 
-Este capítulo apresenta a estratégia de testes do One, os tipos de teste, os casos de teste e a forma de executá-los. Hoje existem testes em duas frentes:
+Este capítulo apresenta a estratégia de testes do Esclari, os tipos de teste, os casos de teste e a forma de executá-los. Os testes deste repositório são os do protótipo visual:
 
 - O **protótipo visual**, em `src/prototipo/`. Ele roda só no navegador, com dados simulados. Os testes verificam as regras de negócio sobre esses dados e a interface.
-- O **back-end**, em `src/backend/`. É a API REST em ASP.NET Core (.NET 10), ainda na estrutura inicial. Os testes verificam o comportamento básico da API.
+
+O código do produto (API e front-end) fica no repositório [Bitforgee/Esclari](https://github.com/Bitforgee/Esclari).
 
 ## Estratégia
 
-Os testes são automatizados. As suítes do protótipo não instalam dependências: usam só a biblioteca padrão do Node e o Google Chrome já instalado. Os testes do back-end usam o xUnit e o `WebApplicationFactory` do ASP.NET Core, que sobe a API em memória.
+Os testes são automatizados. As suítes do protótipo não instalam dependências: usam só a biblioteca padrão do Node e o Google Chrome já instalado.
 
 Cada resultado é classificado por nível de evidência, como no relatório de homologação do protótipo:
 
@@ -30,9 +31,8 @@ Quadro 8.1 — Tipos de teste
 | Acessibilidade estrutural (protótipo) | `node tests/a11y-check.mjs` | Idioma da página, texto alternativo, rótulos de formulário, nomes de botões, regiões da página e título `h1`. |
 | Ponta a ponta por CDP (protótipo) | `node tests/e2e.mjs` | A interface conduzida por cliques reais no Chrome: login, assistente, Sim/Não, criação de chamado, atendimento, resolução, confirmação, histórico, indicadores, troca de tema e bloqueio 403. |
 | Regressão do defeito D1 (protótipo) | `node tests/reclassificar-closed.mjs` | Que um chamado fechado não pode ser reclassificado (defeito D1, ver capítulo de registro de testes). |
-| Integração (back-end) | `dotnet test src/backend/One.slnx` | A API em memória, pelos casos do Quadro 8.3. |
 
-Fonte: elaborado pelos autores (2026), com base no README do protótipo, no relatório de homologação e em `src/backend/One.Api.Tests/ApiTests.cs`.
+Fonte: elaborado pelos autores (2026), com base no README do protótipo e no relatório de homologação.
 
 ## Rastreabilidade dos testes do protótipo
 
@@ -62,21 +62,6 @@ Limites da cobertura, segundo o relatório de homologação:
 - RF-27 tem só parte dos indicadores implementada, com definições simplificadas.
 - O cadastro de usuários, cursos, setores, categorias e regras é só de leitura no protótipo.
 
-## Casos de teste do back-end
-
-O Quadro 8.3 descreve os casos de teste de integração da API, em `src/backend/One.Api.Tests/ApiTests.cs`.
-
-Quadro 8.3 — Casos de teste do back-end
-
-| Caso de teste | Objetivo | Passos | Critério de êxito |
-| --- | --- | --- | --- |
-| CT-01 — Verificação de saúde | Verificar se a API responde que está saudável. | Enviar `GET /health`. | Status 200 e corpo `Healthy`. |
-| CT-02 — OpenAPI em desenvolvimento | Verificar se o documento OpenAPI é servido no ambiente de desenvolvimento. | Subir a API no ambiente `Development` e enviar `GET /openapi/v1.json`. | Status 200 e tipo `application/json`. |
-| CT-03 — OpenAPI fora de desenvolvimento | Verificar se o documento OpenAPI não é exposto em produção. | Subir a API no ambiente `Production` e enviar `GET /openapi/v1.json`. | Status 404. |
-| CT-04 — Endpoint de exemplo removido | Verificar se o endpoint de exemplo do modelo do projeto foi removido. | Enviar `GET /weatherforecast`. | Status 404. |
-
-Fonte: elaborado pelos autores (2026), com base em `src/backend/One.Api.Tests/ApiTests.cs`.
-
 ## Como executar
 
 Os testes do protótipo rodam a partir da pasta `src/prototipo/`, com o servidor estático ativo na porta 4178:
@@ -91,12 +76,6 @@ node tests/e2e.mjs                  # ponta a ponta por CDP; rode isolado
 ```
 
 A suíte ponta a ponta deve rodar sozinha. Execuções sobrepostas podem deixar processos do Chrome abertos e travar a sessão de depuração.
-
-Os testes do back-end rodam a partir da raiz do repositório, com o SDK do .NET 10 instalado:
-
-```bash
-dotnet test src/backend/One.slnx
-```
 
 ## Limitações
 

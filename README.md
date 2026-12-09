@@ -1,4 +1,4 @@
-# Univag One (BitForge)
+# Esclari (BitForge)
 
 `Curso Superior de Tecnologia em Análise e Desenvolvimento de Sistemas, UNIVAG - Centro Universitário`
 
@@ -6,24 +6,23 @@
 
 `2º semestre de 2026`
 
-O One é uma central de atendimento acadêmico. O aluno faz a pergunta com as próprias palavras, o assistente responde com os artigos da base de conhecimento da instituição e, se isso não resolver, a conversa vira uma solicitação registrada, com protocolo, encaminhada ao setor certo.
+O Esclari é uma central de atendimento acadêmico, e o UNIVAG é a primeira instituição cliente. O aluno faz a pergunta com as próprias palavras, o assistente responde com os artigos da base de conhecimento da instituição e, se isso não resolver, a conversa vira uma solicitação registrada, com protocolo, encaminhada ao setor certo. O código do produto fica no repositório [Bitforgee/Esclari](https://github.com/Bitforgee/Esclari).
 
 O cliente é a coordenação dos cursos de tecnologia do UNIVAG, em Várzea Grande (MT). Hoje os alunos falam com a coordenação pelo WhatsApp, pelo e-mail e pelo AVA, e nada fica registrado. Em 7 dias, a coordenação recebeu cerca de 256 mensagens de alunos: 171 pelo WhatsApp, 70 por e-mail e 15 pelo AVA. Metade eram demandas de fato, e as mais citadas (boleto do semestre e atestado de escolaridade) o próprio aluno já resolve no Portal do Aluno, sem saber onde (ver [Documentação de contexto](docs/01-documentacao-de-contexto.md)).
 
-O fluxo que o One registra é: **perguntar → tentar resolver → registrar → direcionar → atender → resolver → medir**. Sempre que o assistente não resolve (o aluno responde Não ou não há artigo sobre o assunto), o One oferece abrir uma solicitação para uma pessoa da instituição. O assistente só responde com base em artigos publicados.
+O fluxo que o Esclari registra é: **perguntar → tentar resolver → registrar → direcionar → atender → resolver → medir**. Sempre que o assistente não resolve (o aluno responde Não ou não há artigo sobre o assunto), o Esclari oferece abrir uma solicitação para uma pessoa da instituição. O assistente só responde com base em artigos publicados.
 
-![Assistente do One respondendo com um artigo da base de conhecimento](docs/figuras/telas/assistente-claro.png)
+![Assistente do protótipo respondendo com um artigo da base de conhecimento](docs/figuras/telas/assistente-claro.png)
 
 ## Situação do projeto
 
-| Artefato | O que existe em 20/10/2026 |
+| Artefato | O que existe |
 | --- | --- |
 | Documentação | Capítulos 00 a 13 em [`docs/`](docs/README.md): contexto, requisitos (RF, RNF e regras de negócio), 22 casos de uso especificados, arquitetura, diagramas, interface e testes. A [versão 1 do documento ABNT](docs/requisitos-abnt-v1/README.md), de 02/10/2026, fica arquivada. |
-| Protótipo | Protótipo visual navegável, com dados simulados, publicado em <https://bitforgee.github.io/prototipo-v1-one/>. Código em [`src/prototipo/`](src/prototipo/README.md); 67 testes unitários e de integração, 20 cenários de navegação e 20 verificações ponta a ponta passando. |
-| Back-end | API REST em ASP.NET Core (.NET 10) em [`src/backend/`](src/backend/), com a estrutura inicial (`GET /health`) e 4 testes de integração passando. Ainda sem endpoints de negócio. |
-| Front-end | SPA/PWA em React com Vite, ainda sem código: o grupo vai escolher entre TypeScript e JavaScript ([`src/frontend/`](src/frontend/README.md)). |
+| Protótipo | Registro histórico da fase de validação: protótipo visual navegável, com dados simulados, publicado em <https://bitforgee.github.io/prototipo-v1-one/>. Código em [`src/prototipo/`](src/prototipo/README.md); 67 testes unitários e de integração, 20 cenários de navegação e 20 verificações ponta a ponta passando. |
+| Back-end e front-end | O código do produto (API e front-end) fica no repositório [Bitforgee/Esclari](https://github.com/Bitforgee/Esclari). |
 
-O que ainda será construído no MVP, como uma fatia vertical de ponta a ponta: identidade e acesso, base de conhecimento, assistente, conversa que vira chamado, roteamento, atendimento, histórico auditável e indicadores. A ordem e os prazos estão na [Programação de funcionalidades](docs/07-programacao-de-funcionalidades.md).
+O produto mínimo viável cobre, de ponta a ponta: identidade e acesso, base de conhecimento, assistente, conversa que vira chamado, fluxos de atendimento, atendimento, histórico auditável e indicadores. O recorte está na [Documentação de contexto](docs/01-documentacao-de-contexto.md).
 
 ## Integrantes
 
@@ -47,11 +46,9 @@ O que ainda será construído no MVP, como uma fatia vertical de ponta a ponta: 
 
 **Execução local**
 
-Com o SDK do .NET 10 e o Node.js instalados, a partir da raiz do repositório:
+Com o Node.js instalado, a partir da raiz do repositório:
 
 ```bash
-dotnet test src/backend/One.slnx                  # testes da API
-dotnet run --project src/backend/One.Api          # API em http://localhost:5221
 node src/prototipo/tests/static-server.mjs 4178   # protótipo em http://localhost:4178
 ```
 
@@ -83,7 +80,8 @@ Material de apoio:
 
 # Código
 
-* [Código Fonte](src/README.md)
+* [Código do produto](https://github.com/Bitforgee/Esclari) (API e front-end)
+* [Protótipo e fontes dos diagramas](src/README.md)
 
 # Apresentação
 

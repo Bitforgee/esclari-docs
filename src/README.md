@@ -1,39 +1,27 @@
 # Instruções de utilização
 
-Código-fonte do Univag One (BitForge). A pasta tem quatro partes:
+Esta pasta do Esclari (BitForge) guarda o protótipo e as fontes dos diagramas. O código do produto (API e front-end) fica no repositório [Bitforgee/Esclari](https://github.com/Bitforgee/Esclari).
 
-| Pasta | Conteúdo | Situação em 20/10/2026 |
+| Pasta | Conteúdo | Situação |
 | --- | --- | --- |
-| [`src/backend/`](./backend/) | API REST em ASP.NET Core (.NET 10), com testes de integração em xUnit | Estrutura inicial: `GET /health` e documento OpenAPI |
-| [`src/frontend/`](./frontend/README.md) | SPA/PWA em React com Vite | Ainda sem código; o grupo vai escolher entre TypeScript e JavaScript |
+| [Bitforgee/Esclari](https://github.com/Bitforgee/Esclari) | API e front-end do produto | Fora deste repositório |
 | [`src/diagramas/`](./diagramas/) | Fontes PlantUML (`.puml`) dos diagramas da documentação; as imagens PNG ficam em [`docs/diagramas/`](../docs/diagramas/) | 13 diagramas |
-| [`src/prototipo/`](./prototipo/README.md) | Protótipo visual navegável em HTML, CSS e JavaScript, com dados simulados e sem back-end | Publicado em <https://bitforgee.github.io/prototipo-v1-one/> |
+| [`src/prototipo/`](./prototipo/README.md) | Protótipo visual navegável em HTML, CSS e JavaScript, com dados simulados e sem back-end | Registro histórico da fase de validação, publicado em <https://bitforgee.github.io/prototipo-v1-one/> |
 
 Todos os comandos abaixo rodam a partir da raiz do repositório.
 
 ## Pré-requisitos
 
-- SDK do .NET 10, para a API.
 - Node.js, para o servidor estático e os testes do protótipo.
 - Google Chrome ou Microsoft Edge, para os testes do protótipo.
 
-## Back-end
+## Código do produto
 
-Executar a API:
-
-```bash
-dotnet run --project src/backend/One.Api
-```
-
-A API sobe em `http://localhost:5221` (porta definida em `src/backend/One.Api/Properties/launchSettings.json`). O endereço `http://localhost:5221/health` responde `Healthy`. Em desenvolvimento, o documento OpenAPI fica em `/openapi/v1.json`.
-
-Rodar os testes:
-
-```bash
-dotnet test src/backend/One.slnx
-```
+A API e o front-end ficam no repositório [Bitforgee/Esclari](https://github.com/Bitforgee/Esclari), com as instruções de execução e de teste no README dele.
 
 ## Protótipo
+
+O protótipo é um registro histórico da fase de validação.
 
 O protótipo publicado abre direto no navegador, no computador ou no celular: <https://bitforgee.github.io/prototipo-v1-one/>.
 
@@ -58,10 +46,6 @@ node src/prototipo/tests/reclassificar-closed.mjs  # regressão do defeito D1
 
 Os resultados da última execução estão no [registro de testes de software](../docs/09-registro-de-testes-de-software.md). Os detalhes do protótipo estão no [README do protótipo](prototipo/README.md).
 
-## Front-end
-
-Como criar o projeto React depois da escolha da linguagem: [`src/frontend/README.md`](./frontend/README.md).
-
 # Histórico de versões
 
 ## [0.3.0] - 20/10/2026
@@ -72,7 +56,7 @@ Como criar o projeto React depois da escolha da linguagem: [`src/frontend/README
 
 ### Alterado
 
-- Back-end e front-end movidos para `src/backend/` e `src/frontend/`, no modelo de projeto integrador da PUC Minas.
+- Back-end e front-end movidos para `src/backend/` e `src/frontend/`, no modelo de projeto integrador da PUC Minas. <!-- nome-antigo: histórico -->
 
 ## [0.2.0] - 16/10/2026
 

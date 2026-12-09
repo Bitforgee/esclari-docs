@@ -1,10 +1,10 @@
 # Documentação de contexto
 
-Este capítulo explica por que o One existe antes de dizer o que ele faz. A ordem é: propósito do documento, cliente, problema, objetivos e justificativa; depois, o público-alvo, o escopo, o que fica de fora, as premissas e os riscos.
+Este capítulo explica por que o Esclari existe antes de dizer o que ele faz. A ordem é: propósito do documento, cliente, problema, objetivos e justificativa; depois, o público-alvo, o escopo, o que fica de fora, as premissas e os riscos.
 
 ## Propósito do documento
 
-Esta documentação registra o ambiente do cliente, o problema que ele enfrenta e a solução que o grupo propõe: o One, do projeto Univag One (BitForge). O trabalho é desenvolvido no Projeto Extensionista Integrador IV do Curso Superior de Tecnologia em Análise e Desenvolvimento de Sistemas do UNIVAG (UNIVAG, 2026).
+Esta documentação registra o ambiente do cliente, o problema que ele enfrenta e a solução que o grupo propõe: o Esclari (BitForge). BitForge é o grupo, Esclari é o produto, e o UNIVAG é a primeira instituição cliente. O trabalho é desenvolvido no Projeto Extensionista Integrador IV do Curso Superior de Tecnologia em Análise e Desenvolvimento de Sistemas do UNIVAG (UNIVAG, 2026).
 
 O texto faz parte da entrega do Relatório Periódico 3 (RP3), que pede a documentação dos requisitos com diagramas, o protótipo e o retorno do cliente. Ele serve de base para o protótipo, para a implementação e para a avaliação do piloto.
 
@@ -62,15 +62,15 @@ Ainda faltam dados. A coordenadora não disse quanto tempo o aluno espera pela p
 
 ### Objetivo geral
 
-Documentar o ambiente do cliente, a coordenação dos cursos de tecnologia do UNIVAG, as necessidades e os problemas do atendimento aos alunos e a proposta de solução One, de forma que o grupo possa implementar o produto mínimo viável e a coordenação possa validá-lo.
+Documentar o ambiente do cliente, a coordenação dos cursos de tecnologia do UNIVAG, as necessidades e os problemas do atendimento aos alunos e a proposta de solução Esclari, de forma que o grupo possa implementar o produto mínimo viável e a coordenação possa validá-lo.
 
 ### Objetivos específicos
 
 1. Levantar com a coordenação a situação atual do atendimento e registrar a linha de base de volume e de tempo (Quadro 1.1).
 2. Especificar os requisitos funcionais e não funcionais do produto mínimo viável, cada requisito funcional ligado a uma regra de negócio, e os casos de uso ([Especificação do projeto](02-especificacao-do-projeto.md)).
 3. Prototipar o fluxo principal e publicar o protótipo navegável ([Projeto de interface](04-projeto-de-interface.md)).
-4. Validar com a coordenação as premissas Q5 a Q19 (Quadro 1.3) e trocar cada premissa pela resposta recebida.
-5. Definir como medir o piloto, comparando os indicadores do One com a linha de base (Quadro 1.2).
+4. Validar com a coordenação as premissas Q5 a Q19 (Quadro 1.4) e trocar cada premissa pela resposta recebida.
+5. Definir como medir o piloto, comparando os indicadores do Esclari com a linha de base (Quadro 1.2).
 
 O Quadro 1.2 mostra os indicadores que vão medir o resultado do piloto. As definições vêm da especificação de regras de negócio do projeto. As metas que ainda não foram decididas estão marcadas.
 
@@ -89,23 +89,24 @@ Fonte: elaborado pelos autores com base na entrevista com a coordenação, na es
 
 O projeto se justifica por quatro motivos.
 
-O primeiro é o registro. Hoje nenhum atendimento fica registrado, e a coordenadora relatou que esse registro é uma exigência do MEC. O instrumento de avaliação institucional do INEP pede canais de comunicação com a comunidade e que as manifestações gerem melhorias (BRASIL, 2017). Ainda falta confirmar qual indicador se aplica e por quanto tempo o registro precisa ser guardado. No One, cada passo do chamado fica no histórico, com autor, data e hora, e nada pode ser apagado.
+O primeiro é o registro. Hoje nenhum atendimento fica registrado, e a coordenadora relatou que esse registro é uma exigência do MEC. O instrumento de avaliação institucional do INEP pede canais de comunicação com a comunidade e que as manifestações gerem melhorias (BRASIL, 2017). Ainda falta confirmar qual indicador se aplica e por quanto tempo o registro precisa ser guardado. No Esclari, cada passo do chamado fica no histórico, com autor, data e hora, e nada pode ser apagado.
 
-O segundo é o tempo da coordenadora. Metade das cerca de 256 mensagens semanais são demandas de fato, ou seja, cerca de 128. Se cada uma fosse uma demanda atendida em pelo menos 10 minutos, seriam cerca de 21 horas por semana, dentro de uma jornada de 40 horas que também inclui aulas e gestão. Boa parte dessas demandas já tem resposta conhecida, como o boleto e o atestado no Portal do Aluno ou a regra de faltas do Estatuto do Aluno. O One responde essas perguntas com artigos e entrega o chamado ao setor já com o curso e o semestre do aluno.
+O segundo é o tempo da coordenadora. Metade das cerca de 256 mensagens semanais são demandas de fato, ou seja, cerca de 128. Se cada uma fosse uma demanda atendida em pelo menos 10 minutos, seriam cerca de 21 horas por semana, dentro de uma jornada de 40 horas que também inclui aulas e gestão. Boa parte dessas demandas já tem resposta conhecida, como o boleto e o atestado no Portal do Aluno ou a regra de faltas do Estatuto do Aluno. O Esclari responde essas perguntas com artigos e entrega o chamado ao setor já com o curso e o semestre do aluno.
 
-O terceiro é a expectativa realista sobre o autoatendimento. Os fornecedores anunciam que o assistente resolve de 65% a 98% dos casos, mas uma pesquisa independente com clientes aponta que só 14% das questões são resolvidas por completo no autoatendimento (GARTNER, 2024). Por isso, no One, o assistente só responde com base nos artigos publicados. A resolução pelo autoatendimento só conta quando o aluno responde "Sim". Quando a resposta não resolve, o sistema sempre oferece abrir um chamado.
+O terceiro é a expectativa realista sobre o autoatendimento. Os fornecedores anunciam que o assistente resolve de 65% a 98% dos casos, mas uma pesquisa independente com clientes aponta que só 14% das questões são resolvidas por completo no autoatendimento (GARTNER, 2024). Por isso, no Esclari, o assistente só responde com base nos artigos publicados. A resolução pelo autoatendimento só conta quando o aluno responde "Sim". Quando a resposta não resolve, o sistema sempre oferece abrir um chamado.
 
-O quarto são os dados. Hoje não se sabe o que os alunos mais perguntam. Com o One, a coordenação passa a ter indicadores como as principais categorias, o tempo até a primeira resposta e a taxa de autoatendimento.
+O quarto são os dados. Hoje não se sabe o que os alunos mais perguntam. Com o Esclari, a coordenação passa a ter indicadores como as principais categorias, o tempo até a primeira resposta e a taxa de autoatendimento.
 
 Relação com os Objetivos de Desenvolvimento Sustentável (ODS): [a preencher pelo grupo].
 
 ## Público-alvo
 
-O One tem três perfis de usuário. Uma mesma pessoa pode ter mais de um perfil. O sistema só sabe qual é o perfil de uma pessoa depois do login: quem tem um perfil entra direto nele, e quem tem mais de um escolhe com qual entrar.
+No Esclari, cada usuário tem um único tipo, e o tipo reúne as funções que a pessoa pode usar. O sistema só conhece o tipo de uma pessoa depois do login, feito com CPF e senha na página da instituição. Três tipos vêm com o sistema (Aluno, Atendente e Gestor), e a instituição pode criar outros.
 
 - **Alunos.** No piloto, são os alunos de Análise e Desenvolvimento de Sistemas. Hoje eles usam principalmente o WhatsApp para falar com a coordenação, e a maior parte das mensagens chega pelo celular. Muitas vezes não sabem onde encontrar um serviço que já existe, como o boleto no Portal do Aluno. Conhecimentos prévios e relação com a tecnologia: [a preencher pelo grupo].
 - **Atendentes dos setores.** São os funcionários dos setores que recebem chamados, como a coordenação de curso e a Central de Atendimento ao Estudante (CAE). Pela premissa Q11, a coordenadora é atendente do setor da coordenação. A CAE resolve hoje as questões financeiras, os pagamentos e os documentos pessoais. O piloto prevê até três setores.
-- **Administrador.** É o responsável pela configuração do sistema: usuários, setores, categorias, regras de roteamento e base de conhecimento. Também consulta os indicadores. Quem vai ser o administrador no piloto: [a preencher pelo grupo].
+- **Líderes de semestre.** São alunos que também atendem os chamados da liderança da própria turma, com um tipo de usuário próprio. A participação deles no produto mínimo viável é uma decisão pendente (ver Escopo).
+- **Gestor.** É o responsável pela configuração da instituição: usuários, tipos de usuário, setores, categorias, fluxos de atendimento e base de conhecimento. Também consulta os indicadores. Quem vai ser o gestor no piloto: [a preencher pelo grupo].
 
 Os professores resolvem várias demandas, como estágio, trabalho de conclusão de curso e nota lançada errada, mas não são usuários do produto mínimo viável. Pela premissa Q18, um artigo orienta o aluno a procurar o professor diretamente.
 
@@ -117,26 +118,60 @@ O produto mínimo viável cobre um único fluxo, do começo ao fim: o aluno perg
 
 Para isso, o produto tem oito módulos:
 
-1. identidade e acesso;
-2. base de conhecimento;
-3. assistente que só responde a partir da base;
-4. transformação da conversa em chamado;
-5. roteamento por categoria;
-6. ciclo de vida e atendimento do chamado;
-7. histórico auditável;
+1. identidade e acesso: login por CPF e senha, primeiro acesso, verificação em duas etapas opcional, tipos de usuário e funções;
+2. base de conhecimento: artigos e documentos em PDF, com OCR de reserva e validade;
+3. assistente que só responde a partir da base, com a opção "Falar com atendente";
+4. transformação da conversa em chamado, com protocolo no formato `ESC-NNNNNN`;
+5. fluxos de atendimento: caminhos e etapas por categoria, subida por prazo e liderança de semestre;
+6. ciclo de vida e atendimento do chamado: prazos, atraso, lembrete, resolução e fechamento automáticos, duplicado, respostas prontas, artigo a partir de chamado, busca e exportação em CSV;
+7. histórico auditável e avisos: e-mail, Web Push e atualização das telas em tempo real;
 8. indicadores.
 
 O piloto previsto é pequeno. Ele envolve uma instituição (o UNIVAG), uma coordenação (a dos cursos de tecnologia), os alunos de Análise e Desenvolvimento de Sistemas, até três setores e de dez a trinta artigos na base de conhecimento.
 
-A Figura 1.2 mostra o contexto do One. À esquerda ficam o Usuário, os três perfis de usuário e o Agendador, que encerra conversas e fecha chamados quando um prazo vence. O Usuário é a pessoa que entra no One com e-mail e senha; Aluno, Atendente e Administrador são especializações dele, porque o perfil só é identificado depois do login (RNF-16). À direita ficam os dois serviços externos, o provedor de IA e o serviço de e-mail. As setas indicam o que entra e o que sai do sistema. As integrações em linha tracejada ficam fora do produto mínimo viável, conforme a seção Fora do escopo.
+A Figura 1.2 mostra o contexto do Esclari. Os atores são o Usuário, o Aluno, o Atendente, o Líder de semestre, o Gestor e o Agendador, que age quando um prazo vence: encerra conversas, faz o chamado subir de etapa, envia lembretes e resolve ou fecha chamados. O Usuário é a pessoa que entra no Esclari com CPF e senha; Aluno, Atendente e Gestor são especializações dele, porque o tipo só é conhecido depois do login, e o Líder é um Aluno que também atende. Os serviços externos são o provedor de IA, o servidor de e-mail (SMTP) e o serviço de Web Push. As setas indicam o que entra e o que sai do sistema. Em linha tracejada ficam o Moodle e os assistentes de IA que usam o servidor MCP, ambos além do produto mínimo viável, e as integrações fora do escopo.
 
 Figura 1.2 — Diagrama de contexto
 
-![Diagrama de contexto do Univag One com usuários, serviços externos e integrações fora do produto mínimo viável](diagramas/contexto.png)
+![Diagrama de contexto do Esclari com usuários, serviços externos e itens que ficam fora do produto mínimo viável](diagramas/contexto.png)
 
 Fonte: elaborado pelos autores (2026).
 
 Os requisitos de cada módulo estão em [Especificação do projeto](02-especificacao-do-projeto.md).
+
+### Recorte do MVP
+
+O código do produto, no repositório [Bitforgee/Esclari](https://github.com/Bitforgee/Esclari), já tem recursos além do que o piloto precisa. O Quadro 1.3 separa o que é produto mínimo viável (MVP), e entra na especificação de requisitos, do que está além dele, e será descrito em um anexo. A coluna Fonte indica a decisão (AD, em `openspec/decisoes.md`) ou a mudança (pasta em `openspec/changes/archive/`) que registra o recurso naquele repositório, conferido no código em `ed89170`.
+
+Quadro 1.3 — Recorte do MVP
+
+| Recurso | Classificação | Observação | Fonte |
+| --- | --- | --- | --- |
+| Assistente com RAG (artigos e PDFs, conferência no servidor, "Falar com atendente") | MVP | — | AD-010, AD-012, AD-016 |
+| Login por CPF e senha, primeiro acesso, 2FA opcional | MVP | — | AD-009, AD-081, `mvp-one` |
+| Tipos de usuário e funções (Aluno, Atendente, Gestor e personalizados) | MVP | Substitui os três perfis fixos | AD-076, AD-080 |
+| Fluxos por categoria com caminhos, etapas e subida por prazo | MVP | Substitui a regra de roteamento | AD-097, AD-099 |
+| Liderança de semestre (aluno que atende) | MVP, pergunta em aberto | Ver Decisões pendentes | AD-042, AD-076 |
+| Prazos (24 h e 120 h), atraso, lembrete, resolução e fechamento automáticos | MVP | — | AD-068, `mvp-one` |
+| Duplicado, respostas prontas, artigo a partir de chamado, busca e CSV | MVP | — | AD-066, AD-070, `mvp-one` |
+| Validade do conhecimento e documentos PDF com OCR de reserva | MVP | — | AD-069, AD-094 |
+| Notificação por e-mail e Web Push, tempo real (SignalR) | MVP, pergunta em aberto | Contradiz o RNF-09 atual | AD-022, `web-push` |
+| Multi-instituição (`/{slug}`, `instituicao_id` em toda tabela) | Arquitetura no MVP, operação no anexo | O MVP descreve uma instituição; o modelo de dados mostra o isolamento | AD-008 |
+| Console do operador, implantação, carga, parâmetros, auditoria | Além do MVP | — | AD-073, AD-074, AD-075 |
+| Aparência por instituição | Além do MVP | — | AD-032 |
+| Moodle (LTI 1.3) | Além do MVP | O RNF-08 passa a dizer "fora do MVP", e não "não integra" | AD-048 |
+| Servidor MCP | Além do MVP | — | AD-049 |
+| Google Gemini por instituição | Além do MVP | A OpenAI é o padrão do MVP | AD-015, AD-089, AD-090 |
+
+Fonte: elaborado pelos autores (2026), com base no repositório do código.
+
+#### Decisões pendentes
+
+Três pontos ainda não foram decididos. Até lá, a documentação segue o padrão assumido.
+
+- **A liderança de semestre entra no MVP?** A decisão está pendente no *roadmap* do código, inclusive se o UNIVAG aceita estudante atendendo estudante e com qual termo de confidencialidade. Padrão assumido: documentar como MVP.
+- **Os avisos por Web Push e a atualização em tempo real entram no MVP?** O RNF-09 atual diz o contrário. Padrão assumido: entram, e o RNF-09 é reescrito na especificação.
+- **Onde está o documento ABNT citado no *roadmap* do código?** Ele aponta para `D:\One\One`, pasta que não foi encontrada. Padrão assumido: o documento ABNT é este repositório.
 
 ## Fora do escopo
 
@@ -144,12 +179,14 @@ Esta lista registra o que foi combinado como fora do produto mínimo viável. Um
 
 Ficam de fora do produto mínimo viável:
 
-- aplicativo nativo, atendimento pelo WhatsApp, notificações *push* e *chat* em tempo real;
-- integrações com o Moodle, o sistema acadêmico, o Portal do Aluno ou o sistema financeiro;
-- prioridade de chamados e acordos de nível de serviço (SLA);
-- roteamento por inteligência artificial e detecção automática de incidentes coletivos;
-- criação automática de artigos a partir de chamados resolvidos;
-- artigos diferentes por curso ou perfil, uso por várias instituições, exportação de relatórios e pesquisa de satisfação.
+- aplicativo nativo e atendimento pelo WhatsApp;
+- integrações com o sistema acadêmico, o Portal do Aluno ou o sistema financeiro (as matrículas entram por um arquivo CSV exportado pela instituição);
+- prioridade de chamados e acordos de nível de serviço (SLA) por categoria ou prioridade (há só as metas gerais de primeira resposta e de resolução);
+- escolha do setor por inteligência artificial (a IA sugere a categoria, e quem define o setor é o fluxo) e detecção automática de incidentes coletivos;
+- publicação automática de artigos a partir de chamados (o rascunho é pedido e revisado por uma pessoa);
+- artigos diferentes por curso ou tipo de usuário e pesquisa de satisfação.
+
+Também ficam além do MVP, embora já existam no código, os itens assim classificados no Quadro 1.3: console do operador, implantação, carga, parâmetros e auditoria da plataforma; operação de várias instituições; aparência por instituição; Moodle (LTI 1.3); servidor MCP; e Google Gemini por instituição.
 
 ## Premissas
 
@@ -163,48 +200,49 @@ Estas premissas tratam da equipe, do calendário e da disponibilidade do cliente
 - Quando um prazo chega antes da resposta da coordenação, o grupo segue a premissa adotada e a registra. A resposta da coordenação substitui a premissa quando chegar.
 - A coordenação continua disponível para responder, por e-mail, às questões que ficaram fora das duas sessões de entrevista.
 - A coordenação indica os setores que participam do piloto, os atendentes de cada setor e o conteúdo dos primeiros artigos.
-- A instituição entrega ao administrador a lista de alunos, com curso e semestre, para a criação das contas.
+- A instituição entrega ao gestor o arquivo CSV de matrículas exportado do sistema acadêmico, com CPF, nome, e-mail, matrícula, curso, semestre e situação de cada aluno.
 - O uso do ASP.NET Core no *back-end* é aceito, porque a seção 2.1.4 do manual admite outras tecnologias além de PHP, Java e Node.js (UNIVAG, 2026). O grupo ainda vai confirmar isso com o professor orientador.
 - Disponibilidade semanal de cada integrante para o projeto: [a preencher pelo grupo].
 
 ### Premissas do produto
 
-Para funcionar, o One depende de algumas condições:
+Para funcionar, o Esclari depende de algumas condições:
 
 - o Portal do Aluno continua oferecendo o boleto, o atestado e os outros serviços para os quais os artigos apontam;
-- há um provedor externo de IA disponível para interpretar as perguntas, e a instituição aceita esse uso com aviso ao aluno (premissa Q13);
-- há um serviço de envio de e-mail para notificar os alunos;
+- há um provedor externo de IA disponível (a OpenAI, por padrão) para interpretar as perguntas, e a instituição aceita esse uso com aviso ao aluno (premissa Q13);
+- há um servidor de e-mail (SMTP) para o primeiro acesso e os avisos de chamado;
+- o navegador aceita Web Push e a pessoa autoriza os avisos; sem isso, o e-mail continua valendo;
 - alunos e atendentes usam navegadores atuais, com suporte a aplicações web progressivas.
 
-Algumas decisões do produto dependem de respostas da coordenação que ainda não chegaram. Para não atrasar o calendário da disciplina, o grupo adotou uma premissa para cada questão em aberto, como mostra o Quadro 1.3. Quando a coordenação responder, a resposta substitui a premissa e passa a valer como requisito.
+Algumas decisões do produto dependem de respostas da coordenação que ainda não chegaram. Para não atrasar o calendário da disciplina, o grupo adotou uma premissa para cada questão em aberto, como mostra o Quadro 1.4. Quando a coordenação responder, a resposta substitui a premissa e passa a valer como requisito.
 
-Quadro 1.3 — Premissas adotadas para as questões em aberto
+Quadro 1.4 — Premissas adotadas para as questões em aberto
 
 | Questão | Tema | Premissa adotada | Situação |
 | --- | --- | --- | --- |
-| Q5 | Autenticação | Contas locais criadas pelo administrador, uma a uma ou por importação em lote; no piloto não há *login* institucional | a confirmar com a coordenação |
+| Q5 | Autenticação | Login por CPF e senha em cada instituição, com primeiro acesso por um link enviado ao e-mail importado e verificação em duas etapas opcional; no piloto não há *login* institucional | a confirmar com a coordenação |
 | Q6 | Inatividade da conversa | A conversa em que o aluno não responde por 30 minutos é encerrada como abandonada | a confirmar com a coordenação |
 | Q7 | Prazo de confirmação | O aluno tem 7 dias corridos para confirmar ou rejeitar a resolução; depois disso o chamado é fechado automaticamente | a confirmar com a coordenação |
-| Q8 | Troca de responsável | Qualquer atendente do setor pode assumir um chamado atribuído a um colega, e a troca fica no histórico | a confirmar com a coordenação |
-| Q9 | Anexos | Permitidos nas respostas públicas: PDF, JPG e PNG, com até 10 MB cada | a confirmar com a coordenação |
+| Q8 | Troca de responsável | Qualquer atendente do setor pode assumir um chamado atribuído a um colega, e a troca fica no histórico; quando o chamado tem responsável, só essa pessoa responde, resolve ou marca como duplicado, salvo quem tem a função de intervir | a confirmar com a coordenação |
+| Q9 | Anexos | Permitidos nas respostas públicas e nas mensagens ao assistente: PDF, JPG e PNG, com até 10 MB cada (até 3 por conversa) | a confirmar com a coordenação |
 | Q10 | Tempo nos indicadores | Os tempos são medidos em tempo corrido, sem descontar o horário fora do expediente | a confirmar com a coordenação |
 | Q11 | Coordenação como setor | A coordenação de cada curso é um setor comum, e a coordenadora é atendente desse setor | a confirmar com a coordenação |
-| Q12 | Acesso ao painel | Só o administrador vê o painel de indicadores | a confirmar com a coordenação |
-| Q13 | Uso de IA externa | As mensagens dos alunos podem ser processadas por um provedor externo de IA, com aviso visível; os anexos nunca são enviados | a confirmar com a coordenação |
-| Q14 | Representantes de turma | Os representantes não entram no produto mínimo viável | a confirmar com a coordenação |
+| Q12 | Acesso ao painel | Vê o painel de indicadores quem tem a função de ver indicadores, como o gestor | a confirmar com a coordenação |
+| Q13 | Uso de IA externa | As mensagens dos alunos e os anexos enviados ao assistente podem ser processados por um provedor externo de IA, com aviso visível; os anexos dos chamados não são enviados | a confirmar com a coordenação |
+| Q14 | Representantes de turma | O representante de turma não é um papel no sistema; o aluno que atende a própria turma entra como líder de semestre, o que ainda é uma decisão pendente | a confirmar com a coordenação |
 | Q15 | Exigência do MEC | O histórico é mantido sem exclusão; ainda faltam o prazo de retenção e o formato que o MEC exige | a confirmar com a coordenação |
 | Q16 | Funil de demandas | As categorias iniciais saem das demandas citadas pela coordenação; ainda falta o volume de cada tipo | a confirmar com a coordenação |
 | Q17 | Linha de base | Os valores do Quadro 1.1 são a referência para comparar o piloto; alguns pontos ainda estão pendentes | a confirmar com a coordenação |
 | Q18 | Demandas do professor | Essas demandas não são roteadas ao professor; um artigo orienta o aluno a procurá-lo diretamente | a confirmar com a coordenação |
-| Q19 | Dados do aluno | O cadastro do aluno inclui curso e semestre, carregados na importação | a confirmar com a coordenação |
+| Q19 | Dados do aluno | A matrícula traz curso e semestre e, quando informados, turno e modalidade, carregados pela importação do CSV | a confirmar com a coordenação |
 
 Fonte: elaborado pelos autores (2026).
 
 ## Riscos
 
-O Quadro 1.4 lista os riscos do projeto, o impacto de cada um e a resposta planejada. Ele inclui os riscos do roadmap do projeto e as premissas ainda não confirmadas.
+O Quadro 1.5 lista os riscos do projeto, o impacto de cada um e a resposta planejada. Ele inclui os riscos do roadmap do projeto e as premissas ainda não confirmadas.
 
-Quadro 1.4 — Riscos do projeto
+Quadro 1.5 — Riscos do projeto
 
 | Risco | Impacto | Resposta |
 | --- | --- | --- |
@@ -218,8 +256,8 @@ Quadro 1.4 — Riscos do projeto
 | Linha de base incompleta: unidade das horas, tempo de espera do aluno, período dos 83 e-mails e 20% de mensagens sem classificação | Piloto sem prova de melhora | Usar a contagem por canal de 7 dias já obtida e enviar os pontos pendentes à coordenação por e-mail |
 | WhatsApp, com cerca de 67% das mensagens, fora do produto mínimo viável | Uma queda nos e-mails pode significar apenas que os alunos trocaram de canal | Contar também as mensagens do WhatsApp na comparação do piloto; tratar o WhatsApp como canal extra numa fase futura de integrações |
 | Exigência do MEC não identificada: prazo de retenção e formato do registro desconhecidos (Q15) | Pode mudar a retenção e pedir relatório ou exportação do histórico; o diferencial "registro para o MEC" pode não se confirmar | Manter o histórico sem exclusão; se a exigência não se confirmar, apresentar o diferencial como rastreabilidade |
-| Mensagens dos alunos processadas por um provedor externo de IA (Q13) | Exposição de dados pessoais protegidos pela LGPD (BRASIL, 2018) | Aviso visível ao aluno antes da primeira mensagem; anexos nunca enviados ao provedor |
-| Demandas resolvidas pelo professor não chegam a ele pelo roteamento por setor (Q18) | Parte das demandas fica sem destino no One | Um artigo orienta o aluno a procurar o professor diretamente |
+| Mensagens e anexos enviados ao assistente processados por um provedor externo de IA (Q13) | Exposição de dados pessoais protegidos pela LGPD (BRASIL, 2018) | Aviso visível ao aluno antes da primeira mensagem; antes do uso com alunos reais, obter o aceite da instituição para o envio de imagens e PDFs ao provedor |
+| Demandas resolvidas pelo professor não chegam a ele pelo fluxo de atendimento, que leva a setores (Q18) | Parte das demandas fica sem destino no Esclari | Um artigo orienta o aluno a procurar o professor diretamente |
 | Premissas Q5 a Q19 não confirmadas pela coordenação | Requisitos e regras podem mudar depois de especificados | Cada resposta diferente da premissa entra em uma nova versão da documentação |
 
 Fonte: elaborado pelos autores com base no roadmap do projeto (2026).

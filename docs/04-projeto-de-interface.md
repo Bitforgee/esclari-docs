@@ -1,12 +1,12 @@
 # Projeto de interface
 
-Este capítulo mostra como o usuário percorre o One e apresenta as telas do protótipo visual. Os requisitos citados usam a numeração nova do capítulo de especificação do projeto.
+Este capítulo mostra como o usuário percorre o Esclari e apresenta as telas do protótipo visual. Os requisitos citados usam a numeração nova do capítulo de especificação do projeto.
 
 ## Fluxo principal
 
 O fluxo principal começa no login e termina nos indicadores do administrador. Os passos são:
 
-1. A pessoa entra no One com e-mail e senha (RNF-15). Só depois do login o sistema identifica o perfil dela: quem tem um perfil vai direto para a tela inicial dele, e quem tem mais de um escolhe com qual perfil entrar (RNF-16).
+1. A pessoa entra no Esclari com e-mail e senha (RNF-15). Só depois do login o sistema identifica o perfil dela: quem tem um perfil vai direto para a tela inicial dele, e quem tem mais de um escolhe com qual perfil entrar (RNF-16).
 2. Com o perfil Aluno, o aluno abre o assistente acadêmico.
 3. O aluno escreve a dúvida em texto livre, e isso inicia uma conversa (RF-01).
 4. O assistente procura um artigo publicado na base de conhecimento. Ele só responde com o conteúdo de artigos publicados (RF-02) e mostra qual artigo usou (RF-06).
@@ -14,7 +14,7 @@ O fluxo principal começa no login e termina nos indicadores do administrador. O
 6. Quando há resposta, o assistente pergunta "Isso resolveu?", com as opções Sim e Não (RF-03).
 7. Se o aluno responde Sim, a conversa termina como resolvida pelo autoatendimento (RF-05).
 8. Se o aluno responde Não, o assistente oferece abrir um chamado. O chamado só é criado depois que o aluno confirma (RF-08).
-9. O chamado leva o contexto da conversa, e o aluno não precisa digitar tudo de novo (RF-09). Ele recebe um protocolo no formato ONE-n (RF-10). Cada conversa gera no máximo um chamado (RF-07).
+9. O chamado leva o contexto da conversa, e o aluno não precisa digitar tudo de novo (RF-09). Ele recebe um protocolo no formato ESC-NNNNNN (RF-10). Cada conversa gera no máximo um chamado (RF-07).
 10. O sistema envia o chamado para o setor certo pela categoria. Sem regra para a categoria, o chamado vai para o setor de triagem (RF-11, RF-12).
 11. O atendente do setor vê o chamado na fila, assume o atendimento, responde ao aluno e registra notas internas que o aluno não vê (RF-15, RF-18).
 12. Se o chamado é de outro setor, o atendente o encaminha e registra o motivo (RF-20).
@@ -22,11 +22,11 @@ O fluxo principal começa no login e termina nos indicadores do administrador. O
 14. Cada passo fica no histórico do chamado, que só recebe acréscimos (RF-23).
 15. O administrador acompanha os indicadores do atendimento (RF-27) e mantém a base de conhecimento (RF-25).
 
-A Figura 4.1 mostra o mesmo fluxo como um diagrama de atividades, com uma raia para cada ator: Usuário, One (sistema), Aluno, Atendente e Administrador. A raia Usuário é a da pessoa antes de o perfil ser identificado; o fluxo passa para a raia Aluno só depois do login e da identificação do perfil. O atendente e o administrador entram pelo mesmo caminho. O diagrama de casos de uso mostra quem faz cada operação, mas não a ordem entre elas; as raias mostram essa ordem e quem age em cada passo. Os losangos são as decisões, e cada saída traz a condição entre colchetes. O conector A indica que, quando o aluno rejeita a resolução, o chamado volta para o atendente.
+A Figura 4.1 mostra o mesmo fluxo como um diagrama de atividades, com uma raia para cada ator: Usuário, Esclari (sistema), Aluno, Atendente e Administrador. A raia Usuário é a da pessoa antes de o perfil ser identificado; o fluxo passa para a raia Aluno só depois do login e da identificação do perfil. O atendente e o administrador entram pelo mesmo caminho. O diagrama de casos de uso mostra quem faz cada operação, mas não a ordem entre elas; as raias mostram essa ordem e quem age em cada passo. Os losangos são as decisões, e cada saída traz a condição entre colchetes. O conector A indica que, quando o aluno rejeita a resolução, o chamado volta para o atendente.
 
 Figura 4.1 — Diagrama de atividades do fluxo principal
 
-![Diagrama de atividades do fluxo principal com as raias Usuário, One (sistema), Aluno, Atendente e Administrador](diagramas/fluxo-principal.png)
+![Diagrama de atividades do fluxo principal com as raias Usuário, Esclari (sistema), Aluno, Atendente e Administrador](diagramas/fluxo-principal.png)
 
 Fonte: elaborado pelos autores (2026).
 
@@ -92,7 +92,7 @@ A Figura 4.7 mostra a lista "Minhas solicitações". O aluno vê os próprios ch
 
 Figura 4.7 — Lista de solicitações do aluno
 
-![Lista Minhas solicitações com o chamado ONE-1052 em atendimento](figuras/telas/minhas-solicitacoes-claro.png)
+![Lista Minhas solicitações com o chamado ONE-1052 em atendimento](figuras/telas/minhas-solicitacoes-claro.png) <!-- nome-antigo: histórico -->
 
 Fonte: elaborado pelos autores (2026).
 
@@ -100,7 +100,7 @@ A Figura 4.8 mostra o detalhe de um chamado para o aluno. A tela traz a situaç�
 
 Figura 4.8 — Detalhe do chamado visto pelo aluno
 
-![Detalhe do chamado ONE-1052 com histórico, dados e campo de resposta](figuras/telas/aluno-chamado-detalhe.png)
+![Detalhe do chamado ONE-1052 com histórico, dados e campo de resposta](figuras/telas/aluno-chamado-detalhe.png) <!-- nome-antigo: histórico -->
 
 Fonte: elaborado pelos autores (2026).
 
@@ -116,7 +116,7 @@ A Figura 4.10 mostra o atendimento de um chamado no tema escuro. Só existe capt
 
 Figura 4.10 — Atendimento do chamado pelo atendente, no tema escuro
 
-![Chamado ONE-1050 na visão do atendente, com opção de nota interna e de aguardar o aluno](figuras/telas/chamado-detalhe-escuro.png)
+![Chamado ONE-1050 na visão do atendente, com opção de nota interna e de aguardar o aluno](figuras/telas/chamado-detalhe-escuro.png) <!-- nome-antigo: histórico -->
 
 Fonte: elaborado pelos autores (2026).
 

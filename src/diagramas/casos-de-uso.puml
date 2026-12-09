@@ -26,7 +26,7 @@ actor "Provedor de IA" as IA <<externo>>
 actor "Serviço de e-mail" as Email <<externo>>
 actor Agendador <<sistema>>
 
-rectangle "Univag One" {
+rectangle "Esclari" {
   package "Atendimento ao aluno" #F5F5F5 {
     usecase "UC-01\nConversar com o assistente" as UC01
     usecase "UC-02\nAbrir chamado" as UC02

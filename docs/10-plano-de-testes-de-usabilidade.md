@@ -1,6 +1,6 @@
 # Plano de testes de usabilidade
 
-Este capítulo apresenta o plano dos testes de usabilidade do One. **É um plano: nenhum teste de usabilidade foi executado até agora.** O roadmap prevê esses testes na Fase 2 (Validação), com tarefas reais e sem explicar a interface ao participante. Os testes usam o protótipo visual navegável.
+Este capítulo apresenta o plano dos testes de usabilidade do Esclari. **É um plano: nenhum teste de usabilidade foi executado até agora.** O roadmap prevê esses testes na Fase 2 (Validação), com tarefas reais e sem explicar a interface ao participante. Os testes usam o protótipo visual navegável.
 
 ## Objetivos
 
@@ -13,7 +13,7 @@ Este capítulo apresenta o plano dos testes de usabilidade do One. **É um plano
 
 ## Participantes
 
-Os participantes representam os três perfis do One, como mostra o Quadro 10.1. O modelo da PUC Minas recomenda no mínimo 5 participantes.
+Os participantes representam os três perfis do Esclari, como mostra o Quadro 10.1. O modelo da PUC Minas recomenda no mínimo 5 participantes.
 
 Quadro 10.1 — Participantes previstos
 
@@ -37,7 +37,7 @@ Duas perguntas do roadmap ainda estão abertas e podem mudar este quadro: se a c
 
 ## Cenários de teste
 
-Os cinco cenários seguem o fluxo principal do One: perguntar, tentar resolver, registrar, direcionar, atender, resolver e medir. Os requisitos citados são os da especificação do projeto.
+Os cinco cenários seguem o fluxo principal do Esclari: perguntar, tentar resolver, registrar, direcionar, atender, resolver e medir. Os requisitos citados são os da especificação do projeto.
 
 Quadro 10.2 — Cenário C1: perguntar ao assistente
 
@@ -60,7 +60,7 @@ Quadro 10.3 — Cenário C2: abrir chamado
 | Objetivo | Avaliar se o aluno transforma a conversa em chamado e o encontra depois. |
 | Contexto | A resposta do assistente não resolveu o problema do aluno. |
 | Tarefa | "A resposta não resolveu. Peça ajuda à equipe e depois encontre o seu pedido." |
-| Critério de sucesso | O participante responde Não, confirma a abertura do chamado, vê o protocolo no formato ONE-n e encontra o chamado em "Minhas solicitações". |
+| Critério de sucesso | O participante responde Não, confirma a abertura do chamado, vê o protocolo no formato ONE-n e encontra o chamado em "Minhas solicitações". | <!-- nome-antigo: histórico -->
 | Requisitos | RF-08, RF-09, RF-10 |
 
 Fonte: elaborado pelos autores (2026).

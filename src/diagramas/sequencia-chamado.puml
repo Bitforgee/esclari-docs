@@ -12,7 +12,7 @@ Aluno -> Front : acrescenta uma descrição, se quiser
 alt o aluno confirma
   Aluno -> Front : confirma
   Front -> Api : cria o chamado (HTTPS/JSON)
-  Api -> Banco : grava o chamado Aberto, sem responsável, com solicitante, curso,\nsemestre, transcrição, artigos exibidos, título, categoria e número ONE-n
+  Api -> Banco : grava o chamado Aberto, sem responsável, com solicitante, curso,\nsemestre, transcrição, artigos exibidos, título, categoria e número ESC-NNNNNN
   Api -> Banco : lê a regra de roteamento da categoria
   Banco --> Api : regra
   alt a regra define o setor (fixo ou coordenação do curso)
@@ -22,7 +22,7 @@ alt o aluno confirma
   end
   Api -> Banco : registra a criação no histórico (RF-23)
   Api -> Banco : encerra a conversa como escalada
-  Api --> Front : número ONE-n
+  Api --> Front : número ESC-NNNNNN
   Front -> Aluno : mostra o número e inclui o chamado na lista
 else o aluno não confirma (A1)
   Aluno -> Front : recusa

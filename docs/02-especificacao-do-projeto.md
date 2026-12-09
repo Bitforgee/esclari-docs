@@ -1,6 +1,6 @@
 # Especificação do projeto
 
-Este capítulo especifica o que o produto mínimo viável do One deve fazer. Ele parte do documento de requisitos e da especificação de regras de negócio do projeto e aplica as correções pedidas pelo professor em aula. A lista de requisitos funcionais começa pelo problema do aluno, a conversa com o assistente. As regras de acesso, de visibilidade e de autenticação passaram a ser requisitos não funcionais de segurança. Cada caso de uso tem uma especificação própria.
+Este capítulo especifica o que o produto mínimo viável do Esclari deve fazer. Ele parte do documento de requisitos e da especificação de regras de negócio do projeto e aplica as correções pedidas pelo professor em aula. A lista de requisitos funcionais começa pelo problema do aluno, a conversa com o assistente. As regras de acesso, de visibilidade e de autenticação passaram a ser requisitos não funcionais de segurança. Cada caso de uso tem uma especificação própria.
 
 ## Perfis de usuário
 
@@ -10,7 +10,7 @@ Quadro 2.1 — Perfis de usuário e atores externos
 
 | Perfil ou ator | Tipo | Quem é | O que faz no sistema |
 |---|---|---|---|
-| Usuário | Ator genérico | Pessoa com conta no One, cadastrada pelo administrador (RNF-12), antes de o sistema identificar o perfil dela | Entra no One com e-mail e senha (RNF-15); depois do login, age como Aluno, Atendente ou Administrador, conforme o perfil identificado ou escolhido (RNF-16) |
+| Usuário | Ator genérico | Pessoa com conta no Esclari, cadastrada pelo administrador (RNF-12), antes de o sistema identificar o perfil dela | Entra no Esclari com e-mail e senha (RNF-15); depois do login, age como Aluno, Atendente ou Administrador, conforme o perfil identificado ou escolhido (RNF-16) |
 | Aluno | Perfil de usuário | Estudante matriculado em um curso da instituição | Conversa com o assistente, abre e acompanha chamados, responde, cancela, confirma ou rejeita resoluções |
 | Atendente | Perfil de usuário | Funcionário de um setor, como a coordenação de curso ou a CAE | Vê a fila dos seus setores, assume, responde, encaminha, reclassifica e resolve chamados |
 | Administrador | Perfil de usuário | Responsável pela configuração do sistema | Cadastra usuários, setores, categorias, regras de roteamento e artigos da base de conhecimento, e consulta os indicadores |
@@ -55,7 +55,7 @@ Quadro 2.2 — Requisitos funcionais
 | RF-07 | O sistema deve permitir no máximo um chamado por conversa; um problema novo exige uma conversa nova. | Must | Proposto | BR-B9 |
 | RF-08 | O sistema deve criar o chamado somente depois que o aluno confirmar a oferta, e permitir que ele acrescente uma descrição opcional. | Must | Proposto | BR-D1 |
 | RF-09 | O sistema deve preencher o chamado automaticamente com o aluno solicitante, o curso e o semestre, a transcrição da conversa, os artigos exibidos, o título (primeira mensagem do aluno, truncada), a categoria (a do último artigo rejeitado ou, se nenhum artigo foi exibido, Não classificado) e o setor. | Must | Proposto | BR-D2, BR-D3, BR-D4 |
-| RF-10 | O sistema deve numerar os chamados no formato ONE-n, de forma sequencial, única e sem reutilização, e mostrar o número ao aluno, junto com o chamado na lista dele. | Must | Proposto | BR-D5, BR-D6 |
+| RF-10 | O sistema deve numerar os chamados no formato ESC-NNNNNN, de forma sequencial, única e sem reutilização, e mostrar o número ao aluno, junto com o chamado na lista dele. | Must | Proposto | BR-D5, BR-D6 |
 | RF-11 | O sistema deve manter cada chamado em exatamente um setor o tempo todo. | Must | Proposto | BR-E1 |
 | RF-12 | O sistema deve rotear o chamado uma única vez, na criação, pela regra da categoria (setor fixo ou coordenação do curso do aluno); se não houver regra, se o chamado for Não classificado ou se o curso não tiver coordenação configurada, o chamado vai para o setor de triagem. | Must | Proposto | BR-E2, BR-E3 |
 | RF-13 | O sistema deve exigir exatamente um setor de triagem e recusar configurações sem ele. | Must | Proposto | BR-E4 |
@@ -181,7 +181,7 @@ Quadro 2.5 — Regras de negócio por grupo
 | D. Conversa vira chamado | BR-D2 | O chamado recebe, sem o aluno digitar nada de novo: solicitante, curso do aluno, transcrição completa da conversa (somente leitura), artigos exibidos, título, categoria e setor. |
 | D. Conversa vira chamado | BR-D3 | O título é a primeira mensagem do aluno, truncada em um tamanho fixo. |
 | D. Conversa vira chamado | BR-D4 | A categoria é a do último artigo exibido e rejeitado; se nenhum artigo foi exibido, a categoria é Não classificado. |
-| D. Conversa vira chamado | BR-D5 | O número do chamado tem o formato ONE-n, sequencial, único e nunca reutilizado. |
+| D. Conversa vira chamado | BR-D5 | O número do chamado tem o formato ESC-NNNNNN, sequencial, único e nunca reutilizado. |
 | D. Conversa vira chamado | BR-D6 | Na criação, o aluno vê o número do chamado, e o chamado aparece na lista dele. |
 | E. Classificação e roteamento | BR-E1 | Todo chamado está em exatamente um setor o tempo todo. |
 | E. Classificação e roteamento | BR-E2 | Uma regra de roteamento liga uma categoria a um setor fixo ou à coordenação do curso do aluno. |
@@ -270,7 +270,7 @@ Fonte: elaborado pelos autores com base no Manual do PEI (UNIVAG, 2026).
 
 ## Diagrama de casos de uso
 
-A Figura 2.2 mostra os 22 casos de uso do produto mínimo viável e os atores ligados a eles por linhas simples. Os atores são o Usuário, os três perfis de usuário (Aluno, Atendente e Administrador), dois sistemas externos (Provedor de IA e Serviço de e-mail) e o Agendador, que encerra conversas e fecha chamados quando um prazo vence. Os casos de uso estão agrupados em cinco pacotes: Atendimento ao aluno, Atendimento pelos setores, Base de conhecimento, Administração e Rotinas automáticas. O caso de uso Abrir chamado estende Conversar com o assistente, porque só acontece quando a conversa não resolve a dúvida. O Usuário é a pessoa que entra no One; Aluno, Atendente e Administrador são especializações dele, ligadas por setas de generalização, porque o perfil só é identificado depois do login (RNF-16). Uma nota no diagrama registra essa regra.
+A Figura 2.2 mostra os 22 casos de uso do produto mínimo viável e os atores ligados a eles por linhas simples. Os atores são o Usuário, os três perfis de usuário (Aluno, Atendente e Administrador), dois sistemas externos (Provedor de IA e Serviço de e-mail) e o Agendador, que encerra conversas e fecha chamados quando um prazo vence. Os casos de uso estão agrupados em cinco pacotes: Atendimento ao aluno, Atendimento pelos setores, Base de conhecimento, Administração e Rotinas automáticas. O caso de uso Abrir chamado estende Conversar com o assistente, porque só acontece quando a conversa não resolve a dúvida. O Usuário é a pessoa que entra no Esclari; Aluno, Atendente e Administrador são especializações dele, ligadas por setas de generalização, porque o perfil só é identificado depois do login (RNF-16). Uma nota no diagrama registra essa regra.
 
 A cor de cada caso de uso mostra o status, conforme a legenda no topo do diagrama: branco para Proposto, amarelo para Priorizado, azul para Em desenvolvimento, verde para Desenvolvido e vermelho para Cancelado. Todos os casos de uso estão como Proposto. Muitos deles já aparecem no protótipo visual, mas o protótipo não tem *back-end*, então nenhum está marcado como Desenvolvido.
 
@@ -343,7 +343,7 @@ Quadro 2.11 — Especificação do caso de uso UC-02
 | Ator principal | Aluno |
 | Ator secundário | Nenhum. |
 | Pré-condições | Existe uma conversa do aluno sem desfecho, em que ele respondeu Não ou em que nenhum artigo correspondeu à pergunta, e essa conversa ainda não gerou chamado. |
-| Fluxo principal | 1. O sistema oferece registrar o pedido como chamado.<br>2. O aluno acrescenta uma descrição, se quiser.<br>3. O aluno confirma.<br>4. O sistema cria o chamado no estado Aberto, sem responsável, com solicitante, curso e semestre, transcrição da conversa, artigos exibidos, título, categoria e número ONE-n.<br>5. O sistema aplica a regra de roteamento da categoria e coloca o chamado na fila do setor de destino.<br>6. O sistema mostra o número ao aluno, inclui o chamado na lista dele e encerra a conversa como escalada. |
+| Fluxo principal | 1. O sistema oferece registrar o pedido como chamado.<br>2. O aluno acrescenta uma descrição, se quiser.<br>3. O aluno confirma.<br>4. O sistema cria o chamado no estado Aberto, sem responsável, com solicitante, curso e semestre, transcrição da conversa, artigos exibidos, título, categoria e número ESC-NNNNNN.<br>5. O sistema aplica a regra de roteamento da categoria e coloca o chamado na fila do setor de destino.<br>6. O sistema mostra o número ao aluno, inclui o chamado na lista dele e encerra a conversa como escalada. |
 | Fluxos alternativos | A1 (passo 3): O aluno não confirma. Nenhum chamado é criado, e a conversa termina como recusada. |
 | Fluxos de exceção | E1 (passo 5): A categoria não tem regra de roteamento, o chamado ficou como Não classificado ou o curso do aluno não tem coordenação configurada. O sistema coloca o chamado no setor de triagem. |
 | Pós-condições | Existe um chamado Aberto, sem responsável, em exatamente um setor, com a criação registrada no histórico; a conversa terminou como escalada. No fluxo A1, não existe chamado, e a conversa terminou como recusada. |
@@ -543,14 +543,14 @@ Quadro 2.23 — Especificação do caso de uso UC-14
 | Identificador | UC-14 |
 |---|---|
 | Nome | Cadastrar usuário |
-| Objetivo | Dar acesso ao One a uma pessoa da instituição, com os perfis e os vínculos de que ela precisa, já que não há autocadastro (RNF-12). |
+| Objetivo | Dar acesso ao Esclari a uma pessoa da instituição, com os perfis e os vínculos de que ela precisa, já que não há autocadastro (RNF-12). |
 | Ator principal | Administrador |
 | Ator secundário | Nenhum. |
 | Pré-condições | Quando o novo usuário for atendente, existe pelo menos um setor cadastrado. |
 | Fluxo principal | 1. O administrador informa o nome e o e-mail da pessoa.<br>2. O administrador atribui um ou mais perfis entre aluno, atendente e administrador.<br>3. O administrador informa o curso e o semestre, se o usuário for aluno, e os setores, se for atendente.<br>4. O sistema cadastra o usuário. |
 | Fluxos alternativos | Nenhum. |
 | Fluxos de exceção | E1 (passo 3): O aluno está sem curso, ou o atendente está sem setor. O sistema recusa o cadastro. |
-| Pós-condições | O usuário está cadastrado, com os perfis e os vínculos definidos, e pode acessar o One. |
+| Pós-condições | O usuário está cadastrado, com os perfis e os vínculos definidos, e pode acessar o Esclari. |
 | RFs relacionados | RF-28, RF-29 |
 
 Fonte: elaborado pelos autores (2026).
@@ -577,7 +577,7 @@ Quadro 2.25 — Especificação do caso de uso UC-16
 | Identificador | UC-16 |
 |---|---|
 | Nome | Inativar usuário |
-| Objetivo | Impedir o acesso de quem não deve mais usar o One, sem perder o histórico ligado a essa pessoa. |
+| Objetivo | Impedir o acesso de quem não deve mais usar o Esclari, sem perder o histórico ligado a essa pessoa. |
 | Ator principal | Administrador |
 | Ator secundário | Nenhum. |
 | Pré-condições | Existe um cadastro de usuário que ainda não foi inativado. |
@@ -645,7 +645,7 @@ Quadro 2.29 — Especificação do caso de uso UC-20
 | Identificador | UC-20 |
 |---|---|
 | Nome | Consultar indicadores |
-| Objetivo | Mostrar à instituição se o One está resolvendo as dúvidas e quanto tempo os setores levam para atender, para decidir o que melhorar na base de conhecimento e no atendimento. |
+| Objetivo | Mostrar à instituição se o Esclari está resolvendo as dúvidas e quanto tempo os setores levam para atender, para decidir o que melhorar na base de conhecimento e no atendimento. |
 | Ator principal | Administrador |
 | Ator secundário | Nenhum. |
 | Pré-condições | Nenhuma. |

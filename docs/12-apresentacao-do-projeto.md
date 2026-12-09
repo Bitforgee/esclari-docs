@@ -4,15 +4,17 @@ Este capítulo reúne o título do projeto, o pitch da ideia inicial, o retorno 
 
 ## Título do projeto
 
-O título do projeto é **Univag One (BitForge)**.
+O título do projeto é **Esclari (BitForge)**.
 
-O nome segue a regra que o professor orientador deu em aula, em 01/09/2026: o nome do produto fica fora dos parênteses, e o nome do grupo fica dentro. Univag One é o produto. BitForge é o grupo.
+O nome segue a regra que o professor orientador deu em aula, em 01/09/2026: o nome do produto fica fora dos parênteses, e o nome do grupo fica dentro. Esclari é o produto. BitForge é o grupo.
+
+Até 15/11/2026, quando o produto mudou de nome, o título apresentado em aula era Univag One (BitForge). <!-- nome-antigo: histórico -->
 
 ## Pitch
 
 O grupo apresentou o pitch da ideia inicial em aula, em 02/09/2026. O professor pediu que cada pitch mostrasse quem é o cliente, qual é o principal problema, como o grupo pretende resolvê-lo, qual ODS tem mais relação com o projeto e como medir a contribuição do projeto. O texto abaixo resume o que o grupo disse, segundo a transcrição da aula.
 
-O grupo apresentou o Univag One como "tudo que o aluno precisa em um só lugar".
+O grupo apresentou o Univag One como "tudo que o aluno precisa em um só lugar". <!-- nome-antigo: histórico -->
 
 **Cliente.** O grupo foi buscar o problema na coordenação dos cursos de tecnologia do Univag.
 

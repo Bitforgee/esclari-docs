@@ -5,41 +5,49 @@ left to right direction
 actor "Usuário" as Usuario
 actor Aluno
 actor Atendente
-actor Administrador
+actor "Líder de semestre" as Lider
+actor Gestor
 actor Agendador <<sistema>>
 
-rectangle "**Univag One**" as One #F5F5F5
+rectangle "**Esclari**" as Esclari #F5F5F5
 
 actor "Provedor de IA" as IA <<externo>>
-actor "Serviço de e-mail" as Email <<externo>>
+actor "Servidor de e-mail\n(SMTP)" as Email <<externo>>
+actor "Serviço de\nWeb Push" as Push <<externo>>
 
+rectangle "Moodle (LTI 1.3)" as Moodle <<além do MVP>> #line.dashed
+rectangle "Assistentes via MCP" as Mcp <<além do MVP>> #line.dashed
 rectangle "WhatsApp" as WhatsApp <<fora do MVP>> #line.dashed
-rectangle "Moodle (AVA)" as Moodle <<fora do MVP>> #line.dashed
 rectangle "Sistema acadêmico" as Academico <<fora do MVP>> #line.dashed
 rectangle "Portal do Aluno" as Portal <<fora do MVP>> #line.dashed
 rectangle "Sistema financeiro" as Financeiro <<fora do MVP>> #line.dashed
 
-Usuario --> One : login com\ne-mail e senha
-Usuario <-- One : perfis do usuário,\nidentificados depois do login
+Usuario --> Esclari : login com\nCPF e senha
+Usuario <-- Esclari : tipo e funções,\nconhecidos depois do login
 Usuario <|-- Aluno
 Usuario <|-- Atendente
-Usuario <|-- Administrador
+Usuario <|-- Gestor
+Aluno <|-- Lider
 
-Aluno --> One : pergunta, confirmação\ndo chamado e respostas
-Aluno <-- One : resposta com artigo, protocolo\nONE-n e situação do chamado
-Atendente --> One : respostas, notas internas,\nencaminhamento e resolução
-Atendente <-- One : fila do setor
-Administrador --> One : usuários, setores, categorias,\nregras de roteamento e artigos
-Administrador <-- One : indicadores
-Agendador --> One : prazos vencidos de\nconversas e chamados
+Aluno --> Esclari : pergunta, pedido de\natendente e respostas
+Aluno <-- Esclari : resposta, protocolo\nESC-NNNNNN e situação do chamado
+Atendente --> Esclari : respostas, notas internas,\nencaminhamento, subida e resolução
+Atendente <-- Esclari : fila do setor
+Lider --> Esclari : respostas, subida\ne resolução
+Lider <-- Esclari : fila da turma
+Gestor --> Esclari : usuários e tipos, setores,\ncategorias, fluxos e conhecimento
+Gestor <-- Esclari : indicadores
+Agendador --> Esclari : prazos vencidos de\nconversas e chamados
 
-One --> IA : pergunta + artigos publicados
-One <-- IA : resposta baseada no artigo
-One --> Email : notificações ao aluno
+Esclari --> IA : pergunta, anexos e\ntrechos das fontes
+Esclari <-- IA : resposta com\ntrecho citado
+Esclari --> Email : primeiro acesso\ne avisos
+Esclari --> Push : avisos no aparelho
 
-One .. WhatsApp
-One .. Moodle
-One .. Academico
-One .. Portal
-One .. Financeiro
+Esclari .. Moodle
+Esclari .. Mcp
+Esclari .. WhatsApp
+Esclari .. Academico
+Esclari .. Portal
+Esclari .. Financeiro
 @enduml
