@@ -1,0 +1,44 @@
+@startuml roteamento-por-fluxo
+skinparam shadowing false
+
+title act Roteamento por fluxo
+
+start
+:Receber a categoria do chamado e a matrícula do aluno\n(curso, semestre, turno e modalidade);
+:Montar as tentativas, em ordem:\n1. o caminho escolhido do fluxo da categoria, se ela tem fluxo publicado\n    e não é a "Não classificado"\n2. o caminho escolhido do fluxo geral de "Não classificado"\n3. o caminho padrão do fluxo geral\nO caminho escolhido é o primeiro cujas condições casam com a matrícula;\nse nenhum casa, é o padrão.;
+repeat
+  :Tomar a próxima tentativa;
+  if (é o fluxo geral e a instituição não o tem?) then ([sim])
+    :Lançar erro: a instituição não tem o fluxo geral;
+    end
+  else ([não])
+    repeat
+      :Tomar a próxima etapa do caminho, pela ordem;
+      if (a etapa resolve um setor?\nsetor fixo ativo; coordenação, se o curso tem;\nliderança, se o semestre tem e o chamado tem conversa) then ([sim])
+        :Destino = setor da etapa;
+      else ([não])
+        :Pular a etapa;
+      endif
+    repeat while (há etapa e ainda não há destino?) is ([sim]) not ([não])
+  endif
+repeat while (há tentativa e ainda não há destino?) is ([sim]) not ([não])
+if (nenhuma etapa resolveu um destino?) then ([sim])
+  :Destino = último setor do caminho padrão do fluxo geral,\nsem fluxo e sem etapa;
+else ([não])
+endif
+:Abrir o chamado no setor do destino, com o fluxo e a etapa;
+if (o chamado tem fluxo e etapa?) then ([sim])
+  repeat
+    :Esperar o fim do prazo da etapa;
+    if (Aberto ou Em atendimento, sem resposta pública da equipe na etapa?) then ([sim])
+      if (há etapa seguinte que resolve um setor, sem contar a liderança?) then ([sim])
+        :Subir o chamado para o setor da etapa seguinte;
+      else ([não])
+      endif
+    else ([não])
+    endif
+  repeat while (o chamado subiu de etapa?) is ([sim]) not ([não])
+else ([não])
+endif
+stop
+@enduml

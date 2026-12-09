@@ -1,0 +1,66 @@
+@startuml sequencia-rag
+skinparam shadowing false
+
+title sd Conversar com o assistente
+
+actor "estudante:Aluno" as Aluno
+participant "spa:Front-end" as Spa
+participant "api:Esclari.Api" as Api
+participant "bd:PostgreSQL" as Bd
+participant "arquivos:S3" as S3
+participant "provedor:ProvedorIA" as Ia
+
+Aluno -> Spa : escrever(mensagem, anexos)
+Spa -> Api : enviarMensagem(conversa, mensagem, anexos)
+alt limite por minuto, texto ou anexo inválido, conversa encerrada ou cheia
+  Api --> Spa : 429, 400, 409, 413 ou 415
+else mensagem aceita
+  opt a mensagem traz anexos
+    Api -> S3 : gravar(instituicao, anexos)
+    S3 --> Api : chaves
+  end
+  Api -> Bd : gravarMensagemDoAluno(conversa, mensagem, anexos)
+  Bd --> Api : gravada
+  Api -> Ia : gerarEmbedding(consultaMascarada)
+  Ia --> Api : vetor ou falha
+  Api -> Bd : buscarFontes(vetor, 5)
+  Bd --> Api : até 5 trechos de fontes vigentes
+  opt as últimas 10 mensagens têm anexos
+    Api -> S3 : baixar(anexos)
+    S3 --> Api : conteúdo ou falha
+  end
+  alt embedding, busca ou leitura de anexo falhou
+    Api -> Api : rebaixar(sem_base)
+  else fontes e anexos lidos
+    Api -> Api : montarPrompt(mensagensMascaradas, trechos, categorias)
+    Api -> Ia : gerarResposta(prompt)
+    Ia --> Api : saída em JSON ou falha
+    alt provedor falhou, passou de 20 s ou devolveu tipo desconhecido
+      Api -> Api : rebaixar(sem_base)
+    else saída recebida
+      Api -> Api : classificar(saida, trechos)
+      alt tipo resposta, com fontes, trechos, links e números conferidos
+        Api -> Api : definirTipo(resposta)
+      else tipo pergunta válida
+        Api -> Api : definirTipo(pergunta)
+      else tipo transferir
+        Api -> Api : definirTipo(transferir)
+      else tipo fora_do_escopo ou código no texto
+        Api -> Api : definirTipo(fora_do_escopo)
+      else tipo sem_base, conferência reprovada ou pergunta inválida
+        Api -> Api : definirTipo(sem_base)
+      end
+    end
+  end
+  Api -> Bd : gravarRespostaDoAssistente(tipo, texto, citacoes, categoria)
+  Bd --> Api : gravada
+  Api --> Spa : 200 tipo e texto da resposta
+  Spa -> Aluno : exibirResposta(tipo, texto)
+end
+note right of Api
+  O texto fixo de sem_base ("não encontrei") e o de
+  transferir oferecem o atendente (caso de uso Falar com atendente).
+  As mensagens e os anexos da conversa vão ao
+  provedor; só o texto é mascarado (RNF-18).
+end note
+@enduml

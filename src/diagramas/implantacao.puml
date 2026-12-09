@@ -1,0 +1,52 @@
+@startuml implantacao
+skinparam shadowing false
+skinparam ranksep 40
+skinparam nodesep 15
+left to right direction
+
+title dep Implantação
+
+node "Navegador\n(celular ou computador)" <<device>> as Nav {
+  artifact "SPA/PWA\ncom service worker" as Spa
+}
+
+node "Contêiner api" <<container>> as Api {
+  node ".NET 10 (aspnet:10.0)" <<executionEnvironment>> as Net {
+    artifact "Esclari.Api.dll" as Dll
+    artifact "wwwroot\n(SPA compilada)" as Www
+  }
+}
+
+node "Contêiner postgres" <<container>> as Pg {
+  artifact "PostgreSQL 18\ncom pgvector" as PgApp
+  artifact "volume pgdata" as PgVol
+}
+
+node "Contêiner minio" <<container>> as Minio {
+  artifact "MinIO\nbucket versionado" as MinioApp
+  artifact "volume miniodata" as MinioVol
+}
+
+node "Contêiner docling\n(opcional)" <<container>> as Docling {
+  artifact "Docling Serve" as DoclingApp
+}
+
+node "Contêiner mailpit" <<desenvolvimento>> as Mailpit {
+  artifact "Mailpit\n(caixa de e-mail de teste)" as MailpitApp
+}
+
+node "Provedor de IA" <<serviço externo>> as Ia
+node "Serviço Web Push\ndo navegador" <<serviço externo>> as WebPush
+node "Servidor SMTP\n(produção)" <<serviço externo>> as Smtp
+
+Nav --> Api : HTTP 8080: JSON\ne WebSocket (SignalR)
+Api --> Pg : TCP 5432 (SQL)
+Api --> Minio : HTTP 9000 (S3)
+Api ..> Docling : HTTP 5001 (PDF)
+Api --> Mailpit : SMTP 1025
+Api --> Smtp : SMTP
+Api --> Ia : HTTPS (chat e embeddings)
+Api --> WebPush : HTTPS (Web Push, VAPID)
+WebPush -[norank]-> Nav : notificação push
+
+@enduml

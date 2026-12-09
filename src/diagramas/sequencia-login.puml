@@ -1,32 +1,47 @@
 @startuml sequencia-login
 skinparam shadowing false
-autonumber
 
-actor Usuário as Usuario
-participant "Front-end SPA/PWA" as Front
-participant "API REST" as Api
-database PostgreSQL as Banco
+title sd Entrar no Esclari
 
-Usuario -> Front : informa e-mail e senha
-Front -> Api : envia as credenciais (HTTPS/JSON)
-Api -> Banco : lê a conta pelo e-mail
-Banco --> Api : conta, situação e perfis
-Api -> Api : compara a senha com o hash guardado (RNF-15)
-alt e-mail ou senha não conferem (E1)
-  Api --> Front : recusa o acesso
-  Front -> Usuario : informa que o e-mail ou a senha não conferem
-else a conta está inativa (E2, RNF-14)
-  Api --> Front : recusa o acesso
-  Front -> Usuario : informa que a conta está inativa
-else acesso válido
-  Api -> Api : identifica os perfis do usuário (RF-702)
-  Api --> Front : sessão autenticada e perfis do usuário
-  alt o usuário tem um perfil
-    Front -> Usuario : abre a tela inicial do perfil
-  else o usuário tem mais de um perfil (RNF-16)
-    Front -> Usuario : pede que escolha com qual perfil entrar
-    Usuario -> Front : escolhe o perfil
-    Front -> Usuario : abre a tela inicial do perfil escolhido
+actor "pessoa:Usuário" as Usuario
+participant "spa:Front-end" as Spa
+participant "api:Esclari.Api" as Api
+participant "bd:PostgreSQL" as Bd
+
+Usuario -> Spa : informar(instituicao, cpf, senha)
+Spa -> Api : login(instituicao, cpf, senha)
+alt mais de 5 tentativas por minuto do mesmo IP
+  Api --> Spa : 429 Muitas requisições
+else CPF inválido ou senha em branco
+  Api --> Spa : 400 com o campo a corrigir
+else dados bem formados
+  Api -> Bd : buscarUsuario(instituicao, cpf)
+  Bd --> Api : usuário ou nada
+  Api -> Api : conferirSenha(senha, hash)
+  alt instituição, CPF, senha ou conta não conferem, ou conta inativa
+    Api --> Spa : 401 "CPF ou senha inválidos." (a mesma resposta nos quatro casos)
+  else conta com verificação em duas etapas
+    Api --> Spa : 200 etapa CODIGO e cookie esclari.etapa (5 minutos)
+    Spa -> Usuario : pedirCodigo()
+    Usuario -> Spa : informar(codigo)
+    Spa -> Api : codigo(codigo)
+    alt código do aplicativo ou de recuperação confere
+      Api -> Bd : registrarUsoDoCodigo(usuario, codigo)
+      Bd --> Api : uso registrado
+      Api --> Spa : 200 usuário, tipo e funções, e cookie esclari.auth
+    else código errado ou etapa expirada
+      Api --> Spa : 401 "Código inválido." ou "Sua entrada expirou."
+    end
+  else conta sem verificação em duas etapas
+    Api --> Spa : 200 usuário, tipo e funções, e cookie esclari.auth
   end
 end
+note right of Api
+  Sem usuário, a senha é conferida contra um hash
+  fictício, para a resposta não revelar se o CPF existe.
+  O tipo e as funções só aparecem na resposta do
+  login (RNF-16); não há escolha de perfil.
+  A sessão cai após 1 hora sem uso ou 8 horas
+  depois da entrada.
+end note
 @enduml

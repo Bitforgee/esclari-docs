@@ -1,32 +1,62 @@
 @startuml sequencia-chamado
 skinparam shadowing false
-autonumber
 
-actor Aluno
-participant "Front-end SPA/PWA" as Front
-participant "API REST" as Api
-database PostgreSQL as Banco
+title sd Falar com atendente
 
-Front -> Aluno : oferece registrar o pedido como chamado
-Aluno -> Front : acrescenta uma descrição, se quiser
-alt o aluno confirma
-  Aluno -> Front : confirma
-  Front -> Api : cria o chamado (HTTPS/JSON)
-  Api -> Banco : grava o chamado Aberto, sem responsável, com solicitante, curso,\nsemestre, transcrição, artigos exibidos, título, categoria e número ESC-NNNNNN
-  Api -> Banco : lê a regra de roteamento da categoria
-  Banco --> Api : regra
-  alt a regra define o setor (fixo ou coordenação do curso)
-    Api -> Banco : coloca o chamado na fila do setor de destino (RF-501)
-  else sem regra, Não classificado ou curso sem coordenação (E1)
-    Api -> Banco : coloca o chamado na fila do setor de triagem
-  end
-  Api -> Banco : registra a criação no histórico (RF-417)
-  Api -> Banco : encerra a conversa como escalada
-  Api --> Front : número ESC-NNNNNN
-  Front -> Aluno : mostra o número e inclui o chamado na lista
-else o aluno não confirma (A1)
-  Aluno -> Front : recusa
-  Front -> Api : recusa o chamado
-  Api -> Banco : encerra a conversa como recusada
+actor "estudante:Aluno" as Aluno
+participant "spa:Front-end" as Spa
+participant "api:Esclari.Api" as Api
+participant "bd:PostgreSQL" as Bd
+participant "hub:TempoReal" as Hub
+
+Aluno -> Spa : pedirAtendente(conversa)
+Spa -> Api : verDestino(conversa, matricula, categoria)
+Api -> Bd : lerMatriculasEOpcoes(conversa)
+Bd --> Api : matrículas ativas, assunto sugerido e alternativas
+Api --> Spa : opções de assunto e aviso do destino
+opt o aluno tem mais de uma matrícula ativa
+  Spa -> Aluno : pedirMatricula(matriculas)
+  Aluno -> Spa : escolherMatricula(matricula)
 end
+opt o assistente ficou em dúvida entre assuntos
+  Spa -> Aluno : pedirAssunto(opcoes)
+  Aluno -> Spa : escolherAssunto(categoria)
+end
+alt o aluno confirma
+  Aluno -> Spa : confirmar()
+  Spa -> Api : transferir(conversa, matricula, categoria)
+  alt a conversa já tem chamado, por repetição ou pedido simultâneo
+    Api -> Bd : lerChamadoDaConversa(conversa)
+    Bd --> Api : chamado existente
+    Api --> Spa : 200 o mesmo número e o mesmo setor
+  else matrícula inválida ou assunto não escolhido
+    Api --> Spa : 400 com o campo a corrigir
+  else primeiro pedido da conversa
+    alt o aluno escolheu o assunto
+      Api -> Api : definirCategoria(escolhida, ALUNO)
+    else o assistente sugeriu uma categoria ativa
+      Api -> Api : definirCategoria(sugerida, IA)
+    else o assistente citou um artigo
+      Api -> Api : definirCategoria(doArtigo, ARTIGO)
+    else nenhuma das anteriores
+      Api -> Api : definirCategoria(naoClassificado, PADRAO)
+    end
+    Api -> Api : rotear(categoria, matricula)
+    ref over Api : Roteamento por fluxo
+    Api -> Bd : abrirChamado(conversa, matricula, categoria, setor, etapa)
+    Bd --> Api : chamado ESC-NNNNNN em Aberto
+    Api ->> Hub : avisarFila(setor)
+    Api --> Spa : 201 número, estado e setor
+    Spa -> Aluno : mostrarNumero(numero, setor)
+  end
+else o aluno volta à conversa
+  Aluno -> Spa : voltarAConversa()
+end
+note right of Api
+  Na mesma transação, o banco numera o chamado
+  (contador da instituição, formato ESC-NNNNNN),
+  grava o chamado, o evento de criação no histórico
+  e a conversa como transferida. A abertura não
+  envia e-mail nem push; só o tempo real avisa a fila.
+end note
 @enduml

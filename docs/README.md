@@ -47,7 +47,7 @@ Os diagramas seguem a UML 2.5.1 (OMG, formal/17-12-05). O checklist completo, co
 | Classes | Os tipos primitivos são `Boolean`, `Integer`, `String`, `UnlimitedNatural` e `Real`; os demais (como `DateTime`) são declarados como «dataType» ou «enumeration». A multiplicidade vai entre colchetes depois do tipo e nas pontas da associação, e o rótulo da ponta é o papel. Associação com atributos é classe de associação, e atributo que repete uma associação não se desenha. Operação sem retorno não leva tipo. |
 | Componentes | O componente leva «component»; a interface fornecida é o pirulito e a requerida é o soquete; a dependência é tracejada. |
 | Implantação | Nó, ambiente de execução e artefato; o artefato que manifesta o componente fica dentro do nó, e não o componente. O caminho entre nós leva o protocolo. `cloud` e `database` não são elementos UML: usa-se `node` ou `artifact` com estereótipo. |
-| Todos | Nome e tipo do diagrama (`uc`, `stm`, `act`, `sd`, `cmp`, `class`), no título. |
+| Todos | Nome e tipo do diagrama (`uc`, `stm`, `act`, `sd`, `cmp`, `dep` e `class`), no título; o tipo `dep` é o da implantação, a conferir no Anexo A da especificação. |
 
 O que a UML manda e o PlantUML não desenha, ou o que o grupo decidiu manter, está registrado neste quadro:
 
@@ -55,10 +55,11 @@ O que a UML manda e o PlantUML não desenha, ou o que o grupo decidiu manter, es
 | --- | --- | --- |
 | `modelo-conceitual` em notação de Chen e `modelo-logico` em pé de galinha | Não são notações UML; o curso espera modelos ER | Frase no capítulo 05, antes das duas figuras |
 | Cores e legenda de status dos casos de uso | A cor não tem semântica na UML; é uma anotação do projeto | Texto da seção "Diagrama de casos de uso" do capítulo 02 |
-| Moldura com cabeçalho (`uc [...]`, `stm [...]`) | O PlantUML não desenha o cabeçalho da moldura; o título do diagrama e a legenda da figura o substituem | Este quadro |
+| Moldura com cabeçalho (`uc [...]`, `stm [...]`, `act [...]`, `sd [...]`, `cmp [...]` e `dep [...]`) | O PlantUML não desenha o cabeçalho da moldura; o título do diagrama e a legenda da figura o substituem | Este quadro |
 | Compartimento "extension points" do caso de uso | O PlantUML não desenha o compartimento; o ponto de extensão vai na nota da relação | Este quadro |
 | Código F1 a F13 antes do gatilho da transição, exceto na seta do estado inicial, que só leva efeito (o F1 vai numa nota) | Liga a seta ao Quadro 2.6; a gramática da transição não tem lugar para o código | Texto da Figura 2.1 no capítulo 02 |
-| Numeração das mensagens nos diagramas de sequência, se mantida | É notação de diagrama de comunicação | A change que redesenhar a sequência |
+| Ambiente de execução e artefato no diagrama de implantação | O PlantUML não tem o elemento «executionEnvironment» nem o artefato que manifesta o componente; o ambiente é um `node` aninhado, com o estereótipo, e o artefato fica dentro do nó | Este quadro |
+| Evento de tempo no diagrama de atividades | O PlantUML não desenha o evento de tempo (a ampulheta); o prazo da etapa é uma ação chamada "Esperar o fim do prazo da etapa" | Este quadro |
 
 ## Correspondência com o documento final (Apêndice D.5)
 

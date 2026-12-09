@@ -1,32 +1,57 @@
 @startuml arquitetura
 skinparam shadowing false
-skinparam componentStyle rectangle
+skinparam ranksep 30
+skinparam nodesep 15
 left to right direction
 
-actor "Aluno, Atendente\ne Administrador" as Usuario
+title cmp Arquitetura
 
-package "Camada de apresentação" #F5F5F5 {
-  node "Navegador (celular ou computador)" {
-    component "Front-end SPA/PWA\nReact + Vite + vite-plugin-pwa\nmanifesto e service worker" as Frontend
-  }
+component "Front-end PWA\n(React, Vite, TypeScript)" as Front <<component>>
+
+component "Esclari.Api\n(ASP.NET Core, .NET 10)" as Api <<component>> {
+  component "Acesso" as Acesso <<component>>
+  component "Instituições" as Instituicoes <<component>>
+  component "Assistente" as Assistente <<component>>
+  component "Chamados" as Chamados <<component>>
+  component "Conhecimento" as Conhecimento <<component>>
+  component "Administração" as Administracao <<component>>
+  component "Indicadores" as Indicadores <<component>>
+  component "Dados\n(domínio)" as Dados <<component>>
 }
 
-package "Camada de aplicação" #F5F5F5 {
-  node "Servidor de aplicação" {
-    component "API REST\nASP.NET Core Web API (.NET 10)\nASP.NET Core Identity" as Api
-  }
-}
+() "API HTTP/JSON" as IApi
+() "Tempo real\n(SignalR)" as ITempoReal
 
-package "Camada de dados" #F5F5F5 {
-  database "PostgreSQL" as Banco
-}
+Front ..> IApi : usa
+Front ..> ITempoReal : usa
+IApi -- Api
+ITempoReal -- Api
 
-cloud "Provedor de IA\n(externo)" as IA
-cloud "Serviço de e-mail\n(externo)" as Email
+component "PostgreSQL 18\ncom pgvector" as Postgres <<component>>
+component "Armazenamento de objetos\n(MinIO)" as Minio <<component>>
+component "Servidor SMTP" as Smtp <<component>>
+component "Serviço Web Push\ndo navegador" as WebPush <<component>>
+component "Provedor de IA\n(OpenAI por padrão)" as Ia <<component>>
+component "Docling Serve\n(opcional)" as Docling <<component>>
 
-Usuario --> Frontend : usa
-Frontend --> Api : HTTPS / JSON
-Api --> Banco : SQL
-Api --> IA : pergunta + artigos publicados
-Api --> Email : notificações ao aluno
+() "SQL" as ISql
+() "S3" as IS3
+() "SMTP" as ISmtp
+() "Web Push\n(VAPID)" as IWebPush
+() "chat/completions\ne embeddings" as IIa
+() "Conversão\nde PDF" as IPdf
+
+Api -( ISql
+Api -( IS3
+Api -( ISmtp
+Api -( IWebPush
+Api -( IIa
+Api -( IPdf
+
+ISql -- Postgres
+IS3 -- Minio
+ISmtp -- Smtp
+IWebPush -- WebPush
+IIa -- Ia
+IPdf -- Docling
 @enduml

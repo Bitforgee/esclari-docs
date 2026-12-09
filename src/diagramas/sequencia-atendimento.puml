@@ -1,34 +1,85 @@
 @startuml sequencia-atendimento
 skinparam shadowing false
-autonumber
 
-actor Atendente
-participant "Front-end SPA/PWA" as Front
-participant "API REST" as Api
-database PostgreSQL as Banco
-participant "Serviço de e-mail" as Email
+title sd Atender o chamado
 
-Atendente -> Front : abre a fila dos seus setores
-Front -> Api : pede a fila (HTTPS/JSON)
-Api -> Banco : lê os chamados dos setores do atendente (RNF-13)
-Api --> Front : fila
-Atendente -> Front : assume o chamado
-Front -> Api : assumir
-Api -> Banco : define o responsável e muda de Aberto para Em atendimento (F2)
-Api -> Banco : registra a ação no histórico (RF-417)
-Front -> Atendente : mostra a transcrição, o curso, o semestre e os artigos exibidos
-alt resposta pública
-  Atendente -> Front : escreve a resposta, com anexo opcional
-  Front -> Api : envia a resposta
-  Api -> Banco : registra a resposta no histórico
-  Api -> Email : e-mail ao aluno (RF-416)
-else nota interna (A2)
-  Atendente -> Front : escreve a nota interna
-  Front -> Api : envia a nota
-  Api -> Banco : registra a nota, que o aluno não vê
+actor "equipe:Atendente" as Atendente
+actor "estudante:Aluno" as Aluno
+participant "spa:Front-end" as Spa
+participant "api:Esclari.Api" as Api
+participant "bd:PostgreSQL" as Bd
+participant "agendador:Agendador" as Agendador
+participant "smtp:ServidorSMTP" as Smtp
+participant "push:ServicoWebPush" as Push
+
+Atendente -> Spa : abrirFila()
+Spa -> Api : listarChamados(fila)
+Api -> Bd : lerChamadosDosSetores(atendente)
+Bd --> Api : chamados do setor, do mais antigo ao mais novo
+Api --> Spa : 200 fila do setor
+
+Atendente -> Spa : assumir(chamado)
+Spa -> Api : assumir(chamado)
+alt chamado fora do setor ou estado que não permite assumir
+  Api --> Spa : 403 ou 409
+else chamado do setor do atendente
+  Api -> Bd : gravarAssuncao(chamado, atendente, versao)
+  alt versão xmin diferente da lida
+    Bd --> Api : conflito de versão
+    Api --> Spa : 409 "Recarregue e tente de novo."
+  else versão confere
+    Bd --> Api : chamado Em atendimento, com responsável
+    Api ->> Spa : chamadoMudou(numero)
+    Api --> Spa : 200 detalhe do chamado
+  end
 end
-Atendente -> Front : resolve, com o texto da resolução (UC-305)
-Front -> Api : resolver
-Api -> Banco : muda para Resolvido e registra no histórico (F5)
-Api -> Email : e-mail ao aluno (RF-416)
+
+Atendente -> Spa : responder(chamado, texto, tipo)
+Spa -> Api : responder(chamado, texto, tipo)
+alt nota interna
+  Api -> Bd : gravarNota(chamado, texto)
+  Bd --> Api : gravada
+  Api --> Spa : 200 sem aviso ao aluno
+else resposta pública
+  Api -> Bd : gravarResposta(chamado, texto, versao)
+  Bd --> Api : gravada, com e-mail e push na fila
+  Api ->> Spa : chamadoMudou(numero)
+  Api --> Spa : 200 detalhe do chamado
+end
+
+Atendente -> Spa : resolver(chamado, resolucao)
+Spa -> Api : resolver(chamado, resolucao)
+Api -> Bd : gravarResolucao(chamado, resolucao, versao)
+Bd --> Api : chamado Resolvido, com e-mail e push na fila
+Api ->> Spa : chamadoMudou(numero)
+Api --> Spa : 200 detalhe do chamado
+
+loop a cada 60 segundos, até 5 tentativas por aviso
+  Agendador -> Bd : lerFilasDeAviso()
+  Bd --> Agendador : e-mails e pushes pendentes
+  Agendador ->> Smtp : enviarEmail(aluno, assunto, corpo)
+  Agendador ->> Push : enviarPush(aparelho, chamado)
+end
+Smtp ->> Aluno : entregarEmail(chamado)
+Push ->> Aluno : entregarPush(chamado)
+
+Aluno -> Spa : decidirResolucao(chamado)
+alt o aluno confirma a resolução
+  Spa -> Api : confirmar(chamado)
+  Api -> Bd : gravarConfirmacao(chamado)
+  Bd --> Api : chamado Fechado, motivo confirmado
+else o aluno rejeita no prazo, com motivo
+  Spa -> Api : rejeitar(chamado, motivo)
+  Api -> Bd : gravarRejeicao(chamado, motivo)
+  Bd --> Api : chamado de volta a Em atendimento ou Aberto
+end
+Api ->> Spa : chamadoMudou(numero)
+Api --> Spa : 200 detalhe do chamado
+
+note right of Api
+  Toda gravação no chamado confere a versão do
+  registro (xmin): se outra pessoa gravou antes,
+  a API responde 409 e pede para recarregar.
+  A nota interna nunca gera e-mail nem push.
+end note
 @enduml
