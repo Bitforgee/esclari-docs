@@ -27,6 +27,7 @@ O capítulo 04 mostra as telas do protótipo em Bootstrap, e o capítulo 06 desc
 - **Telas do protótipo**: saem do capítulo; um parágrafo cita o protótipo como etapa de validação, com o link do GitHub Pages.
 - **Template** (cap. 06) reescrito: marca Esclari, tokens de cor e tipografia, temas claro e escuro, cor da instituição com contraste mínimo de 4,5:1, componentes shadcn usados, layout de painel com barra lateral, barra inferior abaixo de 768 px, tutorial guiado e acessibilidade (alvos de toque, foco).
 - **Validação com o cliente**: continua pendente e registrada como pendente.
+- Os diagramas seguem o checklist de `docs-diagramas-uml` (D2), e os desvios do D7 são deste diagrama.
 
 ## Capabilities
 

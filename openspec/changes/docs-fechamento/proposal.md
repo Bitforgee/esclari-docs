@@ -24,6 +24,7 @@ Depois das changes 1 a 7, sobram os capítulos de processo e apresentação (03,
 - **`README.md` (raiz)**: visão do produto, situação na data do commit, link para `Bitforgee/Esclari`, como navegar a documentação. Remove o "como rodar" do backend apagado.
 - **`docs/README.md`**: índice com os capítulos e o anexo; lista de figuras atualizada, com todos os `.puml` e PNG; geração dos diagramas pelo servidor PlantUML local em Docker (`http://localhost:8085`), por meio do MCP `plantuml` ou de `curl` com `Content-Type: text/plain; charset=utf-8`, substituindo a instrução atual (`java -jar plantuml.jar` / servidor público); correspondência com o Apêndice D.5.
 - **Conferência final**: toda figura citada existe; todo `.puml` tem PNG do mesmo nome e vice-versa; nenhum ID antigo fora de `requisitos-abnt-v1/`; nenhum "[a preencher]" sem dono.
+- Os diagramas seguem o checklist de `docs-diagramas-uml` (D2), e os desvios do D7 são deste diagrama.
 
 ## Capabilities
 

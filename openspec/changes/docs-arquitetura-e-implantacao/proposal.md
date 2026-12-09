@@ -23,6 +23,7 @@ O capítulo 05 descreve uma arquitetura proposta (PWA, API com Identity, Postgre
   - `sequencia-chamado.puml`: revisado (transferir, escolha do assunto e da matrícula, protocolo `ESC-`, entrada no fluxo).
   - `sequencia-atendimento.puml`: revisado (fila, assumir, responder com push, e-mail e tempo real, resolver).
   - `roteamento-por-fluxo.puml`: novo, diagrama de atividades da escolha do caminho, das etapas puladas, da subida por prazo e do fallback para "Não classificado" → Triagem.
+- Os diagramas seguem o checklist de `docs-diagramas-uml` (D2), e os desvios do D7 são deste diagrama.
 
 ## Capabilities
 

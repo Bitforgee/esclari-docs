@@ -19,6 +19,7 @@ O diagrama de classes e os modelos conceitual e lógico do capítulo 05 têm 13 
 - **Modelo conceitual** (`modelo-conceitual.puml`, notação de Chen) e **modelo lógico** (`modelo-logico.puml`, pé de galinha) reescritos, com as garantias do banco: `instituicao_id` com filtro global, contador de protocolo por instituição, unicidade de CPF por instituição, um fluxo por categoria, uma categoria padrão e uma Triagem por instituição, e `xmin` para concorrência.
 - **Fora do diagrama**: entidades "além do MVP" (OperadorPlataforma, AuditoriaPlataforma, PlataformaMoodle, VinculoMoodle, LtiLancamento, TokenMcp, ConfiguracaoIa e ImagemInstituicao) são listadas em nota, para o anexo da change 8. A tabela legada `usuario_papel` é citada como não usada.
 - Os 3 PNG são gerados de novo em `docs/diagramas/`.
+- Os diagramas seguem o checklist de `docs-diagramas-uml` (D2), e os desvios do D7 são deste diagrama.
 
 ## Capabilities
 
