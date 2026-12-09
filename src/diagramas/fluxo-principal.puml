@@ -1,80 +1,90 @@
 @startuml fluxo-principal
 skinparam shadowing false
 
-|Usuário|
+title act Fluxo principal
+
+|Aluno|
 start
-:Entrar no Esclari com e-mail e senha (RNF-15);
-|Esclari (sistema)|
-:Conferir a senha e se a conta está ativa (RNF-14);
-if (Acesso válido?) then ([sim])
+if (Primeiro acesso, sem senha?) then ([sim])
+  :Criar a senha pelo link de uso único enviado ao e-mail (UC-102, RF-102);
 else ([não])
-  :Recusar o acesso;
+endif
+:Escolher a instituição e entrar com o CPF e a senha (UC-101, RF-101);
+|Esclari|
+if (CPF, senha e conta conferem?) then ([sim])
+else ([não])
+  :Recusar o acesso, com a mesma mensagem para qualquer causa (RF-101);
   stop
 endif
-:Identificar os perfis do usuário (RF-702);
-if (Mais de um perfil?) then ([sim])
-  |Usuário|
-  :Escolher com qual perfil entrar (RNF-16);
-  |Esclari (sistema)|
-else ([não])
-endif
-:Abrir a tela inicial do perfil (RNF-16);
-note right
-  O atendente e o administrador entram
-  pelo mesmo caminho. Daqui em diante,
-  o fluxo segue com o perfil Aluno.
-end note
 |Aluno|
-:Abrir o assistente e escrever a dúvida (RF-201);
-|Esclari (sistema)|
-:Procurar um artigo publicado sobre a dúvida (RF-202);
-if (Há artigo publicado?) then ([sim])
-  :Responder com o artigo e a versão usados (RF-209);
+:Escrever a dúvida ao assistente (UC-201, RF-201);
+|Esclari|
+:Procurar nas fontes vigentes e conferir a resposta (RF-202);
+if (Há base para responder?) then ([sim])
+  :Mostrar a resposta e perguntar "Isso resolveu?" (RF-207);
   |Aluno|
-  :Responder se a dúvida foi resolvida (RF-207);
-  |Esclari (sistema)|
-  if (Isso resolveu?) then ([não])
-  else ([sim])
-    :Encerrar a conversa como resolvida (RF-208);
+  :Responder Sim ou Não (RF-207);
+  |Esclari|
+  if (A resposta resolveu?) then ([sim])
+    :Encerrar a conversa como resolvida pelo autoatendimento (RF-208);
     stop
+  else ([não])
   endif
 else ([não])
-  :Avisar que não encontrou resposta;
+  :Avisar que não encontrou a informação e destacar "Falar com atendente" (RF-204);
 endif
-:Oferecer abrir um chamado (RF-204);
 |Aluno|
-:Aceitar ou recusar o chamado;
-|Esclari (sistema)|
-if (Aluno confirma o chamado?) then ([sim])
+if (Pede para falar com um atendente?) then ([sim])
+  :Escolher "Falar com atendente" (UC-203, RF-301);
 else ([não])
-  :Encerrar a conversa como recusada;
+  :Escolher "Encerrar conversa" (RF-208);
+  |Esclari|
+  :Registrar o desfecho "encerrada pelo aluno" (RF-208);
   stop
 endif
-:Criar o chamado com o contexto da conversa e o protocolo ESC-NNNNNN (RF-307, RF-301, RF-305 e RF-306);
-:Rotear pela categoria ou para o setor de triagem (RF-403, RF-501);
-|Atendente|
-repeat
-  :Ver o chamado na fila do setor;
-backward:Encaminhar ao setor certo, com o motivo (RF-410);
-repeat while (Setor correto?) is ([não]) not ([sim])
-(A)
-:Assumir, responder ao aluno e registrar notas internas (RF-401, RF-405);
-:Resolver o chamado com o texto da resolução;
-|Aluno|
-if (Aluno confirma a resolução?) then ([não])
-  :Rejeitar a resolução, com o motivo (F6);
-  (A)
-  detach
-else ([sim])
+|Esclari|
+:Pedir o assunto, se houver dúvida, e a matrícula, se houver mais de uma (UC-204, UC-205, RF-302, RF-303);
+if (A primeira etapa do fluxo é a liderança do semestre?) then ([sim])
+  :Avisar o aluno de que a liderança da turma vê nome, curso, semestre e resumo, e não a conversa (UC-203);
+else ([não])
 endif
-|Esclari (sistema)|
-:Fechar o chamado e manter cada passo no histórico (RF-402, RF-417);
+|Aluno|
+:Confirmar o pedido (RF-301);
+|Esclari|
+:Criar o chamado Aberto, com o contexto da conversa e o protocolo ESC-NNNNNN (F1, RF-305, RF-306, RF-307);
+:Rotear pelo fluxo da categoria; sem fluxo publicado, ou sem etapa que resolva um destino, vale o fluxo geral de "Não classificado" (RF-501, RF-502);
+|Equipe|
+repeat
+  repeat
+    :Ver o chamado na fila do setor (UC-301, RF-403);
+  backward:Encaminhar ao setor certo, com o motivo (F9, RF-410);
+  repeat while (O chamado é do setor?) is ([não]) not ([sim])
+  :Assumir o chamado (F2, RF-404);
+  :Responder ao aluno e registrar notas internas (UC-303, RF-405);
+  if (Falta informação do aluno?) then ([sim])
+    :Marcar a resposta como "aguardando o aluno" (F3, UC-304);
+    |Aluno|
+    :Responder ao setor (F4, UC-207);
+    |Equipe|
+  else ([não])
+  endif
+  :Resolver o chamado com o texto da resolução (F5, UC-305, RF-408);
+  |Aluno|
+  :Confirmar ou rejeitar a resolução (UC-208, RF-408);
+backward:Rejeitar com o motivo e devolver o chamado à equipe (F6, RF-408);
+repeat while (O aluno rejeitou a resolução?) is ([sim]) not ([não])
+|Esclari|
+:Fechar o chamado e manter cada passo no histórico (F7, RF-402, RF-417);
 note right
-  Se o aluno não responder em 7 dias,
-  o chamado fecha sozinho (UC-604).
+  Sem resposta do aluno em 7 dias, o sistema
+  resolve o chamado que aguarda (F12) e fecha
+  o que já está resolvido (F7), nos prazos
+  do Quadro 2.11 (RF-418).
+  Sem resposta pública da equipe no prazo da
+  etapa, o sistema sobe o chamado para a etapa
+  seguinte do fluxo (F10, RF-506).
 end note
-|Administrador|
-:Acompanhar os indicadores do atendimento (RF-801);
-:Manter a base de conhecimento (RF-602);
+|Gestor|
+:Consultar os indicadores do atendimento (UC-509, RF-801 a RF-803);
 stop
 @enduml
