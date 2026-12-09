@@ -50,11 +50,11 @@ Nenhuma.
 ## Dimensões
 
 - Validação e limites: n/a, a change só reorganiza e confere texto. A conferência final cobre os links quebrados.
-- Falha parcial: n/a.
+- Falha parcial: n/a, não há operação em etapas; a change só edita texto, e cada arquivo editado é independente dos demais.
 - Duplicatas: o anexo não repete requisitos do capítulo 02, só remete a eles.
 - Autorização: no anexo, o operador da plataforma é separado dos usuários da instituição (cookie próprio, 2FA obrigatório).
-- Concorrência: n/a.
+- Concorrência: n/a, não há escrita simultânea em dado; a change é feita por um agente na `main`, e as outras duas changes abertas só tocam arquivos de outro escopo (04, 06, `fluxo-principal.*` e as capturas).
 - Ciclo de vida dos dados: `docs/requisitos-abnt-v1/` intacto; protótipo citado como histórico.
 - Dependência externa: Moodle, provedor Google e clientes MCP descritos no anexo como integrações opcionais.
 - Transições de estado: situação da instituição no console (desativada, aguardando primeiro acesso, configurando, ativa), descrita no anexo.
-- Observabilidade: n/a.
+- Observabilidade: n/a, não há código nem serviço em execução; o rastro desta change é o `registro-do-apply.md`.
