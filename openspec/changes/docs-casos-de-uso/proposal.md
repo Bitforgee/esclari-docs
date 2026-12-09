@@ -6,7 +6,7 @@ Os 22 casos de uso do capítulo 02 seguem o fluxo de outubro (desfechos escalada
 
 ## What Changes
 
-- **Quadro de casos de uso** (hoje Quadro 2.9) refeito, com pacotes revistos:
+- **Quadro de casos de uso** (hoje Quadro 2.12) refeito, com pacotes revistos:
   - **Acesso**: entrar com CPF e senha, primeiro acesso, ativar e desativar o 2FA, trocar a senha.
   - **Atendimento ao aluno**: conversar com o assistente; anexar arquivo; falar com atendente, que inclui escolher o assunto e a matrícula; acompanhar a solicitação; responder; confirmar ou rejeitar a resolução; cancelar.
   - **Atendimento pelos setores**: consultar a fila; assumir; responder ou registrar nota, com resposta pronta e anexo; aguardar o aluno; resolver; encaminhar; subir de etapa; reclassificar; marcar como duplicado; criar artigo a partir do chamado.

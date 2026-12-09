@@ -15,13 +15,13 @@ Api --> Front : fila
 Atendente -> Front : assume o chamado
 Front -> Api : assumir
 Api -> Banco : define o responsável e muda de Aberto para Em atendimento (F2)
-Api -> Banco : registra a ação no histórico (RF-23)
+Api -> Banco : registra a ação no histórico (RF-417)
 Front -> Atendente : mostra a transcrição, o curso, o semestre e os artigos exibidos
 alt resposta pública
   Atendente -> Front : escreve a resposta, com anexo opcional
   Front -> Api : envia a resposta
   Api -> Banco : registra a resposta no histórico
-  Api -> Email : e-mail ao aluno (RF-22)
+  Api -> Email : e-mail ao aluno (RF-416)
 else nota interna (A2)
   Atendente -> Front : escreve a nota interna
   Front -> Api : envia a nota
@@ -30,5 +30,5 @@ end
 Atendente -> Front : resolve, com o texto da resolução (UC-07)
 Front -> Api : resolver
 Api -> Banco : muda para Resolvido e registra no histórico (F5)
-Api -> Email : e-mail ao aluno (RF-22)
+Api -> Email : e-mail ao aluno (RF-416)
 @enduml

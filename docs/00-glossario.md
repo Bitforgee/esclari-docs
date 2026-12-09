@@ -33,6 +33,8 @@ Quadro 0.1 — Termos do domínio
 | Linha de base | Valores do atendimento atual, informados pela coordenação, usados como referência para comparar o piloto |
 | Motivo de fechamento | Razão registrada no chamado fechado: confirmado pelo aluno, cancelado, duplicado ou fechado automaticamente |
 | Nota interna | Mensagem do chamado que só a equipe do setor vê |
+| Operador da plataforma | Pessoa da equipe do produto, de fora da instituição, que cria instituições e altera os parâmetros de cada uma, como os prazos; entra por um console próprio e não é um tipo de usuário da instituição |
+| Papel no chamado | Posição de uma pessoa em um chamado, calculada a cada consulta: aluno (o solicitante), atendente ou líder (tem a função de atender e está no setor do chamado; líder quando o setor é de liderança de semestre) ou leitura (vê todos os chamados, sem ser parte); é diferente do tipo de usuário |
 | Piloto | Primeiro uso do Esclari com usuários reais, em escala pequena: uma instituição, uma coordenação, os alunos de ADS, até três setores e de dez a trinta artigos |
 | Portal do Aluno | Sistema da instituição em que o aluno já resolve serviços como o boleto do semestre e o atestado de escolaridade |
 | Protocolo | Número do chamado no formato `ESC-NNNNNN`, com um contador por instituição (por exemplo, `ESC-000123`) |

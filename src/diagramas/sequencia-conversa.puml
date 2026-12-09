@@ -17,13 +17,13 @@ Banco --> Api : artigos
 alt há artigo publicado
   Api -> IA : pergunta + artigos publicados
   IA --> Api : resposta baseada no artigo
-  Api -> Banco : grava a mensagem e a cópia da resposta, com artigo e versão (RF-06)
+  Api -> Banco : grava a mensagem e a cópia da resposta, com artigo e versão (RF-209)
   Api --> Front : resposta (JSON)
   Front -> Aluno : mostra a resposta e pergunta "Isso resolveu?"
   alt o aluno responde Sim
     Aluno -> Front : Sim
     Front -> Api : envia a resposta
-    Api -> Banco : encerra a conversa como resolvida pelo autoatendimento (RF-05)
+    Api -> Banco : encerra a conversa como resolvida pelo autoatendimento (RF-208)
   else o aluno responde Não (A1)
     Aluno -> Front : Não
     Front -> Aluno : oferece abrir um chamado (UC-02)

@@ -1,0 +1,27 @@
+@startuml estados-artigo
+skinparam shadowing false
+hide empty description
+
+state Rascunho
+state Ativo
+state Arquivado
+
+[*] --> Rascunho : <back:white>criar artigo\n<back:white>(ou criar a partir de um chamado)
+Rascunho --> Ativo : <back:white>ativar
+Rascunho --> Arquivado : <back:white>arquivar
+Ativo --> Arquivado : <back:white>arquivar
+Arquivado --> Ativo : <back:white>ativar de novo
+note right of Ativo
+  Validade (12 meses por padrão), calculada na leitura:
+  vigente, vence em breve (até 30 dias) ou vencida.
+  O artigo vencido continua ativo,
+  mas o assistente deixa de usá-lo.
+  Renovar só estende a validade, sem nova versão.
+  Editar cria uma nova versão e refaz a validade,
+  em qualquer situação.
+end note
+
+note bottom of Arquivado
+  Renovar é recusado no arquivado.
+end note
+@enduml

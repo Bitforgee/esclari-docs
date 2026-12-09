@@ -42,24 +42,24 @@ Quadro 8.2 — Áreas do protótipo, requisitos e testes
 
 | Área | Requisitos | Testes |
 | --- | --- | --- |
-| Assistente | RF-01 a RF-07 | Unitários (`knowledge-service`, `conversation-service`) e ponta a ponta |
-| Conversa vira chamado | RF-08 a RF-10 | Unitários (`ticket-service`), integração e ponta a ponta |
-| Classificação e roteamento | RF-11, RF-12, RF-14 | Unitários (`routing-service`), ponta a ponta e teste manual por CDP (RF-14) |
-| Ciclo de vida do chamado | RF-15, RF-16 | Unitários (`ticket-service`), integração, ponta a ponta e regressão D1 |
-| Atendimento | RF-18, RF-20 | Unitários (`ticket-service`) e ponta a ponta |
-| Histórico | RF-23 | Integração e ponta a ponta |
-| Base de conhecimento | RF-24 a RF-26 | Unitários (CRUD de artigos) e smoke |
-| Indicadores | RF-27 (parcial) | Smoke e conferência manual dos cálculos |
+| Assistente | RF-201, RF-202, RF-207, RF-204, RF-208, RF-209 e RF-307 | Unitários (`knowledge-service`, `conversation-service`) e ponta a ponta |
+| Conversa vira chamado | RF-301, RF-305 e RF-306 | Unitários (`ticket-service`), integração e ponta a ponta |
+| Classificação e roteamento | RF-403, RF-501, RF-412 | Unitários (`routing-service`), ponta a ponta e teste manual por CDP (RF-412) |
+| Ciclo de vida do chamado | RF-401, RF-402 | Unitários (`ticket-service`), integração, ponta a ponta e regressão D1 |
+| Atendimento | RF-405, RF-410 | Unitários (`ticket-service`) e ponta a ponta |
+| Histórico | RF-417 | Integração e ponta a ponta |
+| Base de conhecimento | RF-601, RF-602 e RF-603 | Unitários (CRUD de artigos) e smoke |
+| Indicadores | RF-801 (parcial) | Smoke e conferência manual dos cálculos |
 | Acesso por perfil | RNF-13 | Unitários (`router`, `state`), integração, smoke e ponta a ponta |
 
 Fonte: elaborado pelos autores (2026), com base no README do protótipo e no relatório de homologação.
 
 Limites da cobertura, segundo o relatório de homologação:
 
-- RF-07 (no máximo um chamado por conversa) e RF-19 (mensagens não podem ser editadas nem excluídas) foram só verificados por inspeção do código.
-- RF-22 (e-mail ao aluno) não foi implementado, porque o protótipo não tem back-end.
-- RF-13 (exatamente um setor de triagem), RF-17 (assumir chamado de outro atendente) e RF-21 (anexos) não aparecem como testados no relatório de homologação.
-- RF-27 tem só parte dos indicadores implementada, com definições simplificadas.
+- RF-307 (no máximo um chamado por conversa) e RF-406 (mensagens não podem ser editadas nem excluídas) foram só verificados por inspeção do código.
+- RF-416 (e-mail ao aluno) não foi implementado, porque o protótipo não tem back-end.
+- RF-502 (exatamente um setor de triagem), RF-404 (assumir chamado de outro atendente) e RF-407 (anexos) não aparecem como testados no relatório de homologação.
+- RF-801 tem só parte dos indicadores implementada, com definições simplificadas.
 - O cadastro de usuários, cursos, setores, categorias e regras é só de leitura no protótipo.
 
 ## Como executar

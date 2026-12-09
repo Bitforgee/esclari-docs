@@ -30,11 +30,11 @@ Fonte: elaborado pelos autores (2026).
 
 **Banco de dados.** O PostgreSQL guarda os usuários, os setores, as categorias, os artigos e suas versões, as conversas, os chamados, as mensagens, os anexos e os eventos do histórico, conforme o modelo lógico (Figura 5.8). A aplicação não oferece nenhum meio de alterar ou apagar chamados, mensagens e eventos do histórico (RNF-06). O banco guarda o nome, o tipo e o tamanho de cada anexo; o local de armazenamento dos arquivos: [a preencher pelo grupo].
 
-**Provedor de IA.** A API envia ao provedor a pergunta do aluno junto com artigos publicados, que são a única base permitida para a resposta (RF-02). Os anexos nunca são enviados ao provedor, e o aluno vê um aviso sobre esse uso antes da primeira mensagem (RNF-03). Provedor escolhido: [a preencher pelo grupo].
+**Provedor de IA.** A API envia ao provedor a pergunta do aluno junto com artigos publicados, que são a única base permitida para a resposta (RF-202). Os anexos nunca são enviados ao provedor, e o aluno vê um aviso sobre esse uso antes da primeira mensagem (RNF-03). Provedor escolhido: [a preencher pelo grupo].
 
-**Serviço de e-mail.** A API envia e-mail ao aluno a cada resposta pública de um atendente e na resolução do chamado, nunca por nota interna (RF-22). Não há notificações *push* (RNF-09). Serviço escolhido: [a preencher pelo grupo].
+**Serviço de e-mail.** A API envia e-mail ao aluno a cada resposta pública de um atendente e na resolução do chamado, nunca por nota interna (RF-416). Não há notificações *push* (RNF-09). Serviço escolhido: [a preencher pelo grupo].
 
-Um exemplo mostra o caminho de uma pergunta. O aluno escreve no front-end, que envia a mensagem à API. A API confere o usuário e o perfil, lê os artigos publicados no PostgreSQL e consulta o provedor de IA. Depois, grava a mensagem e uma cópia da resposta exibida (RF-06) e devolve a resposta ao front-end em JSON. Se o aluno aceitar abrir um chamado, a API cria o chamado, define o setor pela regra de roteamento (RF-12) e registra o evento no histórico.
+Um exemplo mostra o caminho de uma pergunta. O aluno escreve no front-end, que envia a mensagem à API. A API confere o usuário e o perfil, lê os artigos publicados no PostgreSQL e consulta o provedor de IA. Depois, grava a mensagem e uma cópia da resposta exibida (RF-209) e devolve a resposta ao front-end em JSON. Se o aluno aceitar abrir um chamado, a API cria o chamado, define o setor pela regra de roteamento (RF-501) e registra o evento no histórico.
 
 O código do produto (API e front-end) fica no repositório [Bitforgee/Esclari](https://github.com/Bitforgee/Esclari). O protótipo visual (capítulo 4, código em `src/prototipo/`) não segue esta arquitetura: ele roda só no navegador, com dados simulados no `localStorage`, sem back-end, sem IA e sem autenticação real.
 
@@ -42,7 +42,7 @@ O código do produto (API e front-end) fica no repositório [Bitforgee/Esclari](
 
 Os diagramas de sequência mostram o caminho de uma requisição pelas camadas da Figura 5.1, do usuário até o banco de dados e os serviços externos, e de volta. Eles detalham a entrada no sistema e os casos de uso do fluxo principal. As mensagens descrevem cada passo, e não o nome dos *endpoints*, que ainda não foram definidos. Os blocos `alt` separam os caminhos alternativos e de exceção das especificações de casos de uso.
 
-A Figura 5.2 mostra a entrada no Esclari. Ela não é um caso de uso, porque entrar no sistema não é um objetivo do usuário, mas mostra o momento em que o perfil passa a ser conhecido: o sistema só sabe se a pessoa é aluno, atendente ou administrador depois do login. A API lê a conta pelo e-mail e compara a senha com o *hash* guardado (RNF-15). Se o e-mail ou a senha não conferem (exceção E1) ou se a conta está inativa (exceção E2, RNF-14), o acesso é recusado. Com o acesso válido, a API identifica os perfis do usuário (RF-29). Quem tem um perfil vai direto para a tela inicial dele; quem tem mais de um escolhe com qual perfil entrar (RNF-16). Os demais diagramas começam depois desse passo, com o perfil já identificado.
+A Figura 5.2 mostra a entrada no Esclari. Ela não é um caso de uso, porque entrar no sistema não é um objetivo do usuário, mas mostra o momento em que o perfil passa a ser conhecido: o sistema só sabe se a pessoa é aluno, atendente ou administrador depois do login. A API lê a conta pelo e-mail e compara a senha com o *hash* guardado (RNF-15). Se o e-mail ou a senha não conferem (exceção E1) ou se a conta está inativa (exceção E2, RNF-14), o acesso é recusado. Com o acesso válido, a API identifica os perfis do usuário (RF-702). Quem tem um perfil vai direto para a tela inicial dele; quem tem mais de um escolhe com qual perfil entrar (RNF-16). Os demais diagramas começam depois desse passo, com o perfil já identificado.
 
 Figura 5.2 — Diagrama de sequência de Entrar no Esclari
 
@@ -50,7 +50,7 @@ Figura 5.2 — Diagrama de sequência de Entrar no Esclari
 
 Fonte: elaborado pelos autores (2026).
 
-A Figura 5.3 mostra o caso de uso Conversar com o assistente (UC-01). A API confere o usuário, lê os artigos publicados e só consulta o provedor de IA quando há artigo relacionado. Ela grava a cópia da resposta exibida, com o artigo e a versão (RF-06). Se não houver artigo (exceção E1) ou se o aluno responder Não (fluxo A1), o front-end oferece abrir um chamado.
+A Figura 5.3 mostra o caso de uso Conversar com o assistente (UC-01). A API confere o usuário, lê os artigos publicados e só consulta o provedor de IA quando há artigo relacionado. Ela grava a cópia da resposta exibida, com o artigo e a versão (RF-209). Se não houver artigo (exceção E1) ou se o aluno responder Não (fluxo A1), o front-end oferece abrir um chamado.
 
 Figura 5.3 — Diagrama de sequência de Conversar com o assistente
 
@@ -66,7 +66,7 @@ Figura 5.4 — Diagrama de sequência de Abrir chamado
 
 Fonte: elaborado pelos autores (2026).
 
-A Figura 5.5 junta os casos de uso Atender chamado (UC-06) e Resolver chamado (UC-07). A API só devolve os chamados dos setores do atendente (RNF-13). Ao assumir, o atendente passa a ser o responsável, e o chamado vai para Em atendimento (F2). Cada resposta pública e a resolução geram um e-mail ao aluno; a nota interna (fluxo A2) fica só no histórico e não gera e-mail (RF-22).
+A Figura 5.5 junta os casos de uso Atender chamado (UC-06) e Resolver chamado (UC-07). A API só devolve os chamados dos setores do atendente (RNF-13). Ao assumir, o atendente passa a ser o responsável, e o chamado vai para Em atendimento (F2). Cada resposta pública e a resolução geram um e-mail ao aluno; a nota interna (fluxo A2) fica só no histórico e não gera e-mail (RF-416).
 
 Figura 5.5 — Diagrama de sequência de Atender e Resolver chamado
 
@@ -76,7 +76,7 @@ Fonte: elaborado pelos autores (2026).
 
 ## Diagrama de classes
 
-A Figura 5.6 mostra as classes do domínio, com seus atributos, operações e associações. A classe VinculoCurso guarda o semestre do aluno em cada curso (premissa Q19), e a classe MensagemConversa aponta para a versão do artigo que foi exibida, o que preserva o histórico mesmo quando o artigo é editado depois (RF-06). Os tipos enumerados usados nos atributos estão no Quadro 5.1.
+A Figura 5.6 mostra as classes do domínio, com seus atributos, operações e associações. A classe VinculoCurso guarda o semestre do aluno em cada curso (premissa Q19), e a classe MensagemConversa aponta para a versão do artigo que foi exibida, o que preserva o histórico mesmo quando o artigo é editado depois (RF-209). Os tipos enumerados usados nos atributos estão no Quadro 5.1.
 
 Figura 5.6 — Diagrama de classes
 
@@ -98,7 +98,7 @@ Quadro 5.1 — Tipos enumerados do diagrama de classes
 
 Fonte: elaborado pelos autores (2026).
 
-Os atributos são privados (-) e as operações são públicas (+). Cada operação vem de um caso de uso ou de uma transição do Quadro 2.6, e por isso o diagrama mostra o comportamento do domínio, e não só a estrutura das tabelas, como o professor pediu na aula de 07/10. A classe Chamado concentra as mudanças de estado: assumir (UC-06, F2), responder e registrar nota interna (UC-03 e UC-06), resolver (UC-07, F5), confirmar ou rejeitar a resolução (UC-05, F7 e F6), cancelar (UC-04, F8), encaminhar (UC-08, F9), reclassificar (UC-09) e fechar automaticamente (UC-22). A classe Conversa recebe as mensagens do aluno, abre o chamado e registra o desfecho (UC-01, UC-02 e UC-21). A classe Artigo é editada, publicada e arquivada (UC-11, UC-12 e UC-13). A classe RegraRoteamento define o setor de destino do chamado (UC-02, RF-12). A classe MensagemChamado recebe os anexos (UC-03 e UC-06), e a classe Usuario pode ser inativada (UC-16).
+Os atributos são privados (-) e as operações são públicas (+). Cada operação vem de um caso de uso ou de uma transição do Quadro 2.6, e por isso o diagrama mostra o comportamento do domínio, e não só a estrutura das tabelas, como o professor pediu na aula de 07/10. A classe Chamado concentra as mudanças de estado: assumir (UC-06, F2), responder e registrar nota interna (UC-03 e UC-06), resolver (UC-07, F5), confirmar ou rejeitar a resolução (UC-05, F7 e F6), cancelar (UC-04, F8), encaminhar (UC-08, F9), reclassificar (UC-09) e fechar automaticamente (UC-22). A classe Conversa recebe as mensagens do aluno, abre o chamado e registra o desfecho (UC-01, UC-02 e UC-21). A classe Artigo é editada, publicada e arquivada (UC-11, UC-12 e UC-13). A classe RegraRoteamento define o setor de destino do chamado (UC-02, RF-501). A classe MensagemChamado recebe os anexos (UC-03 e UC-06), e a classe Usuario pode ser inativada (UC-16).
 
 ## Modelo conceitual
 
@@ -112,7 +112,7 @@ Fonte: elaborado pelos autores (2026).
 
 ## Modelo lógico
 
-A Figura 5.8 mostra o modelo lógico para o banco de dados PostgreSQL, com as chaves primárias (PK), estrangeiras (FK) e únicas (UK). Os relacionamentos muitos-para-muitos do modelo conceitual viraram as tabelas `aluno_curso` e `atendente_setor`, e os perfis do usuário ficam na tabela `usuario_papel`. Algumas regras dos requisitos ficam garantidas pelo próprio banco. O número do chamado é único e gerado por sequência (RF-10). A chave única em `chamado.conversa_id` impede que uma conversa tenha mais de um chamado (RF-07). Um índice único parcial sobre `setor.triagem` impede que exista mais de um setor de triagem (RF-13).
+A Figura 5.8 mostra o modelo lógico para o banco de dados PostgreSQL, com as chaves primárias (PK), estrangeiras (FK) e únicas (UK). Os relacionamentos muitos-para-muitos do modelo conceitual viraram as tabelas `aluno_curso` e `atendente_setor`, e os perfis do usuário ficam na tabela `usuario_papel`. Algumas regras dos requisitos ficam garantidas pelo próprio banco. O número do chamado é único e gerado por sequência (RF-306). A chave única em `chamado.conversa_id` impede que uma conversa tenha mais de um chamado (RF-307). Um índice único parcial sobre `setor.triagem` impede que exista mais de um setor de triagem (RF-502).
 
 Cada tabela lista as colunas com o tipo, e o asterisco marca as colunas obrigatórias (NOT NULL). Cada chave estrangeira tem a sua própria ligação, na notação pé de galinha: o lado da tabela referenciada mostra se a referência é obrigatória ou opcional, e o outro lado mostra quantas linhas podem apontar para ela. Quando duas ligações unem as mesmas tabelas, a linha traz o nome da coluna, como `solicitante_id` e `responsavel_id` ou `categoria_id` e `categoria_original_id`, em `chamado`.
 

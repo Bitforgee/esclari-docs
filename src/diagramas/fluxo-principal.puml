@@ -11,7 +11,7 @@ else ([não])
   :Recusar o acesso;
   stop
 endif
-:Identificar os perfis do usuário (RF-29);
+:Identificar os perfis do usuário (RF-702);
 if (Mais de um perfil?) then ([sim])
   |Usuário|
   :Escolher com qual perfil entrar (RNF-16);
@@ -25,23 +25,23 @@ note right
   o fluxo segue com o perfil Aluno.
 end note
 |Aluno|
-:Abrir o assistente e escrever a dúvida (RF-01);
+:Abrir o assistente e escrever a dúvida (RF-201);
 |Esclari (sistema)|
-:Procurar um artigo publicado sobre a dúvida (RF-02);
+:Procurar um artigo publicado sobre a dúvida (RF-202);
 if (Há artigo publicado?) then ([sim])
-  :Responder com o artigo e a versão usados (RF-06);
+  :Responder com o artigo e a versão usados (RF-209);
   |Aluno|
-  :Responder se a dúvida foi resolvida (RF-03);
+  :Responder se a dúvida foi resolvida (RF-207);
   |Esclari (sistema)|
   if (Isso resolveu?) then ([não])
   else ([sim])
-    :Encerrar a conversa como resolvida (RF-05);
+    :Encerrar a conversa como resolvida (RF-208);
     stop
   endif
 else ([não])
   :Avisar que não encontrou resposta;
 endif
-:Oferecer abrir um chamado (RF-04);
+:Oferecer abrir um chamado (RF-204);
 |Aluno|
 :Aceitar ou recusar o chamado;
 |Esclari (sistema)|
@@ -50,15 +50,15 @@ else ([não])
   :Encerrar a conversa como recusada;
   stop
 endif
-:Criar o chamado com o contexto da conversa e o protocolo ESC-NNNNNN (RF-07 a RF-10);
-:Rotear pela categoria ou para o setor de triagem (RF-11, RF-12);
+:Criar o chamado com o contexto da conversa e o protocolo ESC-NNNNNN (RF-307, RF-301, RF-305 e RF-306);
+:Rotear pela categoria ou para o setor de triagem (RF-403, RF-501);
 |Atendente|
 repeat
   :Ver o chamado na fila do setor;
-backward:Encaminhar ao setor certo, com o motivo (RF-20);
+backward:Encaminhar ao setor certo, com o motivo (RF-410);
 repeat while (Setor correto?) is ([não]) not ([sim])
 (A)
-:Assumir, responder ao aluno e registrar notas internas (RF-15, RF-18);
+:Assumir, responder ao aluno e registrar notas internas (RF-401, RF-405);
 :Resolver o chamado com o texto da resolução;
 |Aluno|
 if (Aluno confirma a resolução?) then ([não])
@@ -68,13 +68,13 @@ if (Aluno confirma a resolução?) then ([não])
 else ([sim])
 endif
 |Esclari (sistema)|
-:Fechar o chamado e manter cada passo no histórico (RF-16, RF-23);
+:Fechar o chamado e manter cada passo no histórico (RF-402, RF-417);
 note right
   Se o aluno não responder em 7 dias,
   o chamado fecha sozinho (UC-22).
 end note
 |Administrador|
-:Acompanhar os indicadores do atendimento (RF-27);
-:Manter a base de conhecimento (RF-25);
+:Acompanhar os indicadores do atendimento (RF-801);
+:Manter a base de conhecimento (RF-602);
 stop
 @enduml

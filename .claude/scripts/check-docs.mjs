@@ -1,5 +1,5 @@
 // Check do repositório de documentação, rodado por .claude/cctk.json.
-// (a) diagramas alterados, (b) nome antigo do produto, (c) protótipo, só quando ele muda.
+// (a) diagramas alterados, (b) nome antigo do produto, (c) protótipo, só quando ele muda, (d) IDs de requisitos.
 import { execFileSync, spawn, spawnSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -90,6 +90,51 @@ function checkOldName() {
   return found === 0;
 }
 
+// (d) IDs de requisitos: o capítulo 02 define; o resto só cita. O Quadro 2.3 (mapa de IDs antigos) fica fora.
+const SPEC = 'docs/02-especificacao-do-projeto.md';
+const MAP_START = '<!-- ids-antigos: início -->';
+const MAP_END = '<!-- ids-antigos: fim -->';
+const REMOVED = new Set(['BR-E2', 'BR-E3', 'BR-E4']);
+const DEFINITION = /^(RF-\d{3}|RNF-\d{2}|BR-[A-J]\d+|F\d{1,2})$/;
+
+function linesOutsideMap(file) {
+  let inMap = false;
+  return readFileSync(file, 'utf8').split(/\r?\n/).flatMap((line, index) => {
+    if (line.includes(MAP_START)) inMap = true;
+    const kept = inMap ? [] : [{ line, number: index + 1 }];
+    if (line.includes(MAP_END)) inMap = false;
+    return kept;
+  });
+}
+
+function checkIds() {
+  const defined = new Set();
+  for (const { line } of linesOutsideMap(SPEC)) {
+    if (!line.startsWith('|')) continue;
+    const cells = line.split('|').map((cell) => cell.trim());
+    for (const cell of [cells[1], cells[2]]) if (DEFINITION.test(cell ?? '')) defined.add(cell);
+  }
+  const files = git('ls-files', '-z', '--cached', '--others', '--exclude-standard')
+    .filter((f) => !EXCLUDED.some((dir) => f.startsWith(dir)) && /\.(md|puml)$/.test(f) && existsSync(f));
+  let found = 0;
+  for (const file of files) {
+    const withTransitions = file.startsWith('docs/') || file.startsWith('src/diagramas/');
+    const pattern = withTransitions ? /\b(RF-\d+|RNF-\d+|BR-[A-Z]\d+|F\d{1,2})\b/g : /\b(RF-\d+|RNF-\d+|BR-[A-Z]\d+)\b/g;
+    for (const { line, number } of linesOutsideMap(file)) {
+      for (const [id] of line.matchAll(pattern)) {
+        const problem = /^RF-\d{2}$/.test(id) ? 'RF de dois dígitos (numeração antiga)'
+          : REMOVED.has(id) ? 'regra removida'
+          : !defined.has(id) ? `sem definição em ${SPEC}` : null;
+        if (!problem) continue;
+        console.error(`${file}:${number}: ${id}: ${problem}`);
+        found += 1;
+      }
+    }
+  }
+  console.log(`(d) IDs: ${found} problema(s) em ${files.length} arquivo(s); ${defined.size} IDs definidos em ${SPEC}`);
+  return found === 0;
+}
+
 async function checkPrototype() {
   if (![...changed].some((f) => f.startsWith('src/prototipo/'))) {
     console.log('(c) protótipo: sem alteração, testes não rodados');
@@ -120,6 +165,7 @@ const failed = [];
 if (!(await checkDiagrams())) failed.push('diagramas');
 if (!checkOldName()) failed.push('nome antigo');
 if (!(await checkPrototype())) failed.push('protótipo');
+if (!checkIds()) failed.push('IDs');
 
 console.log(failed.length ? `CHECK FALHOU (${failed.join(', ')})` : 'CHECK OK');
 process.exitCode = failed.length ? 1 : 0;

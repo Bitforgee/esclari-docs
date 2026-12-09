@@ -48,7 +48,7 @@ Quadro 10.2 — Cenário C1: perguntar ao assistente
 | Contexto | O aluno precisa de um atestado de escolaridade e não sabe como emitir. |
 | Tarefa | "Descubra como emitir seu atestado de escolaridade." |
 | Critério de sucesso | O participante abre o assistente, faz a pergunta, lê a resposta e responde Sim ou Não em "Isso resolveu?". |
-| Requisitos | RF-01, RF-02, RF-03 |
+| Requisitos | RF-201, RF-202, RF-207 |
 
 Fonte: elaborado pelos autores (2026).
 
@@ -61,7 +61,7 @@ Quadro 10.3 — Cenário C2: abrir chamado
 | Contexto | A resposta do assistente não resolveu o problema do aluno. |
 | Tarefa | "A resposta não resolveu. Peça ajuda à equipe e depois encontre o seu pedido." |
 | Critério de sucesso | O participante responde Não, confirma a abertura do chamado, vê o protocolo no formato ONE-n e encontra o chamado em "Minhas solicitações". | <!-- nome-antigo: histórico -->
-| Requisitos | RF-08, RF-09, RF-10 |
+| Requisitos | RF-301, RF-305, RF-306 |
 
 Fonte: elaborado pelos autores (2026).
 
@@ -74,7 +74,7 @@ Quadro 10.4 — Cenário C3: atender e encaminhar
 | Contexto | Um chamado chegou à fila do setor do atendente, mas o assunto é de outro setor. |
 | Tarefa | "Assuma o chamado indicado, responda ao aluno e encaminhe o chamado para o setor certo." |
 | Critério de sucesso | O participante assume o chamado, envia uma resposta pública e o encaminha para outro setor com o motivo registrado. O chamado sai da fila do setor de origem. |
-| Requisitos | RF-15, RF-18, RF-20 |
+| Requisitos | RF-401, RF-405, RF-410 |
 
 Fonte: elaborado pelos autores (2026).
 
@@ -87,7 +87,7 @@ Quadro 10.5 — Cenário C4: publicar artigo
 | Contexto | Uma dúvida frequente dos alunos ainda não tem artigo. |
 | Tarefa | "Crie um artigo com a resposta para esta dúvida e deixe-o disponível para os alunos." |
 | Critério de sucesso | O participante cria o artigo e o publica. O artigo aparece com a situação publicado. |
-| Requisitos | RF-24, RF-25 |
+| Requisitos | RF-601, RF-602 |
 
 Fonte: elaborado pelos autores (2026).
 
@@ -100,7 +100,7 @@ Quadro 10.6 — Cenário C5: consultar indicadores
 | Contexto | A coordenação quer saber quais assuntos geram mais chamados. |
 | Tarefa | "Descubra qual categoria tem mais chamados." |
 | Critério de sucesso | O participante abre os indicadores e responde a categoria certa. |
-| Requisitos | RF-27 |
+| Requisitos | RF-801 |
 
 Fonte: elaborado pelos autores (2026).
 

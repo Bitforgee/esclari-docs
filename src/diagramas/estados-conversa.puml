@@ -1,0 +1,31 @@
+@startuml estados-conversa
+skinparam shadowing false
+hide empty description
+
+state Aberta
+state "Resolvida pelo\nautoatendimento" as Resolvida
+state Transferida
+state "Encerrada\npelo aluno" as Encerrada
+state Abandonada
+
+[*] --> Aberta : <back:white>primeira mensagem do aluno
+[*] --> Transferida : <back:white>atendimento direto\n<back:white>/ chamado criado, sem assistente
+Aberta --> Resolvida : <back:white>o aluno responde Sim
+Aberta --> Transferida : <back:white>"Falar com atendente"\n<back:white>/ chamado criado
+Aberta --> Encerrada : <back:white>o aluno encerra a conversa
+Aberta --> Abandonada : <back:white>30 minutos sem mensagem\n<back:white>do aluno [por padrão]
+Resolvida --> [*]
+Transferida --> [*]
+Encerrada --> [*]
+Abandonada --> [*]
+
+note right of Aberta
+  A resposta Não a "Isso resolveu?" não muda
+  o estado: a conversa continua aberta.
+end note
+
+note right of Transferida
+  Cada conversa gera no máximo um chamado.
+  Os quatro desfechos são finais.
+end note
+@enduml

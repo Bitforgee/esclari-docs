@@ -155,11 +155,11 @@ Quadro 1.3 — Recorte do MVP
 | Prazos (24 h e 120 h), atraso, lembrete, resolução e fechamento automáticos | MVP | — | AD-068, `mvp-one` |
 | Duplicado, respostas prontas, artigo a partir de chamado, busca e CSV | MVP | — | AD-066, AD-070, `mvp-one` |
 | Validade do conhecimento e documentos PDF com OCR de reserva | MVP | — | AD-069, AD-094 |
-| Notificação por e-mail e Web Push, tempo real (SignalR) | MVP, pergunta em aberto | Contradiz o RNF-09 atual | AD-022, `web-push` |
+| Notificação por e-mail e Web Push, tempo real (SignalR) | MVP, pergunta em aberto | Contradizia o RNF-09 da versão anterior, que o capítulo 2 reescreveu | AD-022, `web-push` |
 | Multi-instituição (`/{slug}`, `instituicao_id` em toda tabela) | Arquitetura no MVP, operação no anexo | O MVP descreve uma instituição; o modelo de dados mostra o isolamento | AD-008 |
 | Console do operador, implantação, carga, parâmetros, auditoria | Além do MVP | — | AD-073, AD-074, AD-075 |
 | Aparência por instituição | Além do MVP | — | AD-032 |
-| Moodle (LTI 1.3) | Além do MVP | O RNF-08 passa a dizer "fora do MVP", e não "não integra" | AD-048 |
+| Moodle (LTI 1.3) | Além do MVP | O RNF-08, reescrito no capítulo 2, diz "fora do MVP", e não "não integra" | AD-048 |
 | Servidor MCP | Além do MVP | — | AD-049 |
 | Google Gemini por instituição | Além do MVP | A OpenAI é o padrão do MVP | AD-015, AD-089, AD-090 |
 
@@ -170,7 +170,7 @@ Fonte: elaborado pelos autores (2026), com base no repositório do código.
 Três pontos ainda não foram decididos. Até lá, a documentação segue o padrão assumido.
 
 - **A liderança de semestre entra no MVP?** A decisão está pendente no *roadmap* do código, inclusive se o UNIVAG aceita estudante atendendo estudante e com qual termo de confidencialidade. Padrão assumido: documentar como MVP.
-- **Os avisos por Web Push e a atualização em tempo real entram no MVP?** O RNF-09 atual diz o contrário. Padrão assumido: entram, e o RNF-09 é reescrito na especificação.
+- **Os avisos por Web Push e a atualização em tempo real entram no MVP?** A versão anterior do RNF-09 dizia o contrário. Padrão assumido: entram, e o RNF-09 foi reescrito no capítulo 2.
 - **Onde está o documento ABNT citado no *roadmap* do código?** Ele aponta para `D:\One\One`, pasta que não foi encontrada. Padrão assumido: o documento ABNT é este repositório.
 
 ## Fora do escopo

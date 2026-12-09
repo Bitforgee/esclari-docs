@@ -7,19 +7,21 @@ O capítulo 02 é a fonte dos requisitos citados nos demais capítulos, mas aind
 ## What Changes
 
 - **Perfis e acesso** (Quadro 2.1): Aluno, Atendente, Líder de semestre, Gestor e o Sistema (agendador), mais os sistemas externos (provedor de IA, SMTP, Web Push). Tipos de usuário com as 13 funções (`Funcoes.cs`, AD-076 e AD-080), papel no chamado calculado (ALUNO, ATENDENTE, LIDER, LEITURA) e visibilidade restrita do líder (AD-041). O Operador da plataforma vai para o anexo.
-- **RF** reescritos e renumerados, nos grupos: acesso (CPF, primeiro acesso, 2FA, sessão de 1 h / 8 h), assistente (RAG, conferência, `sem_base`, `fora_do_escopo`, anexos na conversa, "Falar com atendente", escolha do assunto e da matrícula), chamado (`ESC-NNNNNN`, origem da categoria, resumo da IA), atendimento (assumir, responder, nota, aguardar aluno, encaminhar, subir, reclassificar, duplicado, respostas prontas, `chamados.intervir`), fluxos (caminhos, condições, etapas, prazos, rascunho, publicação, testar), conhecimento (artigo ativo, versões, documentos PDF, validade de 12 meses, artigo a partir de chamado), administração (usuários, tipos, importação CSV de 7 ou 9 colunas, cadastros) e indicadores (os 14, busca e CSV sem dados pessoais).
+- **RF** reescritos e renumerados em série por grupo, com três dígitos (RF-101 para acesso, RF-201 para assistente e assim por diante), nos grupos: acesso (CPF, primeiro acesso, 2FA, sessão de 1 h / 8 h), assistente (RAG, conferência, `sem_base`, `fora_do_escopo`, anexos na conversa, "Falar com atendente", escolha do assunto e da matrícula), chamado (`ESC-NNNNNN`, origem da categoria, resumo da IA), atendimento (assumir, responder, nota, aguardar aluno, encaminhar, subir, reclassificar, duplicado, respostas prontas, `chamados.intervir`), fluxos (caminhos, condições, etapas, prazos, rascunho, publicação, testar), conhecimento (artigo ativo, versões, documentos PDF, validade de 12 meses, artigo a partir de chamado), administração (usuários, tipos, importação CSV de 7 ou 9 colunas, cadastros) e indicadores (os 14, busca e CSV sem dados pessoais).
 - **RNF** reescritos: stack real; 360–1920 px, com barra inferior abaixo de 768 px; aviso de IA e mascaramento de e-mail e números antes do envio; LGPD (CPF fora do CSV e dos artigos, líder sem transcrição); limites por minuto; anexos de até 10 MB conferidos pelo conteúdo; o RNF-08 passa a dizer "Moodle fora do MVP"; o RNF-09 é reescrito com e-mail, push e tempo real (pergunta em aberto da change 1).
 - **Regras de negócio** (Quadro 2.5) reorganizadas, mantendo o prefixo `BR-` e os grupos por letra, e acrescentando: fluxos e subida, prazos, validade e categoria (ordem ALUNO → IA → ARTIGO → PADRAO).
 - **Transições do chamado** (Quadro 2.6) atualizadas com duplicado, subida, resolução automática em `AGUARDANDO_ALUNO`, volta a `ABERTO` quando o responsável é desativado e rejeição para `ABERTO` quando o responsável está inativo. Cancelado e duplicado são motivos de fechamento, não estados.
 - **Prazos** em quadro novo: os 7 prazos padrão (`Prazos.cs`), sobrescrevíveis por instituição.
-- **Indicadores** (Quadro 2.7) alinhados aos 14 do código.
+- **Indicadores** (Quadro 2.7) alinhados aos 14 do painel no código, mais os detalhes de prazo e a categoria certa na abertura.
+- **Status** dos RF: "Desenvolvido" só com implementação e teste automatizado no repositório do código, em `39b9d70`; sem teste, "Em desenvolvimento".
 - **Diagramas PlantUML**:
   - `estados-chamado.puml`: revisado.
   - `estados-artigo.puml`: novo (rascunho → ativo → arquivado, mais a validade calculada vigente/vence em breve/vencido).
   - `estados-conversa.puml`: novo (aberta → resolvida no autoatendimento, transferida, encerrada pelo aluno ou abandonada).
   - Os PNG são gerados em `docs/diagramas/`.
-- **Mapa de IDs antigos → novos** em quadro próprio, substituindo o Quadro 2.3. As citações de RF, RNF e BR nos capítulos 01, 04, 05, 07, 08 e no `README.md` são trocadas **mecanicamente** nesta change, para o repositório não ficar com IDs quebrados. A prosa desses capítulos só é reescrita nas changes 4 a 7.
-- **Fora desta change**: os casos de uso (Quadros 2.9 a 2.31 e `casos-de-uso.puml`), que ficam para a change 3.
+- **Mapa de IDs antigos → novos** em quadro próprio, substituindo o Quadro 2.3. As citações de RF, RNF, BR e transições (F) nos capítulos 04, 05, 07, 08 e 10, nos casos de uso do capítulo 02 e nas fontes PlantUML são trocadas **mecanicamente** nesta change, para o repositório não ficar com IDs quebrados. A prosa desses capítulos só é reescrita nas changes 3 a 7. No capítulo 01, só mudam as frases que falam do RNF-08 e do RNF-09 "atuais".
+- **Check do repositório**: `check-docs.mjs` ganha uma etapa que recusa ID antigo ou inexistente.
+- **Fora desta change**: o conteúdo dos casos de uso (hoje Quadros 2.9 a 2.31 e `casos-de-uso.puml`), que fica para a change 3. Aqui só mudam os IDs citados e a numeração dos quadros.
 
 ## Capabilities
 
@@ -35,7 +37,9 @@ Nenhuma.
 
 - Arquivos:
   - `docs/02-especificacao-do-projeto.md`, das seções até o Quadro 2.8.
-  - Troca de IDs em `docs/01`, `04`, `05`, `07`, `08` e `README.md`.
+  - Troca de IDs em `docs/04`, `05`, `07`, `08` e `10`, nos casos de uso do capítulo 02 e em `casos-de-uso`, `fluxo-principal`, `sequencia-atendimento`, `sequencia-chamado`, `sequencia-conversa` e `sequencia-login` (`.puml` e PNG). O `README.md` não cita IDs.
+  - `docs/01-documentacao-de-contexto.md`: três frases sobre o RNF-08 e o RNF-09.
+  - `.claude/scripts/check-docs.mjs` e a descrição dele em `AGENTS.md`.
   - `src/diagramas/estados-chamado.puml`, `estados-artigo.puml` e `estados-conversa.puml`, com os PNG.
 - Depende de `docs-base-esclari` (nome, recorte e fontes de verdade).
 - Fontes:
@@ -43,9 +47,9 @@ Nenhuma.
   - `Assistente/Respostas/MontarPrompt.cs` e `Conferencia.cs`.
   - `openspec/decisoes.md` e as specs `classificacao-do-pedido` e `matriculas`.
 - Pronto quando:
-  - Todo RF, RNF e BR antigo aparece no mapa, como mantido, renumerado ou removido.
-  - Uma busca por IDs antigos fora do cap. 02 e de `requisitos-abnt-v1/` não retorna nada.
-  - Os 3 PNG foram gerados de novo.
+  - Todo RF, RNF, BR e transição F antigo aparece no mapa, como mantido, renumerado ou removido.
+  - A etapa de IDs do check não acha, fora do mapa e dos registros históricos, nenhum RF de dois dígitos, ID removido ou ID sem definição no capítulo 02.
+  - Todo `.puml` alterado ou novo tem o PNG gerado de novo.
 
 ## Dimensões
 

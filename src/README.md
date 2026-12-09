@@ -5,7 +5,7 @@ Esta pasta do Esclari (BitForge) guarda o protótipo e as fontes dos diagramas. 
 | Pasta | Conteúdo | Situação |
 | --- | --- | --- |
 | [Bitforgee/Esclari](https://github.com/Bitforgee/Esclari) | API e front-end do produto | Fora deste repositório |
-| [`src/diagramas/`](./diagramas/) | Fontes PlantUML (`.puml`) dos diagramas da documentação; as imagens PNG ficam em [`docs/diagramas/`](../docs/diagramas/) | 13 diagramas |
+| [`src/diagramas/`](./diagramas/) | Fontes PlantUML (`.puml`) dos diagramas da documentação; as imagens PNG ficam em [`docs/diagramas/`](../docs/diagramas/) | 15 diagramas |
 | [`src/prototipo/`](./prototipo/README.md) | Protótipo visual navegável em HTML, CSS e JavaScript, com dados simulados e sem back-end | Registro histórico da fase de validação, publicado em <https://bitforgee.github.io/prototipo-v1-one/> |
 
 Todos os comandos abaixo rodam a partir da raiz do repositório.
