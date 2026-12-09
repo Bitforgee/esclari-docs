@@ -12,17 +12,21 @@ O cliente é a coordenação dos cursos de tecnologia do UNIVAG, em Várzea Gran
 
 O fluxo que o Esclari registra é: **perguntar → tentar resolver → registrar → direcionar → atender → resolver → medir**. Sempre que o assistente não resolve (o aluno responde Não ou não há artigo sobre o assunto), o Esclari oferece abrir uma solicitação para uma pessoa da instituição. O assistente só responde com base em artigos publicados.
 
-![Assistente do protótipo respondendo com um artigo da base de conhecimento](docs/figuras/telas/assistente-claro.png)
+![Assistente do Esclari respondendo à pergunta "Como emito a segunda via do boleto?", com os botões Sim e Não abaixo da resposta](docs/figuras/sistema/assistente-resposta.png)
+
+Tela do assistente do Esclari, capturada em 09/12/2026 (Figura 4.7 do [Projeto de interface](docs/04-projeto-de-interface.md)).
 
 ## Situação do projeto
 
+Em 09/12/2026, o projeto está assim:
+
 | Artefato | O que existe |
 | --- | --- |
-| Documentação | Capítulos 00 a 13 em [`docs/`](docs/README.md): contexto, requisitos (RF, RNF e regras de negócio), 44 casos de uso especificados, arquitetura, diagramas, interface e testes. A [versão 1 do documento ABNT](docs/requisitos-abnt-v1/README.md), de 02/10/2026, fica arquivada. |
+| Documentação | Capítulos 00 a 13 em [`docs/`](docs/README.md): contexto, requisitos (RF, RNF e regras de negócio), 44 casos de uso especificados, arquitetura, diagramas, interface e testes. O [Apêndice A](docs/apendice-a-alem-do-mvp.md) descreve o que o código já traz além do produto mínimo viável. A [versão 1 do documento ABNT](docs/requisitos-abnt-v1/README.md), de 02/10/2026, fica arquivada. |
 | Protótipo | Registro histórico da fase de validação: protótipo visual navegável, com dados simulados, publicado em <https://bitforgee.github.io/prototipo-v1-one/>. Código em [`src/prototipo/`](src/prototipo/README.md); 67 testes unitários e de integração, 20 cenários de navegação e 20 verificações ponta a ponta passando. |
-| Back-end e front-end | O código do produto (API e front-end) fica no repositório [Bitforgee/Esclari](https://github.com/Bitforgee/Esclari). |
+| Produto (API e front-end) | O código fica no repositório [Bitforgee/Esclari](https://github.com/Bitforgee/Esclari), que traz as instruções de execução e de teste. A mudança `marca-univag-na-producao`, ainda aberta nesse repositório, prepara a identidade da UNIVAG para a apresentação de 09/12/2026; onde a aplicação roda e o endereço dela: [a preencher — grupo]. |
 
-O produto mínimo viável cobre, de ponta a ponta: identidade e acesso, base de conhecimento, assistente, conversa que vira chamado, fluxos de atendimento, atendimento, histórico auditável e indicadores. O recorte está na [Documentação de contexto](docs/01-documentacao-de-contexto.md).
+O produto mínimo viável cobre, de ponta a ponta: identidade e acesso, base de conhecimento, assistente, conversa que vira chamado, fluxos de atendimento, atendimento, histórico auditável e indicadores. O recorte está na [Documentação de contexto](docs/01-documentacao-de-contexto.md). O que o código traz além do MVP (o console do operador da plataforma, a aparência por instituição, a entrada pelo Moodle, o servidor MCP e o Google Gemini como provedor de IA) está no [Apêndice A](docs/apendice-a-alem-do-mvp.md).
 
 ## Integrantes
 
@@ -70,6 +74,7 @@ Todas as instruções, incluindo as suítes de teste do protótipo, estão em [`
 12. [Registro de testes de usabilidade](docs/11-registro-de-testes-de-usabilidade.md)
 13. [Apresentação do projeto](docs/12-apresentacao-do-projeto.md)
 14. [Referências](docs/13-referencias.md)
+15. [Apêndice A: Além do MVP](docs/apendice-a-alem-do-mvp.md)
 
 Material de apoio:
 

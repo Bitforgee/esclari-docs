@@ -1,12 +1,12 @@
 # Apresentação do projeto
 
-Este capítulo reúne o título do projeto, o pitch da ideia inicial, o retorno do professor orientador ao pitch e os materiais de apresentação.
+Este capítulo reúne o título do projeto, o pitch da ideia inicial, o retorno do professor orientador ao pitch, as apresentações e os materiais da feira.
 
 ## Título do projeto
 
 O título do projeto é **Esclari (BitForge)**.
 
-O nome segue a regra que o professor orientador deu em aula, em 01/09/2026: o nome do produto fica fora dos parênteses, e o nome do grupo fica dentro. Esclari é o produto. BitForge é o grupo.
+O nome segue a regra que o professor orientador deu em aula, em 01/09/2026: o nome do produto fica fora dos parênteses, e o nome do grupo fica dentro. Esclari é o produto. BitForge é o grupo. O código do produto está em [Bitforgee/Esclari](https://github.com/Bitforgee/Esclari).
 
 Até 15/11/2026, quando o produto mudou de nome, o título apresentado em aula era Univag One (BitForge). <!-- nome-antigo: histórico -->
 
@@ -68,17 +68,22 @@ O professor aprovou a proposta: disse que ela ficou boa e, ao encerrar a aula, q
 
 Os slides da apresentação do protótipo inicial, de 14/10/2026, estão em [`presentation/2026-10-14-prototipo-inicial/`](../presentation/2026-10-14-prototipo-inicial/One_Apresentacao_Prototipo.pdf), em PDF e em [HTML](../presentation/2026-10-14-prototipo-inicial/slides.html). Eles mostram o problema, os três perfis, o fluxo principal e as telas do protótipo publicado. A lista de todas as apresentações fica em [`presentation/README.md`](../presentation/README.md).
 
+## Apresentação do produto
+
+O produto que o grupo apresenta na Feira de Projetos é o Esclari, e não mais o protótipo: o código está em [Bitforgee/Esclari](https://github.com/Bitforgee/Esclari), e o que ele faz está descrito nos capítulos [Especificação do projeto](02-especificacao-do-projeto.md) e [Programação de funcionalidades](07-programacao-de-funcionalidades.md). O que o código já traz além do produto mínimo viável está no [Apêndice A](apendice-a-alem-do-mvp.md). O repositório do código registra que a Esclari é apresentada na feira em 09/12/2026 e que a mudança `marca-univag-na-producao`, ainda aberta naquele repositório, prepara para essa apresentação a identidade da UNIVAG. Onde a aplicação roda na feira e o endereço dela: [a preencher — grupo].
+
 ## Vídeos
 
-O Quadro 12.1 lista os vídeos do projeto. O pitch foi apresentado em uma aula gravada.
+O Quadro 12.1 lista os vídeos do projeto. O pitch foi apresentado em uma aula gravada. O repositório do código registra um vídeo de demonstração do produto, gerado em 03/11/2026 por um roteiro automatizado (`web/apresentacao/`); o arquivo de vídeo não está versionado.
 
 Quadro 12.1 — Vídeos do projeto
 
 | Vídeo | Link |
 | --- | --- |
-| Pitch (ideia inicial) | [a preencher pelo grupo] |
-| Demonstração do protótipo | [a preencher pelo grupo] |
-| Apresentação final | [a preencher pelo grupo] |
+| Pitch (ideia inicial) | [a preencher — grupo] |
+| Demonstração do protótipo | [a preencher — grupo] |
+| Demonstração do produto (gerada pelo roteiro do repositório do código) | [a preencher — grupo] |
+| Apresentação final | [a preencher — grupo] |
 
 Fonte: elaborado pelos autores (2026).
 
@@ -90,8 +95,8 @@ Quadro 12.2 — Materiais da Feira de Projetos
 
 | Material | Link ou situação |
 | --- | --- |
-| Banner | [a preencher pelo grupo] |
-| Slides | [a preencher pelo grupo] |
-| Aplicação em funcionamento | [a preencher pelo grupo] |
+| Banner | [a preencher — grupo] |
+| Slides | Os de 14/10/2026 estão em [`presentation/`](../presentation/README.md); os finais: [a preencher — grupo] |
+| Aplicação em funcionamento | Código em [Bitforgee/Esclari](https://github.com/Bitforgee/Esclari); endereço da instalação: [a preencher — grupo] |
 
 Fonte: elaborado pelos autores (2026).

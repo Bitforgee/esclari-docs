@@ -1,0 +1,63 @@
+@startuml plataforma-multi-instituicao
+skinparam shadowing false
+skinparam ranksep 45
+skinparam nodesep 70
+
+title cmp Plataforma multi-instituição
+
+component "Console da plataforma\n(web, /plataforma)" as Console <<component>>
+component "Aplicação da instituição\n(web, /{slug})" as App <<component>>
+
+() "API da\nplataforma" as IPlataforma
+() "API da\ninstituição" as IInstituicao
+
+component "Esclari.Api\n(ASP.NET Core, .NET 10)" as Api <<component>> {
+  component "Plataforma\n(rotas /api/plataforma)" as Plataforma <<component>>
+  component "Fatias da instituição\n(Acesso, Assistente, Chamados,\nConhecimento, Administração, ...)" as Fatias <<component>>
+  component "Dados\n(EsclariDb)" as Dados <<component>>
+}
+
+() " " as ISql
+
+component "PostgreSQL 18 com pgvector" as Postgres <<component>> {
+  component "Tabelas das instituições\n(com instituicao_id)" as TabelasDasInstituicoes <<component>>
+  component "Tabela instituicao\n(uma linha por instituição,\nfora do filtro)" as TabelaInstituicao <<component>>
+  component "Tabelas da plataforma\n(sem instituicao_id)" as TabelasDaPlataforma <<component>>
+}
+
+Console --( IPlataforma
+App --( IInstituicao
+IPlataforma - Plataforma
+IInstituicao - Fatias
+
+Plataforma ..> Dados
+Fatias ..> Dados
+Dados --( ISql
+ISql -- Postgres : SQL
+
+note left of Console
+  O operador entra com e-mail, senha
+  e código TOTP; a sessão vai no cookie
+  esclari_plataforma. Não é usuário
+  de nenhuma instituição.
+end note
+
+note left of App
+  Um só componente atende todas as
+  instituições; o endereço /{slug}
+  escolhe a instituição. A sessão vai
+  no cookie esclari.auth.
+end note
+
+note right of Dados
+  O filtro global do EF Core compara
+  instituicao_id com a instituição da
+  sessão em toda consulta e em toda gravação.
+end note
+
+note bottom of TabelasDaPlataforma
+  operador_plataforma e
+  auditoria_plataforma: ficam fora
+  do filtro e só a plataforma grava.
+end note
+@enduml

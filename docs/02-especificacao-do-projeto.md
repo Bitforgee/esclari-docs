@@ -44,7 +44,7 @@ A coluna Status mostra em que ponto está cada requisito:
 
 Os 63 requisitos estão como Desenvolvido: cada um tem implementação e ao menos um teste automatizado no repositório do código, no commit 39b9d70. Os testes foram lidos para confirmar que verificam o requisito, mas não foram executados para este capítulo. A evidência de cada requisito, com o arquivo que o implementa e o teste que o exercita, foi registrada junto da revisão deste capítulo e fica no histórico do repositório.
 
-Até que os capítulos [Projeto de interface](04-projeto-de-interface.md), [Arquitetura da solução](05-arquitetura-da-solucao.md), [Programação de funcionalidades](07-programacao-de-funcionalidades.md), [Plano de testes de software](08-plano-de-testes-de-software.md) e [Plano de testes de usabilidade](10-plano-de-testes-de-usabilidade.md) sejam reescritos, eles citam os identificadores novos com o texto da versão anterior. Quando houver divergência, valem as seções deste capítulo até Funções, permissões e prazos.
+Até que o capítulo [Plano de testes de usabilidade](10-plano-de-testes-de-usabilidade.md) seja reescrito, ele cita os identificadores novos com o texto da versão anterior. Quando houver divergência, valem as seções deste capítulo até Funções, permissões e prazos.
 
 Quadro 2.2 — Requisitos funcionais
 

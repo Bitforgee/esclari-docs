@@ -141,7 +141,7 @@ Os requisitos de cada módulo estão em [Especificação do projeto](02-especifi
 
 ### Recorte do MVP
 
-O código do produto, no repositório [Bitforgee/Esclari](https://github.com/Bitforgee/Esclari), já tem recursos além do que o piloto precisa. O Quadro 1.3 separa o que é produto mínimo viável (MVP), e entra na especificação de requisitos, do que está além dele, e será descrito em um anexo. A coluna Fonte indica a decisão (AD, em `openspec/decisoes.md`) ou a mudança (pasta em `openspec/changes/archive/`) que registra o recurso naquele repositório, conferido no código em `ed89170`.
+O código do produto, no repositório [Bitforgee/Esclari](https://github.com/Bitforgee/Esclari), já tem recursos além do que o piloto precisa. O Quadro 1.3 separa o que é produto mínimo viável (MVP), e entra na especificação de requisitos, do que está além dele, e está descrito no [Apêndice A](apendice-a-alem-do-mvp.md). A coluna Fonte indica a decisão (AD, em `openspec/decisoes.md`) ou a mudança (pasta em `openspec/changes/archive/`) que registra o recurso naquele repositório, conferido no código em `ed89170`.
 
 Quadro 1.3 — Recorte do MVP
 
@@ -156,12 +156,12 @@ Quadro 1.3 — Recorte do MVP
 | Duplicado, respostas prontas, artigo a partir de chamado, busca e CSV | MVP | — | AD-066, AD-070, `mvp-one` |
 | Validade do conhecimento e documentos PDF com OCR de reserva | MVP | — | AD-069, AD-094 |
 | Notificação por e-mail e Web Push, tempo real (SignalR) | MVP, pergunta em aberto | Contradizia o RNF-09 da versão anterior, que o capítulo 2 reescreveu | AD-022, `web-push` |
-| Multi-instituição (`/{slug}`, `instituicao_id` em toda tabela) | Arquitetura no MVP, operação no anexo | O MVP descreve uma instituição; o modelo de dados mostra o isolamento | AD-008 |
-| Console do operador, implantação, carga, parâmetros, auditoria | Além do MVP | — | AD-073, AD-074, AD-075 |
-| Aparência por instituição | Além do MVP | — | AD-032 |
-| Moodle (LTI 1.3) | Além do MVP | O RNF-08, reescrito no capítulo 2, diz "fora do MVP", e não "não integra" | AD-048 |
-| Servidor MCP | Além do MVP | — | AD-049 |
-| Google Gemini por instituição | Além do MVP | A OpenAI é o padrão do MVP | AD-015, AD-089, AD-090 |
+| Multi-instituição (`/{slug}`, `instituicao_id` nas tabelas da instituição) | Arquitetura no MVP, operação no Apêndice A | O MVP descreve uma instituição; o modelo de dados mostra o isolamento | AD-008 |
+| Console do operador, implantação, carga, parâmetros, auditoria | Além do MVP | Apêndice A, seção A.3 | AD-073, AD-074, AD-075 |
+| Aparência por instituição | Além do MVP | Apêndice A, seção A.4 | AD-032 |
+| Moodle (LTI 1.3) | Além do MVP | Apêndice A, seção A.5.1; o RNF-08, reescrito no capítulo 2, diz "fora do MVP", e não "não integra" | AD-048 |
+| Servidor MCP | Além do MVP | Apêndice A, seção A.5.2 | AD-049 |
+| Google Gemini por instituição | Além do MVP | Apêndice A, seção A.5.3; a OpenAI é o padrão do MVP | AD-015, AD-089, AD-090 |
 
 Fonte: elaborado pelos autores (2026), com base no repositório do código.
 
@@ -186,7 +186,7 @@ Ficam de fora do produto mínimo viável:
 - publicação automática de artigos a partir de chamados (o rascunho é pedido e revisado por uma pessoa);
 - artigos diferentes por curso ou tipo de usuário e pesquisa de satisfação.
 
-Também ficam além do MVP, embora já existam no código, os itens assim classificados no Quadro 1.3: console do operador, implantação, carga, parâmetros e auditoria da plataforma; operação de várias instituições; aparência por instituição; Moodle (LTI 1.3); servidor MCP; e Google Gemini por instituição.
+Também ficam além do MVP, embora já existam no código, os itens assim classificados no Quadro 1.3: console do operador, implantação, carga, parâmetros e auditoria da plataforma; operação de várias instituições; aparência por instituição; Moodle (LTI 1.3); servidor MCP; e Google Gemini por instituição. O [Apêndice A](apendice-a-alem-do-mvp.md) descreve cada um e remete aos requisitos do capítulo 2 que já os tocam.
 
 ## Premissas
 

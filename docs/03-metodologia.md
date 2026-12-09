@@ -1,6 +1,6 @@
 # Metodologia
 
-Este capítulo descreve como o grupo organiza o trabalho: o controle de versão, a divisão de papéis, o processo, as ferramentas e o cronograma. As regras vêm do README do repositório `Bitforgee/prototipo-v1-one` e do roadmap do projeto (`pesquisas/roadmap.md`).
+Este capítulo descreve como o grupo organiza o trabalho: o controle de versão, a divisão de papéis, o processo, as ferramentas e o cronograma. O processo e as ferramentas são os que os dois repositórios registram em 09/12/2026, nos arquivos `AGENTS.md` e no registro de decisões do código. As fases e o cronograma vêm do roadmap do projeto (`pesquisas/roadmap.md`) e do calendário do PEI IV.
 
 ## Controle de versão
 
@@ -11,33 +11,25 @@ O grupo usa o Git e o GitHub. Até 20/10/2026, o projeto ficava em dois reposit�
 
 Em 20/10/2026, os dois foram reunidos neste repositório, organizado como o modelo de projeto integrador da PUC Minas: a documentação em `docs/`, o código em `src/` e as apresentações em `presentation/`. O histórico de commits do repositório `One` foi preservado. O protótipo entrou na versão publicada (commit `e10c6d3` de `prototipo-v1-one`), e aquele repositório continua publicando o site do protótipo. <!-- nome-antigo: histórico -->
 
-Depois, o código do produto saiu deste repositório e hoje fica em [Bitforgee/Esclari](https://github.com/Bitforgee/Esclari).
+Depois, o código do produto saiu deste repositório e hoje fica em [Bitforgee/Esclari](https://github.com/Bitforgee/Esclari). Este repositório guarda a documentação (`docs/`), as fontes dos diagramas (`src/diagramas/`), o protótipo histórico (`src/prototipo/`) e as apresentações (`presentation/`).
 
 O Manual do PEI IV pede a entrega do software em mídia física e/ou em repositório público Git; o grupo usa o GitHub.
 
-O fluxo de branches segue o Quadro 3.1.
+No início, o README de `prototipo-v1-one` descrevia um fluxo de branches (`feat/`, `fix/` e `docs/`) com pull request e a revisão de pelo menos um colega. Esse fluxo foi trocado no repositório do código em 08/11/2026: desde então o trabalho vai direto na `main`, sem branch por funcionalidade e sem pull request (AD-043). A decisão substitui a parte de branches e de pull request do AD-039, de 07/11, e registra o custo: antes de o código chegar na `main`, não há revisão de uma segunda pessoa. A verificação independente do processo (seção "Processo") passa a ser a única revisão. Este repositório de documentação tem a `main` e a branch `docs/esclari-base`, já integrada à `main` (que tem um só commit de merge, `dbd8ba8`), e os commits recentes vão direto na `main`.
 
-Quadro 3.1 — Fluxo de branches
+O Quadro 3.1 resume as regras que valem hoje.
 
-| Branch | Uso |
-| --- | --- |
-| `main` | Versão integrada e estável. Ninguém faz push direto nela. |
-| `feat/nome-da-funcionalidade` | Novas funcionalidades. |
-| `fix/nome-da-correcao` | Correções. |
-| `docs/nome-da-documentacao` | Documentação. |
+Quadro 3.1 — Regras do Git nos dois repositórios
 
-Fonte: elaborado pelos autores (2026), com base no README do repositório `prototipo-v1-one`.
+| Regra | Repositório do código | Esta documentação |
+| --- | --- | --- |
+| Branch de trabalho | `main`, sem branch por funcionalidade (AD-043) | `main` |
+| Revisão | Verificação independente por um agente que não escreveu o código; não há pull request | O dono revisa a proposta antes da aplicação, e o subagente `spec-reviewer` confere o resultado contra a proposta |
+| Mensagem de commit | Conventional Commits (CONVENTIONAL COMMITS, [s. d.]), com o resumo em inglês: `<tipo>(<escopo>): <resumo>`, com os tipos `feat`, `fix`, `refactor`, `test`, `docs` e `chore` | O mesmo formato, com o escopo opcional; os escopos em uso são `figuras`, `src`, `presentation` e `prototipo` |
+| Commit e envio | O commit local é livre depois que o plano foi aprovado; `git push`, merge na `main`, deploy e dado de produção só com o "ok" explícito do dono | `git push`, deploy e acesso à produção só com o "ok" explícito do dono |
+| Segredos e dados pessoais | Nunca ler, imprimir ou versionar `.env`, chaves e tokens; nunca usar CPF, nome ou matrícula reais em teste, registro ou commit | A mesma regra, e os dados pessoais de alunos nunca vão para a documentação |
 
-Cada integrante segue estes passos:
-
-1. Atualiza a `main` local com `git pull`.
-2. Cria a sua branch, por exemplo `git checkout -b feat/minha-funcionalidade`.
-3. Desenvolve a mudança.
-4. Executa os testes.
-5. Faz o commit com uma mensagem descritiva. O padrão sugerido é o Conventional Commits, por exemplo `feat: ...`.
-6. Envia a branch com `git push -u origin feat/minha-funcionalidade`.
-7. Abre um pull request para a `main`.
-8. Integra a mudança só depois da revisão de pelo menos um colega.
+Fonte: elaborado pelos autores (2026), com base nos arquivos `AGENTS.md` dos repositórios do código e desta documentação e em `openspec/decisoes.md` do código (AD-039 e AD-043).
 
 Boas práticas do grupo:
 
@@ -45,27 +37,27 @@ Boas práticas do grupo:
 - Não versionar caches nem binários gerados.
 - Preferir `git add` de arquivos específicos a `git add -A`.
 
-Etiquetas de issues e gestão de issues: [a preencher pelo grupo].
+Etiquetas de issues e gestão de issues: [a preencher — grupo].
 
 ## Gerenciamento do projeto
 
 ### Divisão de papéis
 
-O grupo tem cinco integrantes. O Quadro 3.2 mostra o papel de cada um.
+O grupo tem cinco integrantes. O Quadro 3.2 mostra o papel de cada um. O repositório do código registra só que, desde 07/11/2026, duas pessoas constroem o produto, cada uma com o seu agente de IA (AD-039); o papel de cada integrante, o grupo ainda não informou.
 
 Quadro 3.2 — Divisão de papéis
 
 | Integrante | Papel |
 | --- | --- |
-| Alfredo Pinto de Souza Neto | [a preencher pelo grupo] |
-| David El Hage de Oliveira | [a preencher pelo grupo] |
-| Gustavo Henrique Rondon Melo | [a preencher pelo grupo] |
-| Marco Antônio Rodrigues Menezes | [a preencher pelo grupo] |
-| João Henrique Queiroz Mitsuyuki | [a preencher pelo grupo] |
+| Alfredo Pinto de Souza Neto | [a preencher — grupo] |
+| David El Hage de Oliveira | [a preencher — grupo] |
+| Gustavo Henrique Rondon Melo | [a preencher — grupo] |
+| Marco Antônio Rodrigues Menezes | [a preencher — grupo] |
+| João Henrique Queiroz Mitsuyuki | [a preencher — grupo] |
 
 Fonte: elaborado pelos autores (2026).
 
-Gerente de projeto (GP): [a preencher pelo grupo].
+Gerente de projeto (GP): [a preencher — grupo].
 
 O orientador do projeto é o Prof. Esp. Walderson Ryutti Shimokawa.
 
@@ -89,68 +81,97 @@ Fonte: elaborado pelos autores (2026), com base no roadmap do projeto.
 
 A regra do roadmap é simples: cada fase só começa quando o critério de saída da anterior foi cumprido. O calendário do PEI IV tem prazos fixos e desconta 0,5 ponto por atraso. Por isso, se um prazo chega antes de uma pergunta aberta ser respondida, o grupo segue o valor padrão proposto nos requisitos e registra essa escolha.
 
-No roadmap, atualizado em 02/10/2026, a fase atual é a Fase 1 — Descoberta, em andamento. Pelo calendário do PEI IV, as entregas de 06/10 a 23/10 pertencem à Fase 2. A demonstração de 27/10 exige código antes de a Fase 2 terminar, então a Fase 3 começa em paralelo, por volta de 14/10.
+O roadmap de 02/10/2026 dava a Fase 1 como atual. Pelo calendário do PEI IV, as entregas de 06/10 a 23/10 pertencem à Fase 2, e a demonstração de 27/10 exigia código antes de a Fase 2 terminar; por isso o roadmap previa a Fase 3 em paralelo, por volta de 14/10.
 
-Fase atual em 16/10/2026: [a preencher pelo grupo].
+O repositório do código tem um roadmap mais novo, de 18/11/2026 (`ROADMAP.md`), que substitui o anterior e passa a contar por etapas até a banca, e não mais por fases. Segundo ele, o código do MVP inteiro está pronto, e o que falta para a banca deixou de ser código: os dados reais, a chave do provedor de IA, a hospedagem e o ensaio. O piloto na UNIVAG, a Fase 4 do Quadro 3.3, aparece como o trabalho "depois da entrega". Dois itens que o Quadro 3.3 deixa para as fases 6 e 7, a entrada pelo Moodle e a operação de várias instituições, já existem no código (AD-048, AD-008 e AD-073) e estão no [Apêndice A](apendice-a-alem-do-mvp.md).
 
-A especificação vem antes da implementação. Na Fase 3, a ordem prevista é:
+Fase atual em 09/12/2026: [a confirmar — grupo].
 
-1. Escrever o desenho técnico (`design.md`), com a stack exigida pelo PEI IV e o modelo de dados.
-2. Preencher a verificação do repositório com build e testes reais.
-3. Dividir o trabalho em tarefas pequenas e verificáveis (`tasks.md`).
-4. Implementar os módulos na ordem da fatia vertical.
+Toda mudança de comportamento segue o OpenSpec (FISSION-AI, 2025), um fluxo de desenvolvimento orientado por especificação para assistentes de IA de programação. A especificação vem antes da implementação, e quem verifica o resultado não é quem o construiu. O Quadro 3.4 mostra as etapas.
 
-As especificações técnicas e o registro de decisões são mantidos pelo grupo fora deste repositório.
+Quadro 3.4 — Etapas de uma mudança no OpenSpec
 
-O acompanhamento segue as exigências do PEI IV: um relatório semanal no AVA, no modelo do Apêndice G, e ao menos um integrante em cada aula. As atas de reunião ficam em `docs/acompanhamento/atas/`.
+| Etapa | O que acontece | Registro |
+| --- | --- | --- |
+| Proposta (`/openspec-propose`) | Escreve-se o problema e os critérios de aceite (`proposal.md`), o desenho (`design.md`) e as tarefas (`tasks.md`), cada uma com a prova que a confirma. Nenhum código vem antes de um humano aprovar. | `openspec/changes/<nome>/` |
+| Aplicação (`/openspec-apply-change`) | Cada tarefa é feita em passos pequenos, com o build e os testes a cada passo. Uma decisão nova e difícil de desfazer entra no `design.md` antes do código e vira uma decisão numerada. | Commits na `main` e `openspec/decisoes.md` |
+| Verificação (`/openspec-verify-change`) | Um agente novo, o subagente `spec-reviewer`, sem o contexto de quem construiu, confere o resultado contra a proposta. No código, ele roda a prova de cada tarefa, injeta ao menos uma falha à mão e escreve PASS ou FAIL por tarefa. Fechar com risco aceito exige uma decisão do dono. | `verification.md` da mudança |
+| Arquivamento (`/openspec-archive-change`) | Só depois do PASS, a pasta da mudança vai para o arquivo, com a data no nome. | `openspec/changes/archive/<data>-<nome>/` |
 
-Quadro de tarefas e frequência das reuniões do grupo: [a preencher pelo grupo].
+Fonte: elaborado pelos autores (2026), com base nos arquivos `AGENTS.md` dos repositórios do código e desta documentação.
+
+Um ajuste pequeno, sem regra de negócio nova, vai direto, com o teste que o prova. O Quadro 3.5 mostra o que o processo produziu até 09/12/2026.
+
+Quadro 3.5 — O processo em números
+
+| Medida | Repositório do código | Esta documentação | Como se obtém |
+| --- | --- | --- | --- |
+| Commits na `main` | 935 (commit `41ec0bc`) | 69 (commit `2ab2ed3`) | `git rev-list --count HEAD` |
+| Mudanças arquivadas | 94 | 7 | `ls openspec/changes/archive \| wc -l` |
+| Decisões registradas | 101, de AD-001 a AD-102 (o número AD-051 não existe) | — | `grep -c '^\| AD-' openspec/decisoes.md` |
+
+Fonte: elaborado pelos autores (2026), com base nos dois repositórios em 09/12/2026.
+
+As decisões ficam em `openspec/decisoes.md`, no repositório do código, uma por linha, com a data e o motivo; uma decisão ativa vale mais do que o código antigo, e uma decisão nova substitui a anterior por escrito, como o AD-043 fez com o AD-039. As mudanças desta documentação ficam em `openspec/changes/archive/` deste repositório.
+
+Cada repositório tem um check obrigatório (`.claude/cctk.json`) que roda sozinho ao fim de cada turno com edição. No código, ele roda o build do .NET e a checagem de tipos do front-end, e não roda os testes, que se rodam à parte. Nesta documentação, ele roda `node .claude/scripts/check-docs.mjs`, com cinco etapas: se os diagramas alterados têm o PNG gerado, se o nome antigo do produto aparece fora do histórico, se o protótipo passa nos testes quando muda, se os identificadores de requisitos e de casos de uso citados existem no capítulo 2 e se os diagramas de estados e de classes seguem o padrão da UML 2.5.1. Só se diz que algo está pronto com o check passando.
+
+O acompanhamento segue as exigências do PEI IV: um relatório semanal no AVA, no modelo do Apêndice G do Manual do PEI IV, e ao menos um integrante em cada aula. As atas de reunião ficam em `docs/acompanhamento/atas/`.
+
+Quadro de tarefas e frequência das reuniões do grupo: [a preencher — grupo].
 
 ### Ferramentas
 
-O Quadro 3.4 lista as ferramentas usadas no projeto.
+O Quadro 3.6 lista as ferramentas usadas no projeto.
 
-Quadro 3.4 — Ferramentas
+Quadro 3.6 — Ferramentas
 
 | Ferramenta | Uso no projeto |
 | --- | --- |
-| GitHub | Hospedagem dos repositórios, pull requests e revisão de código. |
+| GitHub | Hospedagem dos repositórios `Bitforgee/Esclari` (código) e `Bitforgee/esclari-docs` (documentação). |
 | GitHub Actions e GitHub Pages | O workflow `deploy-pages.yml` do repositório `prototipo-v1-one` publica a pasta `prototipo-visual/` no GitHub Pages a cada push na `main` que altere o protótipo. |
-| Kiro IDE e VS Code | O projeto é desenvolvido no Kiro IDE, com recursos ECC. O VS Code é a alternativa compatível. |
-| PlantUML | Diagramas. O arquivo-fonte (`.puml`) fica ao lado da imagem gerada, e cada imagem guarda uma cópia da sua fonte. |
+| OpenSpec | Propostas, tarefas, verificação e arquivamento das mudanças, nos dois repositórios (FISSION-AI, 2025). |
+| Claude Code e outros agentes de IA | Escrevem e conferem código e documentação, instruídos pelo `AGENTS.md` de cada repositório; o do código é lido também pelo opencode e pelo Codex. |
+| .NET 10 e ASP.NET Core | API do produto, com minimal APIs, EF Core 10 e Npgsql; testes com xUnit v3. |
+| PostgreSQL 18 com pgvector | Banco do produto. A busca por similaridade dos *embeddings*, base da geração aumentada por recuperação (RAG; LEWIS et al., 2020), usa a extensão pgvector (PGVECTOR, 2021), na versão 0.8.7. |
+| React 19, Vite e TypeScript | Front-end do produto, uma aplicação web progressiva com Tailwind e shadcn/ui; testes com Vitest. |
+| Web Push | Aviso ao aluno com o aplicativo fechado: o servidor envia pelo protocolo de entrega HTTP push (THOMSON; DAMAGGIO; RAYMOR, 2016), com a identificação do servidor por VAPID (THOMSON; BEVERLOO, 2017), e o navegador recebe pela Push API (CACERES; ROSYLIGHT, 2026), ainda um rascunho do W3C. |
+| Docker e Docker Compose | Sobem o PostgreSQL, o Mailpit, o MinIO, o Docling e a API do produto, para o desenvolvimento e os testes. |
+| Playwright | Testes de ponta a ponta do produto. |
+| PlantUML local em Docker | Diagramas. O arquivo-fonte (`.puml`) fica em `src/diagramas/`, e o PNG de mesmo nome, em `docs/diagramas/`, é gerado no servidor local (porta 8085), pelo MCP `plantuml` ou por `curl`. |
 | AVA | Entregas do PEI IV e relatórios semanais. |
-| Node.js e Google Chrome | Servidor estático e suítes de teste do protótipo. Os testes usam só a biblioteca padrão do Node e o Chrome instalado, sem dependências externas. |
-| SDK do .NET 10 | Execução e testes da API em ASP.NET Core. |
-| Comunicação do grupo | [a preencher pelo grupo] |
+| Node.js e Google Chrome | O check desta documentação, o servidor estático e as suítes de teste do protótipo. Os testes do protótipo usam só a biblioteca padrão do Node e o Chrome instalado, sem dependências externas. |
+| Editor de código | [a preencher — grupo] |
+| Comunicação do grupo | [a preencher — grupo] |
 
-Fonte: elaborado pelos autores (2026), com base nos READMEs dos repositórios `prototipo-v1-one` e `One`. <!-- nome-antigo: histórico -->
+Fonte: elaborado pelos autores (2026), com base nos arquivos `AGENTS.md` e `docker-compose.yml` dos repositórios do código e desta documentação e nos READMEs dos repositórios `prototipo-v1-one` e `One`. <!-- nome-antigo: histórico -->
 
 ## Cronograma
 
-O cronograma segue o calendário do PEI IV, do Apêndice F do Manual do PEI. Os prazos de agosto e setembro (grupos, pitch, pesquisa de mercado e PM Canvas) já passaram. O Quadro 3.5 mostra as próximas entregas e a fase do Esclari ligada a cada uma.
+O cronograma segue o calendário do PEI IV, do Apêndice F do Manual do PEI. Os prazos de agosto e setembro (grupos, pitch, pesquisa de mercado e PM Canvas) já passaram, e os de outubro e novembro também. O Quadro 3.7 mostra as entregas, a fase do Esclari ligada a cada uma e a situação que os repositórios registram. O traço quer dizer "sem registro nos repositórios". A pergunta ao grupo fica nas linhas que decidem a nota: a banca de 20/11, a entrega de 27/11 e a Feira de Projetos.
 
-Quadro 3.5 — Cronograma do PEI IV
+Quadro 3.7 — Cronograma do PEI IV
 
-| Data (2026) | Entrega do PEI | Fase do Esclari |
-| --- | --- | --- |
-| 02/10 | Apresentar a pesquisa sobre a temática (5 min); entregar pesquisas e justificativas no AVA | 1 |
-| 06–08/10 | Desenvolver o protótipo inicial | 2 |
-| 13–14/10 | Apresentar o protótipo inicial | 2 |
-| 14–15/10 | Desenvolver diagramas e documentação de requisitos | 2 |
-| 20–21/10 | Apresentar diagramas e documentação de requisitos | 2 |
-| 23/10 | Ajustes e correções | 2 |
-| 27, 28 e 30/10 | Apresentar as correções; demonstrar as funcionalidades implementadas | 3 |
-| 30/10 | Postar no AVA a documentação produzida | 3 |
-| 03–04/11 | Demonstrar as funcionalidades corrigidas para validação final | 3 |
-| 04 e 06/11 | Apresentar código-fonte e integrações | 3 |
-| 10–11/11 | Apresentar o resultado da pesquisa de mercado de validação do MVP | 4 |
-| 13/11 | Postar no AVA a primeira versão do projeto | 3–4 |
-| 17–18/11 | Apresentar as melhorias | 4 |
-| 20/11 | Aplicação disponível para a banca | 4 |
-| 24–25/11 | Pré-banca (pré-requisito para a feira) | — |
-| 27/11 | Prazo máximo: projeto documentado e código-fonte no GitHub | — |
-| 09–11/12 | Feira de Projetos | — |
+| Data (2026) | Entrega do PEI | Fase do Esclari | Situação |
+| --- | --- | --- | --- |
+| 02/10 | Apresentar a pesquisa sobre a temática (5 min); entregar pesquisas e justificativas no AVA | 1 | — |
+| 06–08/10 | Desenvolver o protótipo inicial | 2 | — |
+| 13–14/10 | Apresentar o protótipo inicial | 2 | Os slides de 14/10 estão em `presentation/` |
+| 14–15/10 | Desenvolver diagramas e documentação de requisitos | 2 | — |
+| 20–21/10 | Apresentar diagramas e documentação de requisitos | 2 | — |
+| 23/10 | Ajustes e correções | 2 | — |
+| 27, 28 e 30/10 | Apresentar as correções; demonstrar as funcionalidades implementadas | 3 | — |
+| 30/10 | Postar no AVA a documentação produzida | 3 | — |
+| 03–04/11 | Demonstrar as funcionalidades corrigidas para validação final | 3 | — |
+| 04 e 06/11 | Apresentar código-fonte e integrações | 3 | — |
+| 10–11/11 | Apresentar o resultado da pesquisa de mercado de validação do MVP | 4 | — |
+| 13/11 | Postar no AVA a primeira versão do projeto | 3–4 | — |
+| 17–18/11 | Apresentar as melhorias | 4 | — |
+| 20/11 | Aplicação disponível para a banca | 4 | [a confirmar — grupo]. O repositório do código registra o congelamento do código de 17 a 20/11 e o levantamento dele, em 18/11, para quatro funcionalidades antes da banca (AD-072), mas não registra que a banca aconteceu |
+| 24–25/11 | Pré-banca (pré-requisito para a feira) | — | — |
+| 27/11 | Prazo máximo: projeto documentado e código-fonte no GitHub | — | [a confirmar — grupo]. O repositório do código registra que o código está no GitHub (`Bitforgee/Esclari`), mas não registra a entrega |
+| 09–11/12 | Feira de Projetos | — | O repositório do código registra a apresentação da Esclari na feira em 09/12/2026 (mudança `marca-univag-na-producao`); o resto da feira: [a confirmar — grupo] |
 
-Fonte: elaborado pelos autores (2026), com base no Manual do PEI IV (Apêndice F) e no roadmap do projeto.
+Fonte: elaborado pelos autores (2026), com base no Manual do PEI IV (Apêndice F), no roadmap do projeto e nos repositórios do código e desta documentação.
 
 O manual imprime "Junho/2026" para a Feira de Projetos, mas o roadmap registra que o feriado de 8/12 indica dezembro.

@@ -42,7 +42,7 @@ Quadro 7.1 — Funcionalidades do produto mínimo viável
 
 Fonte: elaborado pelos autores (2026), com base no código do produto no commit `9a4140e`.
 
-O produto traz ainda recursos que ficam fora do recorte do MVP (Quadro 1.3): o console do operador da plataforma e a implantação de instituições, a aparência por instituição, a entrada pelo Moodle, o servidor MCP e o provedor de IA por instituição. Eles não entram no Quadro 7.1; o anexo "além do MVP" os descreve.
+O produto traz ainda recursos que ficam fora do recorte do MVP (Quadro 1.3): o console do operador da plataforma e a implantação de instituições, a aparência por instituição, a entrada pelo Moodle, o servidor MCP e o provedor de IA por instituição. Eles não entram no Quadro 7.1; o [Apêndice A](apendice-a-alem-do-mvp.md) os descreve.
 
 ## Lacunas e pendências
 
