@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "plantuml": {
+      "command": "cmd",
+      "args": ["/c", "npx", "-y", "plantuml-mcp-server@0.2.4"],
+      "env": { "PLANTUML_SERVER_URL": "http://localhost:8085" }
+    }
+  }
+}
