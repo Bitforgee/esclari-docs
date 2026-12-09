@@ -1,0 +1,42 @@
+@startuml casos-de-uso-conhecimento
+left to right direction
+skinparam shadowing false
+skinparam usecase {
+  BackgroundColor #A5D6A7
+  BorderColor #333333
+}
+
+title uc Base de conhecimento
+
+legend top
+  Status dos casos de uso
+  |= Cor |= Status |
+  |<#FFFFFF>| Proposto |
+  |<#FFF59D>| Priorizado |
+  |<#90CAF9>| Em desenvolvimento |
+  |<#A5D6A7>| Desenvolvido |
+  |<#EF9A9A>| Cancelado |
+endlegend
+
+actor "Usuário" as Usuario
+actor Gestor
+actor "Provedor de IA" as IA <<externo>>
+
+rectangle "Esclari" {
+  usecase "UC-401\nCadastrar e editar artigo" as UC401
+  usecase "UC-402\nAtivar e arquivar artigo" as UC402
+  usecase "UC-403\nRenovar a validade" as UC403
+  usecase "UC-404\nCadastrar documento PDF" as UC404
+}
+
+Gestor -- UC401
+Gestor -- UC402
+Gestor -- UC403
+Gestor -- UC404
+IA -- UC401
+IA -- UC402
+IA -- UC404
+
+Usuario <|-- Gestor
+note left of Usuario : O tipo do usuário é conhecido\ndepois do login (RNF-16)
+@enduml

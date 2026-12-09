@@ -34,6 +34,32 @@ Documentação do Projeto Extensionista Integrador IV, organizada como o templat
 
 Todos os diagramas são feitos em PlantUML. Para gerar o PNG de um `.puml`, renderize o arquivo em um servidor PlantUML ou rode `java -jar plantuml.jar -tpng src/diagramas/<arquivo>.puml` com o Graphviz instalado, e coloque o PNG gerado em `docs/diagramas/`. As imagens atuais foram geradas pelo servidor PlantUML 1.2026.9, com Graphviz, e cada PNG guarda uma cópia da fonte de onde saiu.
 
+## Padrão dos diagramas (UML 2.5.1)
+
+Os diagramas seguem a UML 2.5.1 (OMG, formal/17-12-05). O checklist completo, com a regra, o título da cláusula da especificação e a construção do PlantUML que a desenha, está no D2 do `design.md` da change `docs-diagramas-uml`. Os números das cláusulas ainda não foram conferidos no PDF da especificação; a coluna traz só o título e a nota "número a conferir". O resumo por tipo de diagrama:
+
+| Tipo | Regras principais |
+| --- | --- |
+| Casos de uso | O sujeito Esclari é um retângulo que contém só casos de uso, sem pacote dentro; os atores ficam fora, ligados por linha simples, sem seta de fluxo de dados e sem ligar ao sujeito. A extensão é uma seta tracejada de ponta aberta, de quem estende para o estendido, com «extend»; a condição e o ponto de extensão vão numa nota. A generalização de ator é um triângulo vazado, do especializado para o geral. Um diagrama por pacote. |
+| Estados | Um só estado inicial por região, e a seta que sai dele só tem efeito (sem gatilho nem guarda). A transição é `gatilho [guarda] / efeito`, com no máximo uma guarda. Transições do mesmo estado e do mesmo gatilho têm guardas que se excluem, ou passam por um pseudoestado de escolha, com `[else]` na saída que sobra. Prazo é `after(tempo)`, e o cronômetro só reinicia ao sair do estado e voltar. O estado em que o elemento fica não tem seta de saída. |
+| Atividades | Início, fim de atividade e fim de fluxo são nós diferentes. A decisão tem guardas entre colchetes que se excluem, e fluxos que se reencontram passam por uma junção. Não há conector de página: o retorno é um fluxo. A raia é uma partição de atividade. |
+| Sequência | A linha de vida se escreve `nome:Tipo`. A chamada síncrona tem ponta cheia e resposta tracejada; a assíncrona (e-mail, push) tem ponta aberta. O nome da mensagem é uma operação ou um sinal, com argumentos. O fragmento combinado tem guarda entre colchetes. |
+| Classes | Os tipos primitivos são `Boolean`, `Integer`, `String`, `UnlimitedNatural` e `Real`; os demais (como `DateTime`) são declarados como «dataType» ou «enumeration». A multiplicidade vai entre colchetes depois do tipo e nas pontas da associação, e o rótulo da ponta é o papel. Associação com atributos é classe de associação, e atributo que repete uma associação não se desenha. Operação sem retorno não leva tipo. |
+| Componentes | O componente leva «component»; a interface fornecida é o pirulito e a requerida é o soquete; a dependência é tracejada. |
+| Implantação | Nó, ambiente de execução e artefato; o artefato que manifesta o componente fica dentro do nó, e não o componente. O caminho entre nós leva o protocolo. `cloud` e `database` não são elementos UML: usa-se `node` ou `artifact` com estereótipo. |
+| Todos | Nome e tipo do diagrama (`uc`, `stm`, `act`, `sd`, `cmp`, `class`), no título. |
+
+O que a UML manda e o PlantUML não desenha, ou o que o grupo decidiu manter, está registrado neste quadro:
+
+| Desvio | Motivo | Onde se declara |
+| --- | --- | --- |
+| `modelo-conceitual` em notação de Chen e `modelo-logico` em pé de galinha | Não são notações UML; o curso espera modelos ER | Frase no capítulo 05, antes das duas figuras |
+| Cores e legenda de status dos casos de uso | A cor não tem semântica na UML; é uma anotação do projeto | Texto da seção "Diagrama de casos de uso" do capítulo 02 |
+| Moldura com cabeçalho (`uc [...]`, `stm [...]`) | O PlantUML não desenha o cabeçalho da moldura; o título do diagrama e a legenda da figura o substituem | Este quadro |
+| Compartimento "extension points" do caso de uso | O PlantUML não desenha o compartimento; o ponto de extensão vai na nota da relação | Este quadro |
+| Código F1 a F13 antes do gatilho da transição, exceto na seta do estado inicial, que só leva efeito (o F1 vai numa nota) | Liga a seta ao Quadro 2.6; a gramática da transição não tem lugar para o código | Texto da Figura 2.1 no capítulo 02 |
+| Numeração das mensagens nos diagramas de sequência, se mantida | É notação de diagrama de comunicação | A change que redesenhar a sequência |
+
 ## Correspondência com o documento final (Apêndice D.5)
 
 | Elemento do Apêndice D.5 | Onde está |

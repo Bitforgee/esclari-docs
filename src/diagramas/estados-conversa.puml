@@ -2,30 +2,33 @@
 skinparam shadowing false
 hide empty description
 
+title stm Conversa
+
 state Aberta
 state "Resolvida pelo\nautoatendimento" as Resolvida
 state Transferida
 state "Encerrada\npelo aluno" as Encerrada
 state Abandonada
+state Origem <<choice>>
 
-[*] --> Aberta : <back:white>primeira mensagem do aluno
-[*] --> Transferida : <back:white>atendimento direto\n<back:white>/ chamado criado, sem assistente
+[*] --> Origem
+Origem --> Transferida : <back:white>[atendimento direto]\n<back:white>/ chamado criado, sem assistente
+Origem --> Aberta : <back:white>[else]\n<back:white>/ criar a conversa com a primeira mensagem
+Aberta --> Aberta : <back:white>mensagem do aluno
 Aberta --> Resolvida : <back:white>o aluno responde Sim
-Aberta --> Transferida : <back:white>"Falar com atendente"\n<back:white>/ chamado criado
+Aberta --> Transferida : <back:white>o aluno confirma "Falar com atendente"\n<back:white>/ chamado criado
 Aberta --> Encerrada : <back:white>o aluno encerra a conversa
-Aberta --> Abandonada : <back:white>30 minutos sem mensagem\n<back:white>do aluno [por padrão]
-Resolvida --> [*]
-Transferida --> [*]
-Encerrada --> [*]
-Abandonada --> [*]
+Aberta --> Abandonada : <back:white>after(30 minutos)
 
 note right of Aberta
   A resposta Não a "Isso resolveu?" não muda
   o estado: a conversa continua aberta.
+  O prazo de 30 minutos, contado da última
+  mensagem do aluno, é o padrão (BR-J2).
 end note
 
 note right of Transferida
   Cada conversa gera no máximo um chamado.
-  Os quatro desfechos são finais.
+  Os quatro desfechos não têm seta de saída.
 end note
 @enduml

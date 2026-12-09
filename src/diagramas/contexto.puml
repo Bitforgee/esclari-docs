@@ -1,53 +1,48 @@
 @startuml contexto
-skinparam shadowing false
 left to right direction
+skinparam shadowing false
+
+title uc Esclari (resumo)
 
 actor "Usuário" as Usuario
 actor Aluno
 actor Atendente
 actor "Líder de semestre" as Lider
 actor Gestor
-actor Agendador <<sistema>>
-
-rectangle "**Esclari**" as Esclari #F5F5F5
-
+actor "Sistema (agendador)" as Sistema <<sistema>>
 actor "Provedor de IA" as IA <<externo>>
-actor "Servidor de e-mail\n(SMTP)" as Email <<externo>>
-actor "Serviço de\nWeb Push" as Push <<externo>>
+actor "Servidor de e-mail\n(SMTP)" as SMTP <<externo>>
+actor "Serviço de\nWeb Push" as WebPush <<externo>>
 
-rectangle "Moodle (LTI 1.3)" as Moodle <<além do MVP>> #line.dashed
-rectangle "Assistentes via MCP" as Mcp <<além do MVP>> #line.dashed
-rectangle "WhatsApp" as WhatsApp <<fora do MVP>> #line.dashed
-rectangle "Sistema acadêmico" as Academico <<fora do MVP>> #line.dashed
-rectangle "Portal do Aluno" as Portal <<fora do MVP>> #line.dashed
-rectangle "Sistema financeiro" as Financeiro <<fora do MVP>> #line.dashed
+rectangle "Esclari" {
+  usecase "Entrar e cuidar do acesso\n(UC-1xx)" as R1
+  usecase "Tirar dúvidas e pedir atendimento\n(UC-2xx)" as R2
+  usecase "Atender chamados\n(UC-3xx)" as R3
+  usecase "Manter a base de conhecimento\n(UC-4xx)" as R4
+  usecase "Administrar e acompanhar\no atendimento\n(UC-5xx)" as R5
+  usecase "Cumprir prazos e avisos\n(UC-6xx)" as R6
+}
 
-Usuario --> Esclari : login com\nCPF e senha
-Usuario <-- Esclari : tipo e funções,\nconhecidos depois do login
+Usuario -- R1
+Aluno -- R2
+Atendente -- R3
+Lider -- R3
+Gestor -- R4
+Gestor -- R5
+Atendente -- R5
+Sistema -- R6
+
+IA -- R2
+IA -- R4
+SMTP -- R1
+SMTP -- R3
+SMTP -- R6
+WebPush -- R3
+WebPush -- R6
+
 Usuario <|-- Aluno
 Usuario <|-- Atendente
+Usuario <|-- Lider
 Usuario <|-- Gestor
-Aluno <|-- Lider
-
-Aluno --> Esclari : pergunta, pedido de\natendente e respostas
-Aluno <-- Esclari : resposta, protocolo\nESC-NNNNNN e situação do chamado
-Atendente --> Esclari : respostas, notas internas,\nencaminhamento, subida e resolução
-Atendente <-- Esclari : fila do setor
-Lider --> Esclari : respostas, subida\ne resolução
-Lider <-- Esclari : fila da turma
-Gestor --> Esclari : usuários e tipos, setores,\ncategorias, fluxos e conhecimento
-Gestor <-- Esclari : indicadores
-Agendador --> Esclari : prazos vencidos de\nconversas e chamados
-
-Esclari --> IA : pergunta, anexos e\ntrechos das fontes
-Esclari <-- IA : resposta com\ntrecho citado
-Esclari --> Email : primeiro acesso\ne avisos
-Esclari --> Push : avisos no aparelho
-
-Esclari .. Moodle
-Esclari .. Mcp
-Esclari .. WhatsApp
-Esclari .. Academico
-Esclari .. Portal
-Esclari .. Financeiro
+note left of Usuario : O tipo do usuário é conhecido\ndepois do login (RNF-16)
 @enduml

@@ -102,6 +102,8 @@ Os atributos são privados (-) e as operações são públicas (+). Cada operaç
 
 ## Modelo conceitual
 
+Os dois modelos de dados a seguir, o conceitual e o lógico, usam notação de ER (Chen no conceitual, pé de galinha no lógico) e não são UML; o diagrama de classes da Figura 5.6 é o desenho UML do mesmo domínio.
+
 A Figura 5.7 traz o modelo conceitual de dados, na notação de Chen: as entidades são retângulos, os relacionamentos são losangos e o atributo identificador de cada entidade aparece sublinhado. A cardinalidade fica no formato (mínimo, máximo), junto da entidade a que se refere. Nele, cada conversa gera no máximo um chamado, cada chamado fica em exatamente um setor e cada artigo tem uma ou mais versões. Para ficar coerente com o diagrama de classes e com o modelo lógico, o modelo também registra quem atualizou cada versão de artigo (ATUALIZA), quem escreveu cada mensagem do chamado (ESCREVE), quem executou cada evento do histórico (EXECUTA) e a categoria com que o chamado foi aberto (ENQUADRA_NA_ABERTURA), que se mantém quando ele é reclassificado. Para manter a figura legível, os demais atributos aparecem no diagrama de classes (Figura 5.6) e no modelo lógico (Figura 5.8).
 
 Figura 5.7 — Modelo conceitual de dados

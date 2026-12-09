@@ -1,0 +1,76 @@
+@startuml casos-de-uso-atendimento-setores
+left to right direction
+skinparam shadowing false
+skinparam usecase {
+  BackgroundColor #A5D6A7
+  BorderColor #333333
+}
+
+title uc Atendimento pelos setores
+
+legend top
+  Status dos casos de uso
+  |= Cor |= Status |
+  |<#FFFFFF>| Proposto |
+  |<#FFF59D>| Priorizado |
+  |<#90CAF9>| Em desenvolvimento |
+  |<#A5D6A7>| Desenvolvido |
+  |<#EF9A9A>| Cancelado |
+endlegend
+
+actor "Usuário" as Usuario
+actor Atendente
+actor "Líder de semestre" as Lider
+actor SMTP <<externo>>
+actor "Web Push" as WebPush <<externo>>
+
+rectangle "Esclari" {
+  usecase "UC-301\nConsultar a fila do setor" as UC301
+  usecase "UC-302\nAssumir o chamado" as UC302
+  usecase "UC-303\nResponder ou registrar nota" as UC303
+  usecase "UC-304\nAguardar o aluno" as UC304
+  usecase "UC-305\nResolver o chamado" as UC305
+  usecase "UC-306\nEncaminhar o chamado" as UC306
+  usecase "UC-307\nSubir de etapa" as UC307
+  usecase "UC-308\nReclassificar o chamado" as UC308
+  usecase "UC-309\nMarcar como duplicado" as UC309
+  usecase "UC-310\nCriar artigo a partir\ndo chamado" as UC310
+}
+
+Atendente -- UC301
+Atendente -- UC302
+Atendente -- UC303
+Atendente -- UC304
+Atendente -- UC305
+Atendente -- UC306
+Atendente -- UC307
+Atendente -- UC308
+Atendente -- UC309
+Atendente -- UC310
+Lider -- UC301
+Lider -- UC302
+Lider -- UC303
+Lider -- UC304
+Lider -- UC305
+Lider -- UC307
+Lider -- UC310
+SMTP -- UC303
+SMTP -- UC304
+SMTP -- UC305
+SMTP -- UC309
+WebPush -- UC303
+WebPush -- UC304
+WebPush -- UC305
+WebPush -- UC309
+
+UC304 .> UC303 : <<extend>>
+note on link
+  Condição: a resposta pública é marcada
+  "Aguardando aluno"
+  Ponto de extensão: passo 3 do UC-303
+end note
+
+Usuario <|-- Atendente
+Usuario <|-- Lider
+note left of Usuario : O tipo do usuário é conhecido\ndepois do login (RNF-16)
+@enduml

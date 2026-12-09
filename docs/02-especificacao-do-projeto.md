@@ -317,7 +317,7 @@ Quadro 2.6 — Transições de estado do chamado
 
 Fonte: elaborado pelos autores com base na especificação de regras de negócio do projeto e no código do produto (2026).
 
-A Figura 2.1 desenha as transições do Quadro 2.6 como um diagrama de estados. Cada seta traz o código da transição, o gatilho, a condição entre colchetes e o efeito depois da barra. Os estados Aberto, Em atendimento e Aguardando aluno ficam dentro do estado composto Em andamento, porque a resolução (F5), o cancelamento (F8), o encaminhamento (F9), a subida (F10) e a marcação de duplicado (F11) valem para os três. Por isso, cada uma dessas transições aparece uma vez só, saindo de Em andamento, com a condição [em andamento] no rótulo. O F3 e o F13, que não valem para os três, têm uma seta para cada estado de origem, e o F6 tem duas setas, porque o destino depende de haver um responsável ativo. O fechamento mostra o motivo depois da barra, e uma nota ao lado do estado Fechado lista os quatro motivos.
+A Figura 2.1 desenha as transições do Quadro 2.6 como um diagrama de estados. Cada seta traz o gatilho, a condição entre colchetes e o efeito depois da barra. O código da transição (F2 a F13) vem antes do gatilho: é uma convenção do projeto para ligar a seta ao Quadro 2.6, e não faz parte da notação da UML. A seta que sai do estado inicial é a exceção, porque só pode ter efeito; por isso o F1 fica numa nota ligada a ela. Os prazos são eventos de tempo, escritos como after(...): a confirmação do resolvido (F7) e a resolução automática (F12) valem 7 dias por padrão, e o prazo da etapa (F10) é o do fluxo (BR-J7). Os estados Aberto, Em atendimento e Aguardando aluno ficam dentro do estado composto Em andamento, porque a resolução (F5), o cancelamento (F8), o encaminhamento (F9), a subida (F10) e a marcação de duplicado (F11) valem para os três. Por isso, cada uma dessas transições aparece uma vez só, saindo de Em andamento. O F2, o F3, o F7 e o F10 têm mais de uma seta. O F2 tem uma para cada gatilho (assumir, e a resposta pública sem a marca "aguardando"); as condições do F2 e do F3 se excluem, porque as duas saem de Aberto com a resposta pública, e o F3 tem ainda a seta que devolve Aguardando aluno a Em atendimento quando a resposta pública vem sem a marca, como diz o Quadro 2.6. O F7 e o F10 também têm uma seta para cada gatilho: confirmar e after(7 dias), no F7; subir e after(prazo da etapa), no F10, esta só a partir de Aberto e de Em atendimento. O F6 chega a um ponto de escolha: com responsável ativo, o chamado volta a Em atendimento, e a saída [else] leva a Aberto. O F13, que não vale para os três estados, tem uma seta para cada estado de origem. O motivo do fechamento aparece depois da barra, e uma nota ao lado do estado Fechado lista os quatro motivos. Fechado não tem seta de saída, porque é um estado em que o chamado fica.
 
 Figura 2.1 — Diagrama de estados do chamado
 
@@ -325,7 +325,7 @@ Figura 2.1 — Diagrama de estados do chamado
 
 Fonte: elaborado pelos autores com base na especificação de regras de negócio do projeto e no código do produto (2026).
 
-A conversa com o assistente tem um ciclo próprio, mostrado na Figura 2.2. Ela nasce aberta, com a primeira mensagem do aluno, e termina com exatamente um dos quatro desfechos (BR-B7): resolvida pelo autoatendimento, quando o aluno responde Sim a "Isso resolveu?"; transferida, quando a conversa vira chamado; encerrada pelo aluno; ou abandonada, depois de 30 minutos sem mensagem do aluno, por padrão. A resposta Não não muda o estado: a conversa continua aberta (BR-B6). Os quatro desfechos são finais. O atendimento direto cria a conversa já transferida.
+A conversa com o assistente tem um ciclo próprio, mostrado na Figura 2.2. O estado inicial leva a uma escolha: no atendimento direto, a conversa nasce já transferida; nos demais casos, ela nasce aberta, com a primeira mensagem do aluno. Ela termina com exatamente um dos quatro desfechos (BR-B7): resolvida pelo autoatendimento, quando o aluno responde Sim a "Isso resolveu?"; transferida, quando o aluno confirma "Falar com atendente" e a conversa vira chamado; encerrada pelo aluno; ou abandonada, depois de 30 minutos sem mensagem do aluno, por padrão. Esse prazo é um evento de tempo, after(30 minutos), e cada mensagem do aluno o reinicia, o que a seta de Aberta para ela mesma mostra. A resposta Não não muda o estado: a conversa continua aberta (BR-B6). Os quatro desfechos são estados em que a conversa fica, sem seta de saída.
 
 Figura 2.2 — Diagrama de estados da conversa
 
@@ -333,7 +333,7 @@ Figura 2.2 — Diagrama de estados da conversa
 
 Fonte: elaborado pelos autores com base no código do produto (2026).
 
-O artigo da base de conhecimento tem a situação rascunho, ativa ou arquivada, mostrada na Figura 2.3 (BR-C2). O artigo novo nasce em rascunho, passa a ativo ao ser ativado e pode ser arquivado, inclusive direto do rascunho. Só o artigo arquivado volta a ativo; ninguém volta a rascunho. A validade não é uma situação: é calculada a cada leitura, como vigente, vence em breve (até 30 dias) ou vencida, e o artigo vencido continua ativo, mas o assistente deixa de usá-lo (BR-C7). O documento PDF só tem as situações ativo e arquivado, e o arquivado não volta a ativo (BR-C6).
+O artigo da base de conhecimento tem a situação rascunho, ativa ou arquivada, mostrada na Figura 2.3 (BR-C2). O artigo novo nasce em rascunho, ao ser criado (a seta do estado inicial leva só esse efeito, sem gatilho), passa a ativo ao ser ativado e pode ser arquivado, inclusive direto do rascunho. Só o artigo arquivado volta a ativo; ninguém volta a rascunho. A validade não é uma situação: é calculada a cada leitura, como vigente, vence em breve (até 30 dias) ou vencida, e o artigo vencido continua ativo, mas o assistente deixa de usá-lo (BR-C7). O documento PDF só tem as situações ativo e arquivado, e o arquivado não volta a ativo (BR-C6).
 
 Figura 2.3 — Diagrama de estados do artigo
 
@@ -456,23 +456,47 @@ Fonte: elaborado pelos autores com base no código do produto (2026).
 
 ## Diagrama de casos de uso
 
-O produto mínimo viável tem 44 casos de uso, em seis pacotes. Um diagrama só, com todos, não seria legível; por isso eles estão em duas figuras. A Figura 2.4 mostra os 13 casos de uso do acesso e do atendimento ao aluno (UC-101 a UC-104 e UC-201 a UC-209), e a Figura 2.5 mostra os 31 casos de uso do atendimento pelos setores, da base de conhecimento, da administração e das rotinas automáticas (UC-301 a UC-607). Os atores são ligados aos casos de uso por linhas simples.
+O produto mínimo viável tem 44 casos de uso, em seis pacotes, e cada pacote tem o seu diagrama. Em cada um, o sujeito Esclari é o retângulo que contém só os casos de uso do pacote, e os atores ficam fora dele: o acesso está na Figura 2.4 (UC-101 a UC-104), o atendimento ao aluno na 2.5 (UC-201 a UC-209), o atendimento pelos setores na 2.6 (UC-301 a UC-310), a base de conhecimento na 2.7 (UC-401 a UC-404), a administração na 2.8 (UC-501 a UC-510) e as rotinas automáticas na 2.9 (UC-601 a UC-607). Os atores são ligados aos casos de uso por linhas simples. Os diagramas seguem a UML 2.5.1, e os desvios declarados estão no [`README.md`](README.md) desta pasta.
 
-Os atores são o Usuário; os quatro tipos de usuário que o especializam (Aluno, Atendente, Líder de semestre e Gestor); o Sistema, que é o agendador e executa as rotinas; e três sistemas externos (Provedor de IA, SMTP e Web Push). O Usuário é a pessoa que entra no Esclari. Os tipos são especializações dele, ligadas por setas de generalização, porque o sistema só conhece o tipo depois do login (RNF-16); uma nota nos diagramas registra essa regra. O Líder de semestre liga só aos casos de uso que o Quadro 2.10 libera para ele (UC-301 a UC-305, UC-307 e UC-310); o UC-306, o UC-308, o UC-309 e os de administração e de indicadores não são dele.
+Os atores são o Usuário; os quatro tipos de usuário que o especializam (Aluno, Atendente, Líder de semestre e Gestor); o Sistema, que é o agendador e executa as rotinas; e três sistemas externos (Provedor de IA, SMTP e Web Push). Cada diagrama traz só os atores que usam os casos de uso do pacote e, quando há generalização, o Usuário, que é o ator geral. O Usuário é a pessoa que entra no Esclari. Os tipos são especializações dele, ligadas por setas de generalização, porque o sistema só conhece o tipo depois do login (RNF-16); uma nota registra essa regra nos diagramas em que a generalização aparece. O Líder de semestre liga só aos casos de uso que o Quadro 2.10 libera para ele (UC-301 a UC-305, UC-307 e UC-310); o UC-306, o UC-308, o UC-309 e os de administração e de indicadores não são dele.
 
-Cada pacote reúne os casos de uso de uma série: Acesso (UC-1xx), Atendimento ao aluno (UC-2xx), Atendimento pelos setores (UC-3xx), Base de conhecimento (UC-4xx), Administração (UC-5xx) e Rotinas automáticas (UC-6xx). A centena indica o pacote, e um número removido não é reutilizado. Seis casos de uso têm relação de extensão, porque só acontecem em certas condições: Anexar arquivo à conversa (UC-202) e Falar com atendente (UC-203) estendem Conversar com o assistente (UC-201); Escolher o assunto (UC-204), quando o assistente fica em dúvida entre assuntos (RF-302), e Escolher a matrícula (UC-205), quando o aluno tem mais de uma matrícula ativa (RF-303), estendem o UC-203; Aguardar o aluno (UC-304) estende Responder ou registrar nota (UC-303); e Testar o fluxo (UC-507) estende Editar o fluxo de atendimento (UC-506). Nenhum caso de uso é passo obrigatório de outro, então não há relação de inclusão.
+Cada pacote reúne os casos de uso de uma série: Acesso (UC-1xx), Atendimento ao aluno (UC-2xx), Atendimento pelos setores (UC-3xx), Base de conhecimento (UC-4xx), Administração (UC-5xx) e Rotinas automáticas (UC-6xx). A centena indica o pacote, e um número removido não é reutilizado. Seis casos de uso têm relação de extensão, porque só acontecem em certas condições. A relação é uma seta tracejada «extend», do caso de uso que estende para o estendido, e uma nota ligada à seta traz a condição e o ponto de extensão, que é o passo do caso de uso estendido em que a extensão pode entrar. Anexar arquivo à conversa (UC-202), quando o aluno anexa arquivos, e Falar com atendente (UC-203), quando o aluno pede um atendente, estendem Conversar com o assistente (UC-201); Escolher o assunto (UC-204), quando o assistente fica em dúvida entre assuntos (RF-302), e Escolher a matrícula (UC-205), quando o aluno tem mais de uma matrícula ativa (RF-303), estendem o UC-203; Aguardar o aluno (UC-304), quando a resposta pública é marcada como "aguardando o aluno", estende Responder ou registrar nota (UC-303); e Testar o fluxo (UC-507), quando o gestor quer ver o destino antes de publicar, estende Editar o fluxo de atendimento (UC-506). As seis relações ficam dentro de um mesmo pacote, então a divisão em diagramas não corta nenhuma. Nenhum caso de uso é passo obrigatório de outro, então não há relação de inclusão.
 
-A cor de cada caso de uso mostra o status, conforme a legenda no topo de cada diagrama. O status de um caso de uso é o menor status dos requisitos funcionais que ele cumpre (Quadro 2.2). Como os 63 requisitos estão como Desenvolvido, os 44 casos de uso também estão, e aparecem em verde. Se um requisito voltar a Em desenvolvimento, o caso de uso que o cita desce junto.
+A cor de cada caso de uso mostra o status, conforme a legenda no topo de cada diagrama. A cor é uma anotação do projeto, fora da UML, que não dá significado a cores. O status de um caso de uso é o menor status dos requisitos funcionais que ele cumpre (Quadro 2.2). Como os 63 requisitos estão como Desenvolvido, os 44 casos de uso também estão, e aparecem em verde. Se um requisito voltar a Em desenvolvimento, o caso de uso que o cita desce junto.
 
-Figura 2.4 — Diagrama de casos de uso: acesso e atendimento ao aluno
+Figura 2.4 — Diagrama de casos de uso: acesso
 
-![Diagrama de casos de uso do acesso e do atendimento ao aluno](diagramas/casos-de-uso-aluno.png)
+![Diagrama de casos de uso do acesso, com os casos de uso UC-101 a UC-104](diagramas/casos-de-uso-acesso.png)
 
 Fonte: elaborado pelos autores (2026).
 
-Figura 2.5 — Diagrama de casos de uso: atendimento pelos setores, base de conhecimento, administração e rotinas automáticas
+Figura 2.5 — Diagrama de casos de uso: atendimento ao aluno
 
-![Diagrama de casos de uso do atendimento pelos setores, da base de conhecimento, da administração e das rotinas automáticas](diagramas/casos-de-uso-equipe.png)
+![Diagrama de casos de uso do atendimento ao aluno, com os casos de uso UC-201 a UC-209 e as quatro relações de extensão](diagramas/casos-de-uso-atendimento-aluno.png)
+
+Fonte: elaborado pelos autores (2026).
+
+Figura 2.6 — Diagrama de casos de uso: atendimento pelos setores
+
+![Diagrama de casos de uso do atendimento pelos setores, com os casos de uso UC-301 a UC-310 e a extensão do UC-304](diagramas/casos-de-uso-atendimento-setores.png)
+
+Fonte: elaborado pelos autores (2026).
+
+Figura 2.7 — Diagrama de casos de uso: base de conhecimento
+
+![Diagrama de casos de uso da base de conhecimento, com os casos de uso UC-401 a UC-404](diagramas/casos-de-uso-conhecimento.png)
+
+Fonte: elaborado pelos autores (2026).
+
+Figura 2.8 — Diagrama de casos de uso: administração
+
+![Diagrama de casos de uso da administração, com os casos de uso UC-501 a UC-510 e a extensão do UC-507](diagramas/casos-de-uso-administracao.png)
+
+Fonte: elaborado pelos autores (2026).
+
+Figura 2.9 — Diagrama de casos de uso: rotinas automáticas
+
+![Diagrama de casos de uso das rotinas automáticas, com os casos de uso UC-601 a UC-607](diagramas/casos-de-uso-rotinas.png)
 
 Fonte: elaborado pelos autores (2026).
 

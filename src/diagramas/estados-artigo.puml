@@ -2,11 +2,13 @@
 skinparam shadowing false
 hide empty description
 
+title stm Artigo
+
 state Rascunho
 state Ativo
 state Arquivado
 
-[*] --> Rascunho : <back:white>criar artigo\n<back:white>(ou criar a partir de um chamado)
+[*] --> Rascunho : <back:white>/ criar o artigo\n<back:white>(ou criar a partir de um chamado)
 Rascunho --> Ativo : <back:white>ativar
 Rascunho --> Arquivado : <back:white>arquivar
 Ativo --> Arquivado : <back:white>arquivar

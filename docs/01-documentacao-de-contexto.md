@@ -129,11 +129,11 @@ Para isso, o produto tem oito módulos:
 
 O piloto previsto é pequeno. Ele envolve uma instituição (o UNIVAG), uma coordenação (a dos cursos de tecnologia), os alunos de Análise e Desenvolvimento de Sistemas, até três setores e de dez a trinta artigos na base de conhecimento.
 
-A Figura 1.2 mostra o contexto do Esclari. Os atores são o Usuário, o Aluno, o Atendente, o Líder de semestre, o Gestor e o Agendador, que age quando um prazo vence: encerra conversas, faz o chamado subir de etapa, envia lembretes e resolve ou fecha chamados. O Usuário é a pessoa que entra no Esclari com CPF e senha; Aluno, Atendente e Gestor são especializações dele, porque o tipo só é conhecido depois do login, e o Líder é um Aluno que também atende. Os serviços externos são o provedor de IA, o servidor de e-mail (SMTP) e o serviço de Web Push. As setas indicam o que entra e o que sai do sistema. Em linha tracejada ficam o Moodle e os assistentes de IA que usam o servidor MCP, ambos além do produto mínimo viável, e as integrações fora do escopo.
+A Figura 1.2 mostra o contexto do Esclari como um diagrama de casos de uso de resumo, com seis casos de uso, um para cada pacote dos casos de uso do capítulo 2: Entrar e cuidar do acesso, Tirar dúvidas e pedir atendimento, Atender chamados, Manter a base de conhecimento, Administrar e acompanhar o atendimento e Cumprir prazos e avisos. Os atores são o Usuário, o Aluno, o Atendente, o Líder de semestre, o Gestor e o Sistema (agendador), que age quando um prazo vence: encerra conversas, faz o chamado subir de etapa, envia lembretes e resolve ou fecha chamados. O Usuário é a pessoa que entra no Esclari com CPF e senha; Aluno, Atendente, Líder de semestre e Gestor são tipos de usuário e especializações dele, porque o tipo só é conhecido depois do login (RNF-16). Os serviços externos são o provedor de IA, que responde às dúvidas do aluno e ajuda a base de conhecimento; o servidor de e-mail (SMTP), que envia o primeiro acesso e os avisos; e o serviço de Web Push, que avisa no aparelho. Cada ator liga aos casos de uso de que participa por uma linha simples, sem indicar o sentido do que trafega. O que entra e sai do sistema está nos casos de uso do capítulo 2: o aluno recebe o número do chamado no formato ESC-NNNNNN ao falar com um atendente, e a equipe vê a fila do setor. Moodle, assistentes de IA via MCP, WhatsApp, sistema acadêmico, Portal do Aluno e sistema financeiro não aparecem na figura: ficam além do produto mínimo viável ou fora do escopo, como lista a seção Fora do escopo.
 
-Figura 1.2 — Diagrama de contexto
+Figura 1.2 — Contexto do Esclari: diagrama de casos de uso de resumo
 
-![Diagrama de contexto do Esclari com usuários, serviços externos e itens que ficam fora do produto mínimo viável](diagramas/contexto.png)
+![Diagrama de casos de uso de resumo do Esclari, com os atores, os seis casos de uso de resumo e os serviços externos](diagramas/contexto.png)
 
 Fonte: elaborado pelos autores (2026).
 

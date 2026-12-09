@@ -1,6 +1,9 @@
 @startuml estados-chamado
 skinparam shadowing false
 hide empty description
+left to right direction
+
+title stm Chamado
 
 state "Em andamento" as EmAndamento #F5F5F5 {
   state Aberto
@@ -9,24 +12,36 @@ state "Em andamento" as EmAndamento #F5F5F5 {
 }
 state Resolvido
 state Fechado
+state Rejeicao <<choice>>
 
-[*] --> Aberto : <back:white>F1: o aluno transfere a conversa\n<back:white>ou pede atendimento direto\n<back:white>/ sem responsável
-Aberto --> EmAtendimento : <back:white>F2: assumir ou primeira resposta pública\n<back:white>/ quem age passa a ser o responsável
-Aberto --> AguardandoAluno : <back:white>F3: resposta pública\n<back:white>[aguardando o aluno]
-EmAtendimento --> AguardandoAluno : <back:white>F3: resposta pública\n<back:white>[aguardando o aluno]
+[*] --> Aberto : <back:white>/ sem responsável
+note on link
+  F1: o chamado nasce quando o aluno
+  transfere a conversa ou pede
+  atendimento direto
+end note
+
+Aberto --> EmAtendimento : <back:white>F2: assumir\n<back:white>/ quem assume passa a ser o responsável
+Aberto --> EmAtendimento : <back:white>F2: resposta pública\n<back:white>[sem a marca "aguardando"]\n<back:white>/ quem responde passa a ser o responsável
+Aberto --> AguardandoAluno : <back:white>F3: resposta pública\n<back:white>[com a marca "aguardando"]
+EmAtendimento --> AguardandoAluno : <back:white>F3: resposta pública\n<back:white>[com a marca "aguardando"]
+AguardandoAluno --> EmAtendimento : <back:white>F3: resposta pública\n<back:white>[sem a marca "aguardando"]
 AguardandoAluno --> EmAtendimento : <back:white>F4: o aluno responde
-EmAndamento --> Resolvido : <back:white>F5: resolver [em andamento]\n<back:white>[com texto de resolução]
-Resolvido --> EmAtendimento : <back:white>F6: o aluno rejeita\n<back:white>[no prazo, com motivo]\n<back:white>/ reaberturas + 1
-Resolvido --> Aberto : <back:white>F6: o aluno rejeita\n<back:white>[sem responsável ativo]
-Resolvido --> Fechado : <back:white>F7: o aluno confirma ou o prazo vence\n<back:white>/ motivo: confirmado ou\n<back:white>fechado automaticamente
-EmAndamento --> Fechado : <back:white>F8: o aluno cancela [em andamento]\n<back:white>/ motivo: cancelado
-EmAndamento --> Aberto : <back:white>F9: encaminhar [em andamento, setor comum]\n<back:white>/ sem responsável, encaminhamentos + 1
-EmAndamento --> Aberto : <back:white>F10: subir de etapa [em andamento]\n<back:white>[manual ou por prazo]\n<back:white>/ sem responsável
-EmAndamento --> Fechado : <back:white>F11: marcar como duplicado [em andamento]\n<back:white>/ motivo: duplicado
-AguardandoAluno --> Resolvido : <back:white>F12: o aluno não responde\n<back:white>[7 dias, por padrão]\n<back:white>/ resolução automática
+EmAndamento --> Resolvido : <back:white>F5: resolver\n<back:white>[com texto de resolução]
+Resolvido --> Rejeicao : <back:white>F6: o aluno rejeita ou escreve na resolução\n<back:white>[no prazo, com motivo]\n<back:white>/ reaberturas + 1
+Rejeicao --> EmAtendimento : <back:white>[há responsável ativo]
+Rejeicao --> Aberto : <back:white>[else]
+Resolvido --> Fechado : <back:white>F7: o aluno confirma\n<back:white>/ motivo = confirmado
+Resolvido --> Fechado : <back:white>F7: after(7 dias)\n<back:white>/ motivo = fechado automaticamente
+EmAndamento --> Fechado : <back:white>F8: o aluno cancela\n<back:white>/ motivo = cancelado
+EmAndamento --> Aberto : <back:white>F9: encaminhar [setor comum]\n<back:white>/ sem responsável, encaminhamentos + 1
+EmAndamento --> Aberto : <back:white>F10: subir de etapa\n<back:white>/ sem responsável
+Aberto --> Aberto : <back:white>F10: after(prazo da etapa)\n<back:white>/ sem responsável
+EmAtendimento --> Aberto : <back:white>F10: after(prazo da etapa)\n<back:white>/ sem responsável
+EmAndamento --> Fechado : <back:white>F11: marcar como duplicado\n<back:white>/ motivo = duplicado
+AguardandoAluno --> Resolvido : <back:white>F12: after(7 dias)\n<back:white>/ resolução automática
 EmAtendimento --> Aberto : <back:white>F13: o responsável é desativado\n<back:white>/ sem responsável
 AguardandoAluno --> Aberto : <back:white>F13: o responsável é desativado\n<back:white>/ sem responsável
-Fechado --> [*]
 
 note right of Fechado
   Motivo do fechamento: confirmado,

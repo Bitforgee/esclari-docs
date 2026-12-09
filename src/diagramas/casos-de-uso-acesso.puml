@@ -1,0 +1,37 @@
+@startuml casos-de-uso-acesso
+left to right direction
+skinparam shadowing false
+skinparam usecase {
+  BackgroundColor #A5D6A7
+  BorderColor #333333
+}
+
+title uc Acesso
+
+legend top
+  Status dos casos de uso
+  |= Cor |= Status |
+  |<#FFFFFF>| Proposto |
+  |<#FFF59D>| Priorizado |
+  |<#90CAF9>| Em desenvolvimento |
+  |<#A5D6A7>| Desenvolvido |
+  |<#EF9A9A>| Cancelado |
+endlegend
+
+actor "Usuário" as Usuario
+actor SMTP <<externo>>
+
+rectangle "Esclari" {
+  usecase "UC-101\nEntrar no sistema" as UC101
+  usecase "UC-102\nCriar ou refazer a senha\npor link" as UC102
+  usecase "UC-103\nAtivar e desativar a verificação\nem duas etapas" as UC103
+  usecase "UC-104\nTrocar a senha" as UC104
+}
+
+Usuario -- UC101
+Usuario -- UC102
+Usuario -- UC103
+Usuario -- UC104
+SMTP -- UC102
+
+@enduml

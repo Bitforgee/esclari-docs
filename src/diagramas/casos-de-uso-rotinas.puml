@@ -1,0 +1,49 @@
+@startuml casos-de-uso-rotinas
+left to right direction
+skinparam shadowing false
+skinparam usecase {
+  BackgroundColor #A5D6A7
+  BorderColor #333333
+}
+
+title uc Rotinas automáticas
+
+legend top
+  Status dos casos de uso
+  |= Cor |= Status |
+  |<#FFFFFF>| Proposto |
+  |<#FFF59D>| Priorizado |
+  |<#90CAF9>| Em desenvolvimento |
+  |<#A5D6A7>| Desenvolvido |
+  |<#EF9A9A>| Cancelado |
+endlegend
+
+actor "Sistema (agendador)" as Sistema <<sistema>>
+actor SMTP <<externo>>
+actor "Web Push" as WebPush <<externo>>
+
+rectangle "Esclari" {
+  usecase "UC-601\nAbandonar conversa inativa" as UC601
+  usecase "UC-602\nLembrar o aluno que\nestá sendo aguardado" as UC602
+  usecase "UC-603\nResolver chamado sem\nresposta do aluno" as UC603
+  usecase "UC-604\nFechar chamado resolvido\nsem confirmação" as UC604
+  usecase "UC-605\nSubir chamado por prazo" as UC605
+  usecase "UC-606\nAvisar atraso" as UC606
+  usecase "UC-607\nAvisar validade\ndo conhecimento" as UC607
+}
+
+Sistema -- UC601
+Sistema -- UC602
+Sistema -- UC603
+Sistema -- UC604
+Sistema -- UC605
+Sistema -- UC606
+Sistema -- UC607
+SMTP -- UC602
+SMTP -- UC603
+SMTP -- UC606
+SMTP -- UC607
+WebPush -- UC602
+WebPush -- UC603
+
+@enduml
