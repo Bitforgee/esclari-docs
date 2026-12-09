@@ -27,7 +27,7 @@ else nota interna (A2)
   Front -> Api : envia a nota
   Api -> Banco : registra a nota, que o aluno não vê
 end
-Atendente -> Front : resolve, com o texto da resolução (UC-07)
+Atendente -> Front : resolve, com o texto da resolução (UC-305)
 Front -> Api : resolver
 Api -> Banco : muda para Resolvido e registra no histórico (F5)
 Api -> Email : e-mail ao aluno (RF-416)

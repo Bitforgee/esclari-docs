@@ -8,14 +8,14 @@ Os 22 casos de uso do capítulo 02 seguem o fluxo de outubro (desfechos escalada
 
 - **Quadro de casos de uso** (hoje Quadro 2.12) refeito, com pacotes revistos:
   - **Acesso**: entrar com CPF e senha, primeiro acesso, ativar e desativar o 2FA, trocar a senha.
-  - **Atendimento ao aluno**: conversar com o assistente; anexar arquivo; falar com atendente, que inclui escolher o assunto e a matrícula; acompanhar a solicitação; responder; confirmar ou rejeitar a resolução; cancelar.
+  - **Atendimento ao aluno**: conversar com o assistente; anexar arquivo; falar com atendente, com escolher o assunto e escolher a matrícula como extensões (só acontecem quando o assistente fica em dúvida ou o aluno tem mais de uma matrícula); atendimento direto como fluxo alternativo; acompanhar a solicitação; responder; confirmar ou rejeitar a resolução; cancelar.
   - **Atendimento pelos setores**: consultar a fila; assumir; responder ou registrar nota, com resposta pronta e anexo; aguardar o aluno; resolver; encaminhar; subir de etapa; reclassificar; marcar como duplicado; criar artigo a partir do chamado.
   - **Base de conhecimento**: cadastrar e editar artigo, ativar e arquivar, renovar a validade, cadastrar documento PDF.
-  - **Administração**: cadastrar usuário, gerenciar tipos de usuário, importar matrículas, gerenciar cadastros (setor, categoria, curso, respostas prontas), editar, testar e publicar fluxo, consultar indicadores, buscar e exportar chamados.
+  - **Administração**: cadastrar e editar usuário (com a redefinição da verificação em duas etapas), desativar usuário, gerenciar tipos de usuário, importar matrículas, gerenciar cadastros (setor, categoria, curso, respostas prontas), editar, testar e publicar fluxo, consultar indicadores, buscar e exportar chamados.
   - **Rotinas automáticas**: encerrar conversa abandonada, lembrar o aluno que está sendo aguardado, resolver sem resposta, fechar resolvido, subir por prazo, avisar atraso, avisar validade.
-- **Especificações**: uma por UC, no formato atual (ator, pré-condição, fluxo principal, alternativos, exceções, requisitos e regras relacionados), citando os IDs novos.
+- **Especificações**: uma por UC, no formato atual (ator, pré-condição, fluxo principal, alternativos, exceções, requisitos e regras relacionados), citando os IDs novos. A pré-condição passa a citar a função exigida. Os UC usam IDs de três dígitos, uma centena por pacote (UC-1xx a UC-6xx), para que o ID novo se distinga do antigo (design D1 e D2).
 - **Diagrama**: `src/diagramas/casos-de-uso.puml` reescrito com os atores Aluno, Atendente, Líder, Gestor, Sistema, Provedor de IA, SMTP e Web Push, e o PNG gerado de novo. Casos de uso "além do MVP" (operador, Moodle, MCP) não entram.
-- **Mapa UC antigo → novo**, para que as citações a UC nos capítulos 04, 05, 07 e 08 sejam trocadas mecanicamente nesta change.
+- **Mapa UC antigo → novo**, para que as citações a UC sejam trocadas nesta change. Em 09/12/2026 elas estão só no capítulo 05, no `README.md` e em quatro PlantUML (design D8).
 
 ## Capabilities
 
@@ -29,13 +29,13 @@ Nenhuma.
 
 ## Impact
 
-- Arquivos: `docs/02-especificacao-do-projeto.md`, a partir do diagrama de casos de uso; `src/diagramas/casos-de-uso.puml` e o PNG; as citações a UC em `docs/04`, `05`, `07`, `08`, `10` e no `README.md`.
+- Arquivos: `docs/02-especificacao-do-projeto.md`, a partir do diagrama de casos de uso; `src/diagramas/casos-de-uso.puml` e o PNG; as citações a UC em `docs/05`, no `README.md` e em `fluxo-principal.puml`, `sequencia-atendimento.puml` e `sequencia-conversa.puml`, com os PNG; `.claude/scripts/check-docs.mjs` (etapa dos IDs passa a conferir os UC) e a linha do check no `AGENTS.md`.
 - Depende de `docs-requisitos-e-regras`, porque os UC citam os IDs novos.
 - Fontes: `web/src/App.tsx` (telas), `Esclari.Api.Tests/Retratos/rotas.txt` (ações disponíveis), a lista de tarefas agendadas e `openspec/decisoes.md`.
 - Pronto quando:
   - Todo UC tem especificação.
   - Todo RF do MVP é coberto por pelo menos um UC.
-  - Uma busca por IDs de UC antigos fora do cap. 02 e de `requisitos-abnt-v1/` não retorna nada.
+  - Uma busca por IDs de UC antigos fora do cap. 02 e de `requisitos-abnt-v1/` não retorna nada, e o check dos IDs passa a conferir os UC.
   - O PNG foi gerado de novo.
 
 ## Dimensões

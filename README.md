@@ -18,7 +18,7 @@ O fluxo que o Esclari registra é: **perguntar → tentar resolver → registrar
 
 | Artefato | O que existe |
 | --- | --- |
-| Documentação | Capítulos 00 a 13 em [`docs/`](docs/README.md): contexto, requisitos (RF, RNF e regras de negócio), 22 casos de uso especificados, arquitetura, diagramas, interface e testes. A [versão 1 do documento ABNT](docs/requisitos-abnt-v1/README.md), de 02/10/2026, fica arquivada. |
+| Documentação | Capítulos 00 a 13 em [`docs/`](docs/README.md): contexto, requisitos (RF, RNF e regras de negócio), 44 casos de uso especificados, arquitetura, diagramas, interface e testes. A [versão 1 do documento ABNT](docs/requisitos-abnt-v1/README.md), de 02/10/2026, fica arquivada. |
 | Protótipo | Registro histórico da fase de validação: protótipo visual navegável, com dados simulados, publicado em <https://bitforgee.github.io/prototipo-v1-one/>. Código em [`src/prototipo/`](src/prototipo/README.md); 67 testes unitários e de integração, 20 cenários de navegação e 20 verificações ponta a ponta passando. |
 | Back-end e front-end | O código do produto (API e front-end) fica no repositório [Bitforgee/Esclari](https://github.com/Bitforgee/Esclari). |
 

@@ -17,7 +17,7 @@ com protocolo, encaminhado ao setor certo. Projeto Extensionista Integrador IV (
 
 | O quê | Comando |
 |---|---|
-| Check do repositório | `node .claude/scripts/check-docs.mjs` (diagramas alterados, nome antigo, IDs de requisitos e, se ele mudar, o protótipo) |
+| Check do repositório | `node .claude/scripts/check-docs.mjs` (diagramas alterados, nome antigo, IDs de requisitos e de casos de uso e, se ele mudar, o protótipo) |
 | PNG de um diagrama | `curl -X POST --data-binary @src/diagramas/<nome>.puml -H "Content-Type: text/plain; charset=utf-8" http://localhost:8085/png -o docs/diagramas/<nome>.png` |
 | Protótipo | `node src/prototipo/tests/static-server.mjs 4178` e, com ele no ar, `node src/prototipo/tests/run-headless.mjs` e `smoke-app.mjs` (precisam de Chrome ou Edge) |
 

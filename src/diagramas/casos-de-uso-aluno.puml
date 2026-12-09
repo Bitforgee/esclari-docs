@@ -1,0 +1,70 @@
+@startuml casos-de-uso-aluno
+!pragma layout smetana
+left to right direction
+skinparam packageStyle rectangle
+skinparam shadowing false
+skinparam usecase {
+  BackgroundColor #A5D6A7
+  BorderColor #333333
+}
+
+legend top
+  Status dos casos de uso
+  |= Cor |= Status |
+  |<#FFFFFF>| Proposto |
+  |<#FFF59D>| Priorizado |
+  |<#90CAF9>| Em desenvolvimento |
+  |<#A5D6A7>| Desenvolvido |
+  |<#EF9A9A>| Cancelado |
+endlegend
+
+actor "Usuário" as Usuario
+actor Aluno
+actor "Provedor de IA" as IA <<externo>>
+actor SMTP <<externo>>
+
+rectangle "Esclari" {
+  package "Acesso" #F5F5F5 {
+    usecase "UC-101\nEntrar no sistema" as UC101
+    usecase "UC-102\nCriar ou refazer a senha\npor link" as UC102
+    usecase "UC-103\nAtivar e desativar a verificação\nem duas etapas" as UC103
+    usecase "UC-104\nTrocar a senha" as UC104
+  }
+  package "Atendimento ao aluno" #F5F5F5 {
+    usecase "UC-201\nConversar com o assistente" as UC201
+    usecase "UC-202\nAnexar arquivo à conversa" as UC202
+    usecase "UC-203\nFalar com atendente" as UC203
+    usecase "UC-204\nEscolher o assunto" as UC204
+    usecase "UC-205\nEscolher a matrícula" as UC205
+    usecase "UC-206\nAcompanhar a solicitação" as UC206
+    usecase "UC-207\nResponder ao setor" as UC207
+    usecase "UC-208\nConfirmar ou rejeitar\na resolução" as UC208
+    usecase "UC-209\nCancelar a solicitação" as UC209
+  }
+}
+
+Usuario -- UC101
+Usuario -- UC102
+Usuario -- UC103
+Usuario -- UC104
+Aluno -- UC201
+Aluno -- UC202
+Aluno -- UC203
+Aluno -- UC204
+Aluno -- UC205
+Aluno -- UC206
+Aluno -- UC207
+Aluno -- UC208
+Aluno -- UC209
+IA -- UC201
+IA -- UC202
+SMTP -- UC102
+
+UC202 .> UC201 : <<extend>>
+UC203 .> UC201 : <<extend>>
+UC204 .> UC203 : <<extend>>
+UC205 .> UC203 : <<extend>>
+
+Usuario <|-- Aluno
+note left of Usuario : O tipo do usuário é conhecido\ndepois do login (RNF-16)
+@enduml

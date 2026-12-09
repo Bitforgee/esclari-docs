@@ -1,5 +1,5 @@
 // Check do repositório de documentação, rodado por .claude/cctk.json.
-// (a) diagramas alterados, (b) nome antigo do produto, (c) protótipo, só quando ele muda, (d) IDs de requisitos.
+// (a) diagramas alterados, (b) nome antigo do produto, (c) protótipo, só quando ele muda, (d) IDs de requisitos e de casos de uso.
 import { execFileSync, spawn, spawnSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -90,12 +90,13 @@ function checkOldName() {
   return found === 0;
 }
 
-// (d) IDs de requisitos: o capítulo 02 define; o resto só cita. O Quadro 2.3 (mapa de IDs antigos) fica fora.
+// (d) IDs de requisitos e de casos de uso: o capítulo 02 define; o resto só cita. Os mapas de IDs antigos (Quadros 2.3 e 2.12) ficam fora.
 const SPEC = 'docs/02-especificacao-do-projeto.md';
 const MAP_START = '<!-- ids-antigos: início -->';
 const MAP_END = '<!-- ids-antigos: fim -->';
 const REMOVED = new Set(['BR-E2', 'BR-E3', 'BR-E4']);
 const DEFINITION = /^(RF-\d{3}|RNF-\d{2}|BR-[A-J]\d+|F\d{1,2})$/;
+const USE_CASE = /^UC-\d{3}$/;
 
 function linesOutsideMap(file) {
   let inMap = false;
@@ -113,16 +114,18 @@ function checkIds() {
     if (!line.startsWith('|')) continue;
     const cells = line.split('|').map((cell) => cell.trim());
     for (const cell of [cells[1], cells[2]]) if (DEFINITION.test(cell ?? '')) defined.add(cell);
+    if (cells[1] === 'Identificador' && USE_CASE.test(cells[2] ?? '')) defined.add(cells[2]); // quadro de especificação do caso de uso
   }
   const files = git('ls-files', '-z', '--cached', '--others', '--exclude-standard')
     .filter((f) => !EXCLUDED.some((dir) => f.startsWith(dir)) && /\.(md|puml)$/.test(f) && existsSync(f));
   let found = 0;
   for (const file of files) {
     const withTransitions = file.startsWith('docs/') || file.startsWith('src/diagramas/');
-    const pattern = withTransitions ? /\b(RF-\d+|RNF-\d+|BR-[A-Z]\d+|F\d{1,2})\b/g : /\b(RF-\d+|RNF-\d+|BR-[A-Z]\d+)\b/g;
+    const pattern = withTransitions ? /\b(RF-\d+|RNF-\d+|BR-[A-Z]\d+|UC-\d+|F\d{1,2})\b/g : /\b(RF-\d+|RNF-\d+|BR-[A-Z]\d+|UC-\d+)\b/g;
     for (const { line, number } of linesOutsideMap(file)) {
       for (const [id] of line.matchAll(pattern)) {
         const problem = /^RF-\d{2}$/.test(id) ? 'RF de dois dígitos (numeração antiga)'
+          : /^UC-\d{2}$/.test(id) ? 'UC de dois dígitos (numeração antiga)'
           : REMOVED.has(id) ? 'regra removida'
           : !defined.has(id) ? `sem definição em ${SPEC}` : null;
         if (!problem) continue;
@@ -131,7 +134,7 @@ function checkIds() {
       }
     }
   }
-  console.log(`(d) IDs: ${found} problema(s) em ${files.length} arquivo(s); ${defined.size} IDs definidos em ${SPEC}`);
+  console.log(`(d) IDs: ${found} problema(s) em ${files.length} arquivo(s); ${defined.size} IDs definidos em ${SPEC} (${[...defined].filter((id) => id.startsWith('UC-')).length} casos de uso)`);
   return found === 0;
 }
 

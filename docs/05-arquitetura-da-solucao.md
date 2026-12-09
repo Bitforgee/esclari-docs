@@ -50,7 +50,7 @@ Figura 5.2 — Diagrama de sequência de Entrar no Esclari
 
 Fonte: elaborado pelos autores (2026).
 
-A Figura 5.3 mostra o caso de uso Conversar com o assistente (UC-01). A API confere o usuário, lê os artigos publicados e só consulta o provedor de IA quando há artigo relacionado. Ela grava a cópia da resposta exibida, com o artigo e a versão (RF-209). Se não houver artigo (exceção E1) ou se o aluno responder Não (fluxo A1), o front-end oferece abrir um chamado.
+A Figura 5.3 mostra o caso de uso Conversar com o assistente (UC-201). A API confere o usuário, lê os artigos publicados e só consulta o provedor de IA quando há artigo relacionado. Ela grava a cópia da resposta exibida, com o artigo e a versão (RF-209). Se não houver artigo (exceção E1) ou se o aluno responder Não (fluxo A1), o front-end oferece abrir um chamado.
 
 Figura 5.3 — Diagrama de sequência de Conversar com o assistente
 
@@ -58,19 +58,19 @@ Figura 5.3 — Diagrama de sequência de Conversar com o assistente
 
 Fonte: elaborado pelos autores (2026).
 
-A Figura 5.4 mostra o caso de uso Abrir chamado (UC-02). Depois da confirmação do aluno, a API grava o chamado com o contexto da conversa, aplica a regra de roteamento da categoria e registra a criação no histórico. Sem regra, com a categoria Não classificado ou com o curso sem coordenação configurada (exceção E1), o chamado vai para o setor de triagem. Se o aluno não confirma (fluxo A1), nenhum chamado é criado.
+A Figura 5.4 mostra o caso de uso Falar com atendente (UC-203). Depois da confirmação do aluno, a API grava o chamado com o contexto da conversa, aplica a regra de roteamento da categoria e registra a criação no histórico. Sem regra, com a categoria Não classificado ou com o curso sem coordenação configurada (exceção E1), o chamado vai para o setor de triagem. Se o aluno não confirma (fluxo A1), nenhum chamado é criado.
 
-Figura 5.4 — Diagrama de sequência de Abrir chamado
+Figura 5.4 — Diagrama de sequência de Falar com atendente
 
-![Diagrama de sequência do caso de uso Abrir chamado](diagramas/sequencia-chamado.png)
+![Diagrama de sequência do caso de uso Falar com atendente](diagramas/sequencia-chamado.png)
 
 Fonte: elaborado pelos autores (2026).
 
-A Figura 5.5 junta os casos de uso Atender chamado (UC-06) e Resolver chamado (UC-07). A API só devolve os chamados dos setores do atendente (RNF-13). Ao assumir, o atendente passa a ser o responsável, e o chamado vai para Em atendimento (F2). Cada resposta pública e a resolução geram um e-mail ao aluno; a nota interna (fluxo A2) fica só no histórico e não gera e-mail (RF-416).
+A Figura 5.5 junta os casos de uso Responder ou registrar nota (UC-303) e Resolver o chamado (UC-305). A API só devolve os chamados dos setores do atendente (RNF-13). Ao assumir, o atendente passa a ser o responsável, e o chamado vai para Em atendimento (F2). Cada resposta pública e a resolução geram um e-mail ao aluno; a nota interna (fluxo A2) fica só no histórico e não gera e-mail (RF-416).
 
-Figura 5.5 — Diagrama de sequência de Atender e Resolver chamado
+Figura 5.5 — Diagrama de sequência de Responder ou registrar nota e Resolver o chamado
 
-![Diagrama de sequência dos casos de uso Atender chamado e Resolver chamado](diagramas/sequencia-atendimento.png)
+![Diagrama de sequência dos casos de uso Responder ou registrar nota e Resolver o chamado](diagramas/sequencia-atendimento.png)
 
 Fonte: elaborado pelos autores (2026).
 
@@ -98,7 +98,7 @@ Quadro 5.1 — Tipos enumerados do diagrama de classes
 
 Fonte: elaborado pelos autores (2026).
 
-Os atributos são privados (-) e as operações são públicas (+). Cada operação vem de um caso de uso ou de uma transição do Quadro 2.6, e por isso o diagrama mostra o comportamento do domínio, e não só a estrutura das tabelas, como o professor pediu na aula de 07/10. A classe Chamado concentra as mudanças de estado: assumir (UC-06, F2), responder e registrar nota interna (UC-03 e UC-06), resolver (UC-07, F5), confirmar ou rejeitar a resolução (UC-05, F7 e F6), cancelar (UC-04, F8), encaminhar (UC-08, F9), reclassificar (UC-09) e fechar automaticamente (UC-22). A classe Conversa recebe as mensagens do aluno, abre o chamado e registra o desfecho (UC-01, UC-02 e UC-21). A classe Artigo é editada, publicada e arquivada (UC-11, UC-12 e UC-13). A classe RegraRoteamento define o setor de destino do chamado (UC-02, RF-501). A classe MensagemChamado recebe os anexos (UC-03 e UC-06), e a classe Usuario pode ser inativada (UC-16).
+Os atributos são privados (-) e as operações são públicas (+). Cada operação vem de um caso de uso ou de uma transição do Quadro 2.6, e por isso o diagrama mostra o comportamento do domínio, e não só a estrutura das tabelas, como o professor pediu na aula de 07/10. A classe Chamado concentra as mudanças de estado: assumir (UC-302, F2), responder e registrar nota interna (UC-207 e UC-303), resolver (UC-305, F5), confirmar ou rejeitar a resolução (UC-208, F7 e F6), cancelar (UC-209, F8), encaminhar (UC-306, F9), reclassificar (UC-308) e fechar automaticamente (UC-604). A classe Conversa recebe as mensagens do aluno, abre o chamado e registra o desfecho (UC-201, UC-203 e UC-601). A classe Artigo é editada, publicada e arquivada (UC-401 e UC-402). A classe RegraRoteamento define o setor de destino do chamado (UC-203, RF-501). A classe MensagemChamado recebe os anexos (UC-207 e UC-303), e a classe Usuario pode ser inativada (UC-502).
 
 ## Modelo conceitual
 

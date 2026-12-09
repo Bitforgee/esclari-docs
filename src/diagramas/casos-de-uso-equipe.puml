@@ -1,0 +1,137 @@
+@startuml casos-de-uso-equipe
+!pragma layout smetana
+left to right direction
+skinparam packageStyle rectangle
+skinparam shadowing false
+skinparam usecase {
+  BackgroundColor #A5D6A7
+  BorderColor #333333
+}
+
+legend top
+  Status dos casos de uso
+  |= Cor |= Status |
+  |<#FFFFFF>| Proposto |
+  |<#FFF59D>| Priorizado |
+  |<#90CAF9>| Em desenvolvimento |
+  |<#A5D6A7>| Desenvolvido |
+  |<#EF9A9A>| Cancelado |
+endlegend
+
+actor "Usuário" as Usuario
+actor Atendente
+actor "Líder de semestre" as Lider
+actor Gestor
+actor "Sistema (agendador)" as Sistema <<sistema>>
+actor "Provedor de IA" as IA <<externo>>
+actor SMTP <<externo>>
+actor "Web Push" as WebPush <<externo>>
+
+rectangle "Esclari" {
+  package "Atendimento pelos setores" #F5F5F5 {
+    usecase "UC-301\nConsultar a fila do setor" as UC301
+    usecase "UC-302\nAssumir o chamado" as UC302
+    usecase "UC-303\nResponder ou registrar nota" as UC303
+    usecase "UC-304\nAguardar o aluno" as UC304
+    usecase "UC-305\nResolver o chamado" as UC305
+    usecase "UC-306\nEncaminhar o chamado" as UC306
+    usecase "UC-307\nSubir de etapa" as UC307
+    usecase "UC-308\nReclassificar o chamado" as UC308
+    usecase "UC-309\nMarcar como duplicado" as UC309
+    usecase "UC-310\nCriar artigo a partir\ndo chamado" as UC310
+  }
+  package "Base de conhecimento" #F5F5F5 {
+    usecase "UC-401\nCadastrar e editar artigo" as UC401
+    usecase "UC-402\nAtivar e arquivar artigo" as UC402
+    usecase "UC-403\nRenovar a validade" as UC403
+    usecase "UC-404\nCadastrar documento PDF" as UC404
+  }
+  package "Administração" #F5F5F5 {
+    usecase "UC-501\nCadastrar e editar usuário" as UC501
+    usecase "UC-502\nDesativar usuário" as UC502
+    usecase "UC-503\nGerenciar tipos de usuário" as UC503
+    usecase "UC-504\nImportar matrículas" as UC504
+    usecase "UC-505\nGerenciar cadastros" as UC505
+    usecase "UC-506\nEditar o fluxo de atendimento" as UC506
+    usecase "UC-507\nTestar o fluxo" as UC507
+    usecase "UC-508\nPublicar o fluxo" as UC508
+    usecase "UC-509\nConsultar indicadores" as UC509
+    usecase "UC-510\nBuscar e exportar chamados" as UC510
+  }
+  package "Rotinas automáticas" #F5F5F5 {
+    usecase "UC-601\nAbandonar conversa inativa" as UC601
+    usecase "UC-602\nLembrar o aluno que\nestá sendo aguardado" as UC602
+    usecase "UC-603\nResolver chamado sem\nresposta do aluno" as UC603
+    usecase "UC-604\nFechar chamado resolvido\nsem confirmação" as UC604
+    usecase "UC-605\nSubir chamado por prazo" as UC605
+    usecase "UC-606\nAvisar atraso" as UC606
+    usecase "UC-607\nAvisar validade\ndo conhecimento" as UC607
+  }
+}
+
+Atendente -- UC301
+Atendente -- UC302
+Atendente -- UC303
+Atendente -- UC304
+Atendente -- UC305
+Atendente -- UC306
+Atendente -- UC307
+Atendente -- UC308
+Atendente -- UC309
+Atendente -- UC310
+Atendente -- UC509
+Atendente -- UC510
+Lider -- UC301
+Lider -- UC302
+Lider -- UC303
+Lider -- UC304
+Lider -- UC305
+Lider -- UC307
+Lider -- UC310
+Gestor -- UC401
+Gestor -- UC402
+Gestor -- UC403
+Gestor -- UC404
+Gestor -- UC501
+Gestor -- UC502
+Gestor -- UC503
+Gestor -- UC504
+Gestor -- UC505
+Gestor -- UC506
+Gestor -- UC507
+Gestor -- UC508
+Gestor -- UC509
+Gestor -- UC510
+Sistema -- UC601
+Sistema -- UC602
+Sistema -- UC603
+Sistema -- UC604
+Sistema -- UC605
+Sistema -- UC606
+Sistema -- UC607
+IA -- UC401
+IA -- UC402
+IA -- UC404
+SMTP -- UC303
+SMTP -- UC304
+SMTP -- UC305
+SMTP -- UC309
+SMTP -- UC602
+SMTP -- UC603
+SMTP -- UC606
+SMTP -- UC607
+WebPush -- UC303
+WebPush -- UC304
+WebPush -- UC305
+WebPush -- UC309
+WebPush -- UC602
+WebPush -- UC603
+
+UC304 .> UC303 : <<extend>>
+UC507 .> UC506 : <<extend>>
+
+Usuario <|-- Atendente
+Usuario <|-- Lider
+Usuario <|-- Gestor
+note left of Usuario : O tipo do usuário é conhecido\ndepois do login (RNF-16)
+@enduml

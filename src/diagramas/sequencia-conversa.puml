@@ -26,10 +26,10 @@ alt há artigo publicado
     Api -> Banco : encerra a conversa como resolvida pelo autoatendimento (RF-208)
   else o aluno responde Não (A1)
     Aluno -> Front : Não
-    Front -> Aluno : oferece abrir um chamado (UC-02)
+    Front -> Aluno : oferece abrir um chamado (UC-203)
   end
 else nenhum artigo publicado corresponde (E1)
   Api --> Front : não encontrou resposta
-  Front -> Aluno : informa e oferece abrir um chamado (UC-02)
+  Front -> Aluno : informa e oferece abrir um chamado (UC-203)
 end
 @enduml
