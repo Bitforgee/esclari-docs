@@ -44,7 +44,7 @@ node src/prototipo/tests/e2e.mjs                   # ponta a ponta; rode sozinho
 node src/prototipo/tests/reclassificar-closed.mjs  # regressão do defeito D1
 ```
 
-Os resultados da última execução estão no [registro de testes de software](../docs/09-registro-de-testes-de-software.md). Os detalhes do protótipo estão no [README do protótipo](prototipo/README.md).
+Os resultados dos testes do protótipo estão na seção "Histórico do protótipo" do [registro de testes de software](../docs/09-registro-de-testes-de-software.md). Os detalhes do protótipo estão no [README do protótipo](prototipo/README.md).
 
 # Histórico de versões
 
