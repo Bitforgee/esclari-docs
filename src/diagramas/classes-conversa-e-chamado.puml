@@ -1,0 +1,205 @@
+@startuml classes-conversa-e-chamado
+title class Conversa, chamado e envio
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam nodesep 40
+skinparam ranksep 60
+hide circle
+hide empty members
+
+class Conversa {
+  -criadaEm : DateTime
+  -ultimaMensagemEm : DateTime
+  -desfecho : DesfechoConversa [0..1]
+  -desfechoEm : DateTime [0..1]
+  +receberDoAluno(texto : String)
+  +avaliar(resolveu : Boolean)
+  +encerrar()
+  +transferir()
+  +abandonar()
+}
+class MensagemConversa {
+  -autor : AutorMensagem
+  -texto : String
+  -tipoDevolvido : TipoDeResposta [0..1]
+  -tipoFinal : TipoDeResposta [0..1]
+  -modelo : String [0..1]
+  -categoriaSugerida : Integer [0..1]
+  -categoriasAlternativas : Integer [0..*]
+  -trechosBuscados : Integer [0..*]
+  -resumo : String [0..1]
+  -criadaEm : DateTime
+}
+class CitacaoArtigo {
+  -trechos : String [0..*]
+}
+class AnexoConversa {
+  -nome : String
+  -tipo : String
+  -tamanho : Integer
+  -chave : String
+  -hash : String
+  -textoExtraido : String [0..1]
+}
+class Chamado {
+  -numero : String
+  -semestre : Integer
+  -titulo : String
+  -resumo : String [0..1]
+  -origemCategoria : OrigemCategoria
+  -estado : EstadoChamado
+  -motivoFechamento : MotivoFechamento [0..1]
+  -reaberturas : Integer
+  -encaminhamentos : Integer
+  -criadoEm : DateTime
+  -resolvidoEm : DateTime [0..1]
+  -fechadoEm : DateTime [0..1]
+  -aguardandoDesde : DateTime [0..1]
+  -lembreteEm : DateTime [0..1]
+  -etapaOrdem : Integer [0..1]
+  -etapaDesde : DateTime [0..1]
+  -numeroOriginal : String [0..1]
+  -atrasoAvisadoEm : DateTime [0..1]
+  +assumir(atendente : Usuario)
+  +responderComoAluno(texto : String)
+  +responderComoEquipe(texto : String, aguardaAluno : Boolean)
+  +anotar(texto : String)
+  +resolver(texto : String)
+  +confirmar()
+  +rejeitar(motivo : String)
+  +cancelar(justificativa : String [0..1])
+  +encaminhar(destino : Setor, motivo : String)
+  +subir(motivo : String [0..1])
+  +reclassificar(categoria : Categoria)
+  +marcarDuplicado(numeroOriginal : String)
+  +devolverAFila()
+  +fecharPorInatividade()
+  +lembrarAluno()
+  +resolverPorFaltaDeResposta()
+  +marcarAtrasoAvisado()
+}
+class MensagemChamado {
+  -tipo : TipoMensagem
+  -texto : String
+  -criadaEm : DateTime
+}
+class Anexo {
+  -nome : String
+  -tipo : String
+  -tamanho : Integer
+  -chave : String
+  -hash : String
+}
+class EventoChamado {
+  -tipo : TipoEvento
+  -de : String [0..1]
+  -para : String [0..1]
+  -detalhe : String [0..1]
+  -criadoEm : DateTime
+}
+class EmailSaida {
+  -destinatario : String
+  -assunto : String
+  -corpo : String
+  -tentativas : Integer
+  -proximaTentativa : DateTime
+  -enviadoEm : DateTime [0..1]
+  -titulo : String [0..1]
+  -acaoRotulo : String [0..1]
+  -acaoUrl : String [0..1]
+}
+class SubscricaoPush {
+  -endpoint : String
+  -p256dh : String
+  -auth : String
+  -registradaEm : DateTime
+}
+class PushSaida {
+  -tentativas : Integer
+  -proximaTentativa : DateTime
+  -enviadoEm : DateTime [0..1]
+}
+
+class Usuario
+class Matricula
+class Setor
+class Categoria
+class VersaoFluxo
+class CaminhoFluxo
+class VersaoArtigo
+class TrechoFonte
+
+note left of Conversa
+  Toda classe desta figura pertence a uma
+  Instituicao (instituicaoId).
+end note
+note bottom of Chamado
+  O Chamado também guarda a versão de registro xmin, que o banco
+  usa para recusar duas alterações simultâneas (RNF-20).
+end note
+note right of MensagemConversa
+  categoriaSugerida, categoriasAlternativas e trechosBuscados
+  guardam identificadores de Categoria e TrechoFonte,
+  sem chave estrangeira.
+end note
+note right of CitacaoArtigo
+  {ao menos uma das duas fontes}
+end note
+
+package "Tipos" {
+  class DateTime <<dataType>>
+  enum EstadoChamado <<enumeration>>
+  enum MotivoFechamento <<enumeration>>
+  enum OrigemCategoria <<enumeration>>
+  enum TipoMensagem <<enumeration>>
+  enum TipoEvento <<enumeration>>
+  enum DesfechoConversa <<enumeration>>
+  enum AutorMensagem <<enumeration>>
+  enum TipoDeResposta <<enumeration>>
+}
+
+Chamado "0..*" -up- "1" Usuario : solicitante
+Chamado "0..*" -up- "0..1" Usuario : responsável
+Chamado "0..*" -up- "1 matricula" Matricula
+Chamado "0..*" -up- "1 setor" Setor
+Chamado "0..*" -up- "1" Categoria : categoria
+Chamado "0..*" -up- "0..1 versaoFluxo" VersaoFluxo
+Chamado "0..*" -up- "0..1 caminhoFluxo" CaminhoFluxo
+Chamado "0..*" -up- "1" Categoria : categoria original
+
+Conversa "1" *-down- "1..* mensagens" MensagemConversa
+MensagemConversa "1" *-down- "0..* citacoes" CitacaoArtigo
+MensagemConversa "1" *-down- "0..* anexos" AnexoConversa
+CitacaoArtigo "0..*" -down- "0..1 versaoArtigo" VersaoArtigo
+CitacaoArtigo "0..*" -down- "0..1 trechoFonte" TrechoFonte
+Conversa "0..*" -up- "1" Usuario : aluno
+
+Chamado "0..1" -left- "1 conversa" Conversa
+Chamado "1" *-right- "0..* mensagens" MensagemChamado
+Chamado "1" *-right- "0..* eventos" EventoChamado
+MensagemChamado "1" *-down- "0..* anexos" Anexo
+MensagemChamado "0..*" -up- "0..1" Usuario : autor
+EventoChamado "0..*" -up- "0..1" Usuario : ator
+
+PushSaida "0..*" -up- "1 chamado" Chamado
+PushSaida "0..*" -right- "1 subscricao" SubscricaoPush
+SubscricaoPush "0..*" -up- "1" Usuario : dono
+
+SubscricaoPush -[hidden]right- EmailSaida
+EventoChamado -[hidden]down- MensagemChamado
+Categoria -[hidden]right- VersaoFluxo
+VersaoFluxo -[hidden]right- Setor
+Setor -[hidden]right- Matricula
+Matricula -[hidden]right- CaminhoFluxo
+CaminhoFluxo -[hidden]right- Usuario
+AnexoConversa -[hidden]down- DateTime
+CitacaoArtigo -[hidden]down- DateTime
+DateTime -[hidden]right- EstadoChamado
+EstadoChamado -[hidden]right- MotivoFechamento
+MotivoFechamento -[hidden]right- OrigemCategoria
+OrigemCategoria -[hidden]right- TipoMensagem
+DesfechoConversa -[hidden]right- AutorMensagem
+AutorMensagem -[hidden]right- TipoDeResposta
+TipoEvento -[hidden]right- DesfechoConversa
+TipoMensagem -[hidden]right- TipoEvento
+@enduml

@@ -1,0 +1,181 @@
+@startuml modelo-logico-conhecimento-e-fluxos
+title Modelo lógico: Conhecimento e fluxos
+skinparam shadowing false
+skinparam linetype polyline
+hide circle
+hide empty members
+skinparam nodesep 40
+skinparam ranksep 70
+
+entity artigo {
+  * id : bigint <<PK>>
+--
+  * instituicao_id : bigint <<FK>>
+  * categoria_id : bigint <<FK>>
+  * estado : text
+    origem_chamado_id : bigint <<FK>>
+  * valido_ate : date
+    visivel_ate : date
+    visivel_de : date
+--
+  UK (origem_chamado_id) WHERE origem_chamado_id IS NOT NULL
+}
+entity versao_artigo {
+  * id : bigint <<PK>>
+--
+  * instituicao_id : bigint <<FK>>
+  * artigo_id : bigint <<FK>>
+  * criada_em : timestamp with time zone
+  * links : text[]
+  * numero : integer
+  * perguntas : text[]
+  * resposta : text
+  * titulo : text
+--
+  UK (artigo_id, numero)
+}
+entity documento {
+  * id : bigint <<PK>>
+--
+  * instituicao_id : bigint <<FK>>
+  * categoria_id : bigint <<FK>>
+  * estado : text
+  * titulo : text
+  * valido_ate : date
+}
+entity versao_documento {
+  * id : bigint <<PK>>
+--
+  * instituicao_id : bigint <<FK>>
+  * chave : text
+  * criada_em : timestamp with time zone
+  * documento_id : bigint <<FK>>
+  * hash : char(64)
+  * nome_arquivo : text
+  * numero : integer
+  * paginas : integer
+  * tamanho : bigint
+  * texto : text
+--
+  UK (chave)
+  UK (documento_id, numero)
+}
+entity trecho_fonte {
+  * id : bigint <<PK>>
+--
+  * instituicao_id : bigint <<FK>>
+    embedding : vector(1536)
+    embedding_provedor : character varying(20)
+  * ordem : integer
+  * proxima_tentativa : timestamp with time zone
+  * tentativas : integer
+  * texto : text
+    versao_artigo_id : bigint <<FK>>
+    versao_documento_id : bigint <<FK>>
+--
+  HNSW vector_cosine_ops (embedding)
+  CK ck_trecho_fonte_uma_versao: (versao_artigo_id IS NULL) <> (versao_documento_id IS NULL)
+}
+entity aviso_validade {
+  * id : bigint <<PK>>
+--
+  * instituicao_id : bigint <<FK>>
+  * criado_em : timestamp with time zone
+  * item_id : bigint
+  * marco : text
+  * tipo : text
+  * valido_ate : date
+--
+  UK (instituicao_id, tipo, item_id, valido_ate, marco)
+}
+entity fluxo {
+  * id : bigint <<PK>>
+--
+  * instituicao_id : bigint <<FK>>
+  * categoria_id : bigint <<FK>>
+--
+  UK ux_fluxo_categoria (instituicao_id, categoria_id)
+}
+entity versao_fluxo {
+  * id : bigint <<PK>>
+--
+  * instituicao_id : bigint <<FK>>
+  * fluxo_id : bigint <<FK>>
+  * numero : integer
+    publicada_em : timestamp with time zone <<token de concorrência>>
+--
+  UK ux_versao_rascunho (fluxo_id) WHERE publicada_em IS NULL
+  UK (fluxo_id, numero)
+}
+entity caminho_fluxo {
+  * id : bigint <<PK>>
+--
+  * instituicao_id : bigint <<FK>>
+  * ordem : integer
+  * padrao : boolean
+  * versao_fluxo_id : bigint <<FK>>
+--
+  UK ux_caminho_fluxo_padrao (versao_fluxo_id) WHERE padrao
+  UK (versao_fluxo_id, ordem)
+  CK ck_caminho_fluxo_ordem: ordem BETWEEN 1 AND 10
+}
+entity condicao_caminho {
+  * id : bigint <<PK>>
+--
+  * instituicao_id : bigint <<FK>>
+  * atributo : text
+  * caminho_fluxo_id : bigint <<FK>>
+  * valor : text
+--
+  UK (caminho_fluxo_id, atributo, valor)
+  CK ck_condicao_caminho_atributo: atributo IN ('CURSO','SEMESTRE','TURNO','MODALIDADE')
+}
+entity etapa_fluxo {
+  * id : bigint <<PK>>
+--
+  * instituicao_id : bigint <<FK>>
+  * caminho_fluxo_id : bigint <<FK>>
+  * destino : text
+  * ordem : integer
+    prazo_horas : integer
+    setor_id : bigint <<FK>>
+  * versao_fluxo_id : bigint <<FK>>
+--
+  UK (caminho_fluxo_id, ordem)
+  CK ck_etapa_fluxo_ordem: ordem BETWEEN 1 AND 5
+  CK ck_etapa_fluxo_prazo: prazo_horas IS NULL OR prazo_horas BETWEEN 1 AND 720
+}
+
+entity categoria <<outra figura>> {
+  * id : bigint <<PK>>
+}
+entity chamado <<outra figura>> {
+  * id : bigint <<PK>>
+}
+entity setor <<outra figura>> {
+  * id : bigint <<PK>>
+}
+
+note bottom of artigo
+  Toda tabela tem instituicao_id (FK para instituicao); essas ligações não são desenhadas.
+end note
+note bottom of aviso_validade
+  item_id não tem chave estrangeira: (tipo, item_id) aponta para artigo ou documento.
+end note
+
+categoria ||--o{ artigo
+chamado |o--o| artigo
+artigo ||--o{ versao_artigo
+categoria ||--o{ documento
+documento ||--o{ versao_documento
+versao_artigo |o--o{ trecho_fonte
+versao_documento |o--o{ trecho_fonte
+categoria ||--o{ fluxo
+fluxo ||--o{ versao_fluxo
+versao_fluxo ||--o{ caminho_fluxo
+caminho_fluxo ||--o{ condicao_caminho
+caminho_fluxo ||--o{ etapa_fluxo
+setor |o--o{ etapa_fluxo
+versao_fluxo ||--o{ etapa_fluxo
+
+@enduml

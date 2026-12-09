@@ -1,0 +1,150 @@
+@startchen modelo-conceitual-conversa-e-chamado
+skinparam defaultFontSize 16
+skinparam ArrowFontSize 15
+skinparam ranksep 25
+skinparam nodesep 25
+
+entity CONVERSA {
+  Id <<key>>
+}
+entity MENSAGEM_CONVERSA {
+  Id <<key>>
+}
+entity CITACAO_ARTIGO {
+  Id <<key>>
+}
+entity ANEXO_CONVERSA {
+  Id <<key>>
+}
+entity CHAMADO {
+  Numero <<key>>
+}
+entity MENSAGEM_CHAMADO {
+  Id <<key>>
+}
+entity ANEXO {
+  Id <<key>>
+}
+entity EVENTO_CHAMADO {
+  Id <<key>>
+}
+entity EMAIL_SAIDA {
+  Id <<key>>
+}
+entity SUBSCRICAO_PUSH {
+  Id <<key>>
+}
+entity PUSH_SAIDA {
+  Id <<key>>
+}
+entity USUARIO {
+}
+entity MATRICULA {
+}
+entity SETOR {
+}
+entity CATEGORIA {
+}
+entity VERSAO_FLUXO {
+}
+entity CAMINHO_FLUXO {
+}
+entity VERSAO_ARTIGO {
+}
+entity TRECHO_FONTE {
+}
+
+relationship INICIA {
+}
+relationship CONTEM {
+}
+relationship CITA {
+}
+relationship RECEBE_ANEXO {
+}
+relationship REFERE_VERSAO {
+}
+relationship REFERE_TRECHO {
+}
+relationship GERA {
+}
+relationship SOLICITA {
+}
+relationship ASSUME {
+}
+relationship ENQUADRA {
+}
+relationship ENQUADRA_NA_ABERTURA {
+}
+relationship ABERTO_COM {
+}
+relationship ESTA_EM {
+}
+relationship SEGUE_VERSAO {
+}
+relationship SEGUE_CAMINHO {
+}
+relationship REGISTRA {
+}
+relationship ESCREVE {
+}
+relationship ANEXA {
+}
+relationship HISTORIA {
+}
+relationship EXECUTA {
+}
+relationship ASSINA {
+}
+relationship NOTIFICA {
+}
+relationship ENTREGA {
+}
+
+USUARIO -(1,1)- INICIA
+INICIA -(0,n)- CONVERSA
+CONVERSA -(1,1)- CONTEM
+CONTEM -(1,n)- MENSAGEM_CONVERSA
+MENSAGEM_CONVERSA -(1,1)- CITA
+CITA -(0,n)- CITACAO_ARTIGO
+MENSAGEM_CONVERSA -(1,1)- RECEBE_ANEXO
+RECEBE_ANEXO -(0,n)- ANEXO_CONVERSA
+VERSAO_ARTIGO -(0,1)- REFERE_VERSAO
+REFERE_VERSAO -(0,n)- CITACAO_ARTIGO
+TRECHO_FONTE -(0,1)- REFERE_TRECHO
+REFERE_TRECHO -(0,n)- CITACAO_ARTIGO
+CONVERSA -(1,1)- GERA
+GERA -(0,1)- CHAMADO
+USUARIO -(1,1)- SOLICITA
+SOLICITA -(0,n)- CHAMADO
+USUARIO -(0,1)- ASSUME
+ASSUME -(0,n)- CHAMADO
+CATEGORIA -(1,1)- ENQUADRA
+ENQUADRA -(0,n)- CHAMADO
+CATEGORIA -(1,1)- ENQUADRA_NA_ABERTURA
+ENQUADRA_NA_ABERTURA -(0,n)- CHAMADO
+MATRICULA -(1,1)- ABERTO_COM
+ABERTO_COM -(0,n)- CHAMADO
+SETOR -(1,1)- ESTA_EM
+ESTA_EM -(0,n)- CHAMADO
+VERSAO_FLUXO -(0,1)- SEGUE_VERSAO
+SEGUE_VERSAO -(0,n)- CHAMADO
+CAMINHO_FLUXO -(0,1)- SEGUE_CAMINHO
+SEGUE_CAMINHO -(0,n)- CHAMADO
+CHAMADO -(1,1)- REGISTRA
+REGISTRA -(0,n)- MENSAGEM_CHAMADO
+USUARIO -(0,1)- ESCREVE
+ESCREVE -(0,n)- MENSAGEM_CHAMADO
+MENSAGEM_CHAMADO -(1,1)- ANEXA
+ANEXA -(0,n)- ANEXO
+CHAMADO -(1,1)- HISTORIA
+HISTORIA -(0,n)- EVENTO_CHAMADO
+USUARIO -(0,1)- EXECUTA
+EXECUTA -(0,n)- EVENTO_CHAMADO
+USUARIO -(1,1)- ASSINA
+ASSINA -(0,n)- SUBSCRICAO_PUSH
+CHAMADO -(1,1)- NOTIFICA
+NOTIFICA -(0,n)- PUSH_SAIDA
+SUBSCRICAO_PUSH -(1,1)- ENTREGA
+ENTREGA -(0,n)- PUSH_SAIDA
+@endchen

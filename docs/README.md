@@ -53,13 +53,14 @@ O que a UML manda e o PlantUML não desenha, ou o que o grupo decidiu manter, es
 
 | Desvio | Motivo | Onde se declara |
 | --- | --- | --- |
-| `modelo-conceitual` em notação de Chen e `modelo-logico` em pé de galinha | Não são notações UML; o curso espera modelos ER | Frase no capítulo 05, antes das duas figuras |
+| `modelo-conceitual-*` em notação de Chen e `modelo-logico-*` em pé de galinha | Não são notações UML; o curso espera modelos ER | Frase no capítulo 05, antes das duas figuras |
 | Cores e legenda de status dos casos de uso | A cor não tem semântica na UML; é uma anotação do projeto | Texto da seção "Diagrama de casos de uso" do capítulo 02 |
 | Moldura com cabeçalho (`uc [...]`, `stm [...]`, `act [...]`, `sd [...]`, `cmp [...]` e `dep [...]`) | O PlantUML não desenha o cabeçalho da moldura; o título do diagrama e a legenda da figura o substituem | Este quadro |
 | Compartimento "extension points" do caso de uso | O PlantUML não desenha o compartimento; o ponto de extensão vai na nota da relação | Este quadro |
 | Código F1 a F13 antes do gatilho da transição, exceto na seta do estado inicial, que só leva efeito (o F1 vai numa nota) | Liga a seta ao Quadro 2.6; a gramática da transição não tem lugar para o código | Texto da Figura 2.1 no capítulo 02 |
 | Ambiente de execução e artefato no diagrama de implantação | O PlantUML não tem o elemento «executionEnvironment» nem o artefato que manifesta o componente; o ambiente é um `node` aninhado, com o estereótipo, e o artefato fica dentro do nó | Este quadro |
 | Evento de tempo no diagrama de atividades | O PlantUML não desenha o evento de tempo (a ampulheta); o prazo da etapa é uma ação chamada "Esperar o fim do prazo da etapa" | Este quadro |
+| Papel da ponta como nome da associação, na Figura 5.9 | O PlantUML sobrepõe os rótulos de ponta quando várias associações chegam à mesma classe (Usuario e Categoria no Chamado); o papel vai como nome da associação, no meio da linha | Texto da Figura 5.9 no capítulo 05 |
 
 ## Correspondência com o documento final (Apêndice D.5)
 

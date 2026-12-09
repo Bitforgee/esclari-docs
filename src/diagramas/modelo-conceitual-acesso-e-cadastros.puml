@@ -1,0 +1,76 @@
+@startchen modelo-conceitual-acesso-e-cadastros
+skinparam defaultFontSize 16
+skinparam ArrowFontSize 15
+skinparam ranksep 25
+skinparam nodesep 25
+
+entity INSTITUICAO {
+  Id <<key>>
+}
+entity USUARIO {
+  Id <<key>>
+}
+entity TIPO_USUARIO {
+  Id <<key>>
+}
+entity MATRICULA {
+  Id <<key>>
+}
+entity TOKEN_ACESSO {
+  Id <<key>>
+}
+entity CODIGO_RECUPERACAO {
+  Id <<key>>
+}
+entity SETOR {
+  Id <<key>>
+}
+entity CATEGORIA {
+  Id <<key>>
+}
+entity CURSO {
+  Id <<key>>
+}
+entity RESPOSTA_PRONTA {
+  Id <<key>>
+}
+
+relationship CLASSIFICA {
+}
+relationship POSSUI_MATRICULA {
+}
+relationship OFERECE {
+}
+relationship POSSUI_TOKEN {
+}
+relationship POSSUI_CODIGO {
+}
+relationship ATENDE {
+}
+relationship COORDENA {
+}
+relationship LIDERA_TURMA {
+  Semestre
+}
+relationship MANTEM {
+}
+
+TIPO_USUARIO -(1,1)- CLASSIFICA
+CLASSIFICA -(0,n)- USUARIO
+USUARIO -(1,1)- POSSUI_MATRICULA
+POSSUI_MATRICULA -(0,n)- MATRICULA
+CURSO -(1,1)- OFERECE
+OFERECE -(0,n)- MATRICULA
+USUARIO -(1,1)- POSSUI_TOKEN
+POSSUI_TOKEN -(0,n)- TOKEN_ACESSO
+USUARIO -(1,1)- POSSUI_CODIGO
+POSSUI_CODIGO -(0,n)- CODIGO_RECUPERACAO
+USUARIO -(0,n)- ATENDE
+ATENDE -(0,n)- SETOR
+SETOR -(0,1)- COORDENA
+COORDENA -(0,n)- CURSO
+CURSO -(0,1)- LIDERA_TURMA
+LIDERA_TURMA -(0,n)- SETOR
+SETOR -(1,1)- MANTEM
+MANTEM -(0,n)- RESPOSTA_PRONTA
+@endchen

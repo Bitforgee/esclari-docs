@@ -1,0 +1,144 @@
+@startuml classes-conhecimento-e-fluxos
+title class Conhecimento e fluxos
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam nodesep 40
+skinparam ranksep 60
+hide circle
+hide empty members
+
+class Artigo {
+  -estado : EstadoArtigo
+  -validoAte : Date
+  -visivelDe : Date [0..1]
+  -visivelAte : Date [0..1]
+  /situacao : SituacaoDaValidade
+  +novaVersao(versao : VersaoArtigo)
+  +ativar()
+  +arquivar()
+  +renovar(validoAte : Date)
+}
+class VersaoArtigo {
+  -numero : Integer
+  -titulo : String
+  -resposta : String
+  -perguntas : String [1..*]
+  -links : String [0..*]
+  -criadaEm : DateTime
+}
+class Documento {
+  -titulo : String
+  -estado : EstadoDocumento
+  -validoAte : Date
+  +novaVersao(versao : VersaoDocumento)
+  +arquivar()
+  +renovar(validoAte : Date)
+}
+class VersaoDocumento {
+  -numero : Integer
+  -nomeArquivo : String
+  -tamanho : Integer
+  -paginas : Integer
+  -chave : String
+  -hash : String
+  -texto : String
+  -criadaEm : DateTime
+}
+class TrechoFonte {
+  -ordem : Integer
+  -texto : String
+  -embedding : Vector [0..1]
+  -embeddingProvedor : String [0..1]
+  -tentativas : Integer
+  -proximaTentativa : DateTime
+}
+class AvisoValidade {
+  -tipo : TipoDeItem
+  -itemId : Integer
+  -marco : MarcoDeValidade
+  -validoAte : Date
+  -criadoEm : DateTime
+}
+class Fluxo {
+  +salvarRascunho(caminhos : CaminhoFluxo [0..10])
+  +publicar()
+}
+class VersaoFluxo {
+  -numero : Integer
+  -publicadaEm : DateTime [0..1]
+}
+class CaminhoFluxo {
+  -ordem : Integer
+  -padrao : Boolean
+}
+class CondicaoCaminho {
+  -atributo : AtributoDaCondicao
+  -valor : String
+}
+class EtapaFluxo {
+  -ordem : Integer
+  -destino : DestinoDaEtapa
+  -prazoHoras : Integer [0..1]
+}
+
+class Categoria
+class Chamado
+class Setor
+
+note top of Categoria
+  Toda classe desta figura pertence a uma Instituicao (instituicaoId).
+end note
+note right of TrechoFonte
+  O embedding tem 1536 dimensões.
+  {exatamente uma das duas versões}
+end note
+note bottom of AvisoValidade
+  Refere-se ao item por tipo e itemId,
+  sem chave estrangeira.
+end note
+
+package "Tipos" {
+  class DateTime <<dataType>>
+  class Date <<dataType>>
+  class Vector <<dataType>>
+  enum EstadoArtigo <<enumeration>>
+  enum EstadoDocumento <<enumeration>>
+  enum TipoDeItem <<enumeration>>
+  enum MarcoDeValidade <<enumeration>>
+  enum SituacaoDaValidade <<enumeration>>
+  enum DestinoDaEtapa <<enumeration>>
+  enum AtributoDaCondicao <<enumeration>>
+}
+
+Artigo "1" *-down- "1..* versoes" VersaoArtigo
+Documento "1" *-down- "1..* versoes" VersaoDocumento
+Fluxo "1" *-down- "1..* versoes" VersaoFluxo
+VersaoFluxo "1" *-down- "0..10 caminhos" CaminhoFluxo
+CaminhoFluxo "1" *-down- "0..* condicoes" CondicaoCaminho
+CaminhoFluxo "1" *-down- "0..5 etapas" EtapaFluxo
+
+VersaoArtigo "0..1" -down- "0..* trechos" TrechoFonte
+VersaoDocumento "0..1" -down- "0..* trechos" TrechoFonte
+
+Artigo "0..*" -up- "1 categoria" Categoria
+Documento "0..*" -up- "1 categoria" Categoria
+Fluxo "0..1" -up- "1 categoria" Categoria
+Artigo "0..1" -up- "0..1 chamadoDeOrigem" Chamado
+EtapaFluxo "0..*" -down- "0..1 setor" Setor
+
+AvisoValidade .left.> Artigo
+AvisoValidade .right.> Documento
+
+Chamado -[hidden]right- Categoria
+TrechoFonte -[hidden]down- DateTime
+DateTime -[hidden]right- Date
+Date -[hidden]right- Vector
+Vector -[hidden]right- EstadoArtigo
+EstadoArtigo -[hidden]right- EstadoDocumento
+EstadoDocumento -[hidden]right- TipoDeItem
+TipoDeItem -[hidden]right- MarcoDeValidade
+MarcoDeValidade -[hidden]right- SituacaoDaValidade
+SituacaoDaValidade -[hidden]right- DestinoDaEtapa
+DestinoDaEtapa -[hidden]right- AtributoDaCondicao
+Documento -[hidden]right- Fluxo
+@enduml

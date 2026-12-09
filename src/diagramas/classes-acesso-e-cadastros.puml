@@ -1,0 +1,125 @@
+@startuml classes-acesso-e-cadastros
+title class Acesso e cadastros
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam nodesep 40
+skinparam ranksep 60
+hide circle
+hide empty members
+
+class Instituicao {
+  -slug : String
+  -nome : String
+  -fuso : String
+  -ativa : Boolean
+  -criadaEm : DateTime
+  -ultimoNumeroChamado : Integer
+  -prazoAbandonoMinutos : Integer [0..1]
+  -prazoConfirmacaoDias : Integer [0..1]
+  -prazoLembreteAguardandoDias : Integer [0..1]
+  -prazoResolverAguardandoDias : Integer [0..1]
+  -prazoValidadeConhecimentoMeses : Integer [0..1]
+  -prazoPrimeiraRespostaHoras : Integer [0..1]
+  -prazoResolucaoHoras : Integer [0..1]
+}
+class Usuario {
+  -cpf : String
+  -nome : String
+  -email : String
+  -senhaHash : String [0..1]
+  -deveTrocarSenha : Boolean
+  -ativo : Boolean
+  -totpSegredo : String [0..1]
+  -totpUltimoPasso : Integer [0..1]
+  -versaoSessao : Integer
+  +definirSenha()
+  +trocarSenha()
+  +ativarDoisFatores()
+  +removerDoisFatores()
+  +desativar()
+  +definirTipo(tipo : TipoDeUsuario)
+  +vincularSetores(setores : Setor [0..*])
+  +adicionarMatricula(matricula : Matricula)
+}
+class TipoDeUsuario {
+  -nome : String
+  -sistema : SistemaDoTipo [0..1]
+  -funcoes : Funcao [0..*]
+  +redefinir(nome : String, funcoes : Funcao [0..*])
+}
+class Matricula {
+  -numero : String
+  -semestre : Integer
+  -situacao : SituacaoDaMatricula
+  -turno : Turno [0..1]
+  -modalidade : Modalidade [0..1]
+}
+class TokenAcesso {
+  -hash : String
+  -criadoEm : DateTime
+  -expiraEm : DateTime
+  -usadoEm : DateTime [0..1]
+}
+class CodigoRecuperacao {
+  -hash : String
+  -usadoEm : DateTime [0..1]
+}
+class Setor {
+  -nome : String
+  -ativo : Boolean
+  -semestre : Integer [0..1]
+}
+class Categoria {
+  -nome : String
+  -ativa : Boolean
+  -padrao : Boolean
+  -descricao : String [0..1]
+  -exemplos : String [0..*]
+}
+class Curso {
+  -nome : String
+}
+class RespostaPronta {
+  -titulo : String
+  -texto : String
+}
+
+note bottom of Instituicao
+  Toda classe, exceto Instituicao, pertence a uma
+  Instituicao (instituicaoId, FK em todas as tabelas).
+  Os prazos vazios usam os valores padrão do Quadro 2.11.
+end note
+note left of Setor
+  O curso e o semestre da turma vêm
+  juntos ou nenhum dos dois
+  (liderança de semestre).
+end note
+
+package "Tipos" {
+  class DateTime <<dataType>>
+  enum SistemaDoTipo <<enumeration>>
+  enum Funcao <<enumeration>>
+  enum SituacaoDaMatricula <<enumeration>>
+  enum Turno <<enumeration>>
+  enum Modalidade <<enumeration>>
+}
+
+Usuario "0..*" -- "1 tipo" TipoDeUsuario
+Usuario "1" *-- "0..* matriculas" Matricula
+Matricula "0..*" -- "1 curso" Curso
+Usuario "atendentes 0..*" -- "setores 0..*" Setor
+Setor "0..*" -- "0..1" Curso : liderança de turma
+Setor "0..1" -- "0..*" Curso : coordena
+Usuario "1" -- "0..* tokens" TokenAcesso
+Usuario "1" *-- "0..10 codigosDeRecuperacao" CodigoRecuperacao
+Setor "1" -- "0..* respostasProntas" RespostaPronta
+
+Categoria -[hidden]down- DateTime
+DateTime -[hidden]right- SistemaDoTipo
+SistemaDoTipo -[hidden]right- Funcao
+Funcao -[hidden]right- SituacaoDaMatricula
+SituacaoDaMatricula -[hidden]right- Turno
+Turno -[hidden]right- Modalidade
+Instituicao -[hidden]down- Usuario
+RespostaPronta -[hidden]right- Categoria
+@enduml

@@ -1,0 +1,224 @@
+@startuml modelo-logico-conversa-e-chamado
+title Modelo lógico: Conversa, chamado e envio
+skinparam shadowing false
+skinparam linetype polyline
+hide circle
+hide empty members
+skinparam nodesep 40
+skinparam ranksep 70
+left to right direction
+
+entity conversa {
+  * id : bigint <<PK>>
+--
+  * instituicao_id : bigint <<FK>>
+  * aluno_id : bigint <<FK>>
+  * criada_em : timestamp with time zone
+    desfecho : text
+    desfecho_em : timestamp with time zone
+  * ultima_mensagem_em : timestamp with time zone
+}
+entity mensagem_conversa {
+  * id : bigint <<PK>>
+--
+  * instituicao_id : bigint <<FK>>
+  * autor : text
+    categoria_id_sugerida : bigint
+    categorias_alternativas : bigint[]
+  * conversa_id : bigint <<FK>>
+  * criada_em : timestamp with time zone
+    modelo : text
+    resumo : text
+  * texto : text
+    tipo_devolvido : text
+    tipo_final : text
+    trechos_buscados : bigint[]
+}
+entity citacao_artigo {
+  * id : bigint <<PK>>
+--
+  * instituicao_id : bigint <<FK>>
+  * mensagem_conversa_id : bigint <<FK>>
+    trecho_fonte_id : bigint <<FK>>
+  * trechos : text[]
+    versao_artigo_id : bigint <<FK>>
+--
+  CK ck_citacao_artigo_fonte: trecho_fonte_id IS NOT NULL OR versao_artigo_id IS NOT NULL
+}
+entity anexo_conversa {
+  * id : bigint <<PK>>
+--
+  * instituicao_id : bigint <<FK>>
+  * chave : text
+  * hash : char(64)
+  * mensagem_conversa_id : bigint <<FK>>
+  * nome : text
+  * tamanho : bigint
+    texto_extraido : text
+  * tipo : text
+--
+  UK (chave)
+}
+entity chamado {
+  * id : bigint <<PK>>
+--
+  * instituicao_id : bigint <<FK>>
+    aguardando_desde : timestamp with time zone
+    atraso_avisado_em : timestamp with time zone
+    caminho_fluxo_id : bigint <<FK>>
+  * categoria_id : bigint <<FK>>
+  * categoria_original_id : bigint <<FK>>
+  * conversa_id : bigint <<FK>>
+  * criado_em : timestamp with time zone
+  * encaminhamentos : integer
+  * estado : text
+    etapa_desde : timestamp with time zone
+    etapa_ordem : integer
+    fechado_em : timestamp with time zone
+    lembrete_em : timestamp with time zone
+  * matricula_id : bigint <<FK>>
+    motivo_fechamento : text
+  * numero : character varying(20)
+    numero_original : text
+  * origem_categoria : text
+  * reaberturas : integer
+    resolvido_em : timestamp with time zone
+    responsavel_id : bigint <<FK>>
+    resumo : character varying(500)
+  * semestre : integer
+  * setor_id : bigint <<FK>>
+  * solicitante_id : bigint <<FK>>
+  * titulo : character varying(120)
+    versao_fluxo_id : bigint <<FK>>
+  * xmin : xid <<token de concorrência>>
+--
+  UK (conversa_id)
+  UK (instituicao_id, numero)
+  CK ck_chamado_caminho: (caminho_fluxo_id IS NULL) = (versao_fluxo_id IS NULL) OR etapa_ordem IS NULL
+}
+entity mensagem_chamado {
+  * id : bigint <<PK>>
+--
+  * instituicao_id : bigint <<FK>>
+    autor_id : bigint <<FK>>
+  * chamado_id : bigint <<FK>>
+  * criada_em : timestamp with time zone
+  * texto : text
+  * tipo : text
+}
+entity anexo {
+  * id : bigint <<PK>>
+--
+  * instituicao_id : bigint <<FK>>
+  * chave : text
+  * hash : char(64)
+  * mensagem_chamado_id : bigint <<FK>>
+  * nome : text
+  * tamanho : bigint
+  * tipo : text
+--
+  UK (chave)
+}
+entity evento_chamado {
+  * id : bigint <<PK>>
+--
+  * instituicao_id : bigint <<FK>>
+    ator_id : bigint <<FK>>
+  * chamado_id : bigint <<FK>>
+  * criado_em : timestamp with time zone
+    de : text
+    detalhe : text
+    para : text
+  * tipo : text
+}
+entity email_saida {
+  * id : bigint <<PK>>
+--
+  * instituicao_id : bigint <<FK>>
+    acao_rotulo : text
+    acao_url : text
+  * assunto : text
+  * corpo : text
+  * destinatario : text
+    enviado_em : timestamp with time zone
+  * proxima_tentativa : timestamp with time zone
+  * tentativas : integer
+    titulo : text
+}
+entity subscricao_push {
+  * id : bigint <<PK>>
+--
+  * instituicao_id : bigint <<FK>>
+  * auth : text
+  * endpoint : text
+  * p256dh : text
+  * registrada_em : timestamp with time zone
+  * usuario_id : bigint <<FK>>
+--
+  UK (endpoint)
+}
+entity push_saida {
+  * id : bigint <<PK>>
+--
+  * instituicao_id : bigint <<FK>>
+  * chamado_id : bigint <<FK>>
+    enviado_em : timestamp with time zone <<token de concorrência>>
+  * proxima_tentativa : timestamp with time zone
+  * subscricao_id : bigint <<FK>>
+  * tentativas : integer
+}
+
+entity usuario <<outra figura>> {
+  * id : bigint <<PK>>
+}
+entity trecho_fonte <<outra figura>> {
+  * id : bigint <<PK>>
+}
+entity versao_artigo <<outra figura>> {
+  * id : bigint <<PK>>
+}
+entity caminho_fluxo <<outra figura>> {
+  * id : bigint <<PK>>
+}
+entity categoria <<outra figura>> {
+  * id : bigint <<PK>>
+}
+entity matricula <<outra figura>> {
+  * id : bigint <<PK>>
+}
+entity setor <<outra figura>> {
+  * id : bigint <<PK>>
+}
+entity versao_fluxo <<outra figura>> {
+  * id : bigint <<PK>>
+}
+
+note bottom of conversa
+  Toda tabela tem instituicao_id (FK para instituicao); essas ligações não são desenhadas.
+end note
+
+usuario ||--o{ conversa
+conversa ||--o{ mensagem_conversa
+mensagem_conversa ||--o{ citacao_artigo
+trecho_fonte |o--o{ citacao_artigo
+versao_artigo |o--o{ citacao_artigo
+mensagem_conversa ||--o{ anexo_conversa
+caminho_fluxo |o--o{ chamado
+categoria ||--o{ chamado : categoria_id
+categoria ||--o{ chamado : categoria_original_id
+conversa ||--o| chamado
+matricula ||--o{ chamado
+usuario |o--o{ chamado : responsavel_id
+setor ||--o{ chamado
+usuario ||--o{ chamado : solicitante_id
+versao_fluxo |o--o{ chamado
+usuario |o--o{ mensagem_chamado
+chamado ||--o{ mensagem_chamado
+mensagem_chamado ||--o{ anexo
+usuario |o--o{ evento_chamado
+chamado ||--o{ evento_chamado
+usuario ||--o{ subscricao_push
+chamado ||--o{ push_saida
+subscricao_push ||--o{ push_saida
+
+@enduml

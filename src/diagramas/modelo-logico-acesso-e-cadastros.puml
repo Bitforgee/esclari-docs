@@ -1,0 +1,185 @@
+@startuml modelo-logico-acesso-e-cadastros
+title Modelo lógico: Acesso e cadastros
+skinparam shadowing false
+skinparam linetype polyline
+hide circle
+hide empty members
+skinparam nodesep 40
+skinparam ranksep 70
+
+entity instituicao {
+  * id : bigint <<PK>>
+--
+    assistente_boas_vindas : text
+    assistente_nome : text
+    assistente_perguntas : text[]
+  * ativa : boolean
+    contato_email : text
+    contato_horario : text
+    contato_telefone : text
+    cor : text
+  * criada_em : timestamp with time zone
+  * fuso : text
+    login_frase : text
+    login_itens : text[]
+    login_titulo : text
+  * nome : text
+    nome_curto : text
+    prazo_abandono_minutos : integer
+    prazo_confirmacao_dias : integer
+    prazo_lembrete_aguardando_dias : integer
+    prazo_primeira_resposta_horas : integer
+    prazo_resolucao_horas : integer
+    prazo_resolver_aguardando_dias : integer
+    prazo_validade_conhecimento_meses : integer
+  * slug : character varying(30)
+  * ultimo_numero_chamado : bigint
+--
+  UK (slug)
+}
+entity usuario {
+  * id : bigint <<PK>>
+--
+  * instituicao_id : bigint <<FK>>
+  * ativo : boolean
+  * cpf : char(11)
+  * deve_trocar_senha : boolean
+  * email : text
+  * nome : text
+    senha_hash : text
+  * tipo_usuario_id : bigint <<FK>>
+    totp_segredo : text
+    totp_ultimo_passo : bigint
+  * versao_sessao : integer
+--
+  UK (instituicao_id, cpf)
+  UK (instituicao_id, email)
+}
+entity tipo_usuario {
+  * id : bigint <<PK>>
+--
+  * instituicao_id : bigint <<FK>>
+  * nome : text
+    sistema : text
+--
+  UK (instituicao_id, sistema) WHERE sistema is not null
+}
+entity tipo_usuario_funcao {
+  * id : bigint <<PK>>
+--
+  * instituicao_id : bigint <<FK>>
+  * funcao : text
+  * tipo_usuario_id : bigint <<FK>>
+--
+  UK (tipo_usuario_id, funcao)
+}
+entity matricula {
+  * id : bigint <<PK>>
+--
+  * instituicao_id : bigint <<FK>>
+  * curso_id : bigint <<FK>>
+    modalidade : text
+  * numero : character varying(20)
+  * semestre : integer
+  * situacao : text
+    turno : text
+  * usuario_id : bigint <<FK>>
+--
+  UK (instituicao_id, numero)
+  CK ck_matricula_modalidade: modalidade IS NULL OR modalidade IN ('PRESENCIAL','SEMIPRESENCIAL','EAD')
+  CK ck_matricula_turno: turno IS NULL OR turno IN ('MATUTINO','VESPERTINO','NOTURNO','INTEGRAL')
+}
+entity atendente_setor {
+  * id : bigint <<PK>>
+--
+  * instituicao_id : bigint <<FK>>
+  * setor_id : bigint <<FK>>
+  * usuario_id : bigint <<FK>>
+}
+entity token_acesso {
+  * id : bigint <<PK>>
+--
+  * instituicao_id : bigint <<FK>>
+  * criado_em : timestamp with time zone
+  * expira_em : timestamp with time zone
+  * hash : char(64)
+    usado_em : timestamp with time zone
+  * usuario_id : bigint <<FK>>
+--
+  UK (hash)
+}
+entity codigo_recuperacao {
+  * id : bigint <<PK>>
+--
+  * instituicao_id : bigint <<FK>>
+  * hash : char(64)
+    usado_em : timestamp with time zone
+  * usuario_id : bigint <<FK>>
+--
+  UK (usuario_id, hash)
+}
+entity setor {
+  * id : bigint <<PK>>
+--
+  * instituicao_id : bigint <<FK>>
+  * ativo : boolean
+    curso_id : bigint <<FK>>
+  * nome : text
+    semestre : integer
+--
+  UK (instituicao_id, nome)
+  UK ux_setor_lideranca (instituicao_id, curso_id, semestre) WHERE curso_id IS NOT NULL AND ativo
+  CK ck_setor_curso_e_semestre: (curso_id IS NULL) = (semestre IS NULL)
+  CK ck_setor_semestre: semestre BETWEEN 1 AND 12
+}
+entity categoria {
+  * id : bigint <<PK>>
+--
+  * instituicao_id : bigint <<FK>>
+  * ativa : boolean
+    descricao : text
+  * exemplos : text[]
+  * nome : text
+  * padrao : boolean
+--
+  UK (instituicao_id, nome)
+}
+entity curso {
+  * id : bigint <<PK>>
+--
+  * instituicao_id : bigint <<FK>>
+  * nome : text
+    setor_coordenacao_id : bigint <<FK>>
+--
+  UK (instituicao_id, nome)
+}
+entity resposta_pronta {
+  * id : bigint <<PK>>
+--
+  * instituicao_id : bigint <<FK>>
+  * setor_id : bigint <<FK>>
+  * texto : text
+  * titulo : text
+--
+  UK (setor_id, titulo)
+}
+
+
+
+note bottom of instituicao
+  Toda tabela, exceto instituicao, tem instituicao_id (FK para instituicao); essas ligações não são desenhadas.
+end note
+
+tipo_usuario ||--o{ usuario
+tipo_usuario ||--o{ tipo_usuario_funcao
+curso ||--o{ matricula
+usuario ||--o{ matricula
+setor ||--o{ atendente_setor
+usuario ||--o{ atendente_setor
+usuario ||--o{ token_acesso
+usuario ||--o{ codigo_recuperacao
+curso |o--o{ setor : curso_id
+setor |o--o{ curso : setor_coordenacao_id
+setor ||--o{ resposta_pronta
+
+@enduml

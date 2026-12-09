@@ -1,0 +1,100 @@
+@startchen modelo-conceitual-conhecimento-e-fluxos
+skinparam defaultFontSize 16
+skinparam ArrowFontSize 15
+skinparam ranksep 25
+skinparam nodesep 25
+
+entity ARTIGO {
+  Id <<key>>
+}
+entity VERSAO_ARTIGO {
+  Id <<key>>
+}
+entity DOCUMENTO {
+  Id <<key>>
+}
+entity VERSAO_DOCUMENTO {
+  Id <<key>>
+}
+entity TRECHO_FONTE {
+  Id <<key>>
+}
+entity AVISO_VALIDADE {
+  Id <<key>>
+}
+entity FLUXO {
+  Id <<key>>
+}
+entity VERSAO_FLUXO {
+  Id <<key>>
+}
+entity CAMINHO_FLUXO {
+  Id <<key>>
+}
+entity CONDICAO_CAMINHO {
+  Id <<key>>
+}
+entity ETAPA_FLUXO {
+  Id <<key>>
+}
+entity CATEGORIA {
+}
+entity CHAMADO {
+}
+entity SETOR {
+}
+
+relationship CLASSIFICA_ARTIGO {
+}
+relationship CLASSIFICA_DOCUMENTO {
+}
+relationship TEM_FLUXO {
+}
+relationship ORIGINA {
+}
+relationship VERSIONA_ARTIGO {
+}
+relationship VERSIONA_DOCUMENTO {
+}
+relationship VERSIONA_FLUXO {
+}
+relationship DIVIDE_ARTIGO {
+}
+relationship DIVIDE_DOCUMENTO {
+}
+relationship CONTEM_CAMINHO {
+}
+relationship EXIGE {
+}
+relationship PERCORRE {
+}
+relationship ATENDE_ETAPA {
+}
+
+CATEGORIA -(1,1)- CLASSIFICA_ARTIGO
+CLASSIFICA_ARTIGO -(0,n)- ARTIGO
+CATEGORIA -(1,1)- CLASSIFICA_DOCUMENTO
+CLASSIFICA_DOCUMENTO -(0,n)- DOCUMENTO
+CATEGORIA -(1,1)- TEM_FLUXO
+TEM_FLUXO -(0,1)- FLUXO
+CHAMADO -(0,1)- ORIGINA
+ORIGINA -(0,1)- ARTIGO
+ARTIGO -(1,1)- VERSIONA_ARTIGO
+VERSIONA_ARTIGO -(1,n)- VERSAO_ARTIGO
+DOCUMENTO -(1,1)- VERSIONA_DOCUMENTO
+VERSIONA_DOCUMENTO -(1,n)- VERSAO_DOCUMENTO
+FLUXO -(1,1)- VERSIONA_FLUXO
+VERSIONA_FLUXO -(1,n)- VERSAO_FLUXO
+VERSAO_ARTIGO -(0,1)- DIVIDE_ARTIGO
+DIVIDE_ARTIGO -(0,n)- TRECHO_FONTE
+VERSAO_DOCUMENTO -(0,1)- DIVIDE_DOCUMENTO
+DIVIDE_DOCUMENTO -(0,n)- TRECHO_FONTE
+VERSAO_FLUXO -(1,1)- CONTEM_CAMINHO
+CONTEM_CAMINHO -(0,n)- CAMINHO_FLUXO
+CAMINHO_FLUXO -(1,1)- EXIGE
+EXIGE -(0,n)- CONDICAO_CAMINHO
+CAMINHO_FLUXO -(1,1)- PERCORRE
+PERCORRE -(0,n)- ETAPA_FLUXO
+SETOR -(0,1)- ATENDE_ETAPA
+ATENDE_ETAPA -(0,n)- ETAPA_FLUXO
+@endchen

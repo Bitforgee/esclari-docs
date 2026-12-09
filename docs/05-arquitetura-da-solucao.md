@@ -106,55 +106,130 @@ As fontes editáveis das Figuras 5.1 a 5.7 estão em `src/diagramas/` (`arquitet
 
 ## Diagrama de classes
 
-A Figura 5.8 mostra as classes do domínio, com seus atributos, operações e associações. A classe VinculoCurso guarda o semestre do aluno em cada curso (premissa Q19), e a classe MensagemConversa aponta para a versão do artigo que foi exibida, o que preserva o histórico mesmo quando o artigo é editado depois (RF-209). Os tipos enumerados usados nos atributos estão no Quadro 5.1.
+O domínio do Esclari tem 32 classes, que correspondem a 34 tabelas do banco: a tabela de junção `atendente_setor` e a `tipo_usuario_funcao` não são classes, como se explica adiante. As 32 classes numa só figura ficariam ilegíveis, então o diagrama se divide em três, uma por área: acesso e cadastros, com 10 classes (Figura 5.8), conversa, chamado e envio, com 11 (Figura 5.9), e conhecimento e fluxos, com 11 (Figura 5.10). Quando uma associação alcança uma classe de outra área, a figura a repete como uma caixa só com o nome, sem atributos nem operações.
 
-Figura 5.8 — Diagrama de classes
+Toda classe, exceto Instituicao, pertence a uma instituição e tem o atributo `instituicaoId` (RNF-21). Para não desenhar 31 associações iguais, o atributo não aparece, e cada figura traz uma nota dizendo isso. Pelo mesmo motivo, os atributos que são chaves estrangeiras, os que terminam em `Id`, também ficam de fora: a ligação é a associação, com o papel e a multiplicidade. A única exceção é o `itemId` de AvisoValidade, que não é chave estrangeira: com o `tipo`, ele refere um artigo ou um documento. Os atributos são privados (-) e as operações são públicas (+). Cada operação vem de um caso de uso do Quadro 2.12 ou de uma transição do Quadro 2.6, e por isso o diagrama mostra o comportamento do domínio, e não só a estrutura das tabelas, como o professor pediu na aula de 07/10. Os tipos enumerados usados nos atributos estão no Quadro 5.1, mais adiante.
 
-![Diagrama de classes](diagramas/classes.png)
+A Figura 5.8 traz o acesso e os cadastros. Usuario tem um TipoDeUsuario, e o tipo guarda a lista de funções que libera (`funcoes`), entre os 13 códigos do Quadro 2.9; no banco, essa lista é a tabela `tipo_usuario_funcao`. Um Usuario atende em nenhum ou vários Setores, e um Setor tem vários atendentes: essa associação é a tabela de junção `atendente_setor`, que não é classe porque não tem atributo próprio. A Matricula liga o aluno a um Curso e guarda o semestre e, quando a importação do CSV os traz, o turno e a modalidade (premissa Q19, Quadro 1.4); o chamado copia esse semestre ao ser aberto. Um Setor pode coordenar cursos e, quando tem curso e semestre juntos, é a liderança de uma turma (nota da figura). TokenAcesso guarda o *hash* do link de uso único para criar ou refazer a senha (RF-102), e CodigoRecuperacao guarda os até 10 códigos da verificação em duas etapas (RF-103). Instituicao guarda o número do último chamado (`ultimoNumeroChamado`) e os sete prazos que cada instituição pode ajustar; os vazios valem os padrões do Quadro 2.11 (BR-J8). As operações são de Usuario, que define e troca a senha (UC-102 e UC-104), ativa e remove a verificação em duas etapas (UC-103), é desativado (UC-502, F13), recebe o tipo e os setores (UC-501) e ganha matrículas (UC-504), e de TipoDeUsuario, que redefine nome e funções (UC-503). Setor, Categoria, Curso e RespostaPronta só são criados e alterados (UC-505), e por isso não têm operação. Duas operações existem no código e não têm caso de uso no capítulo 02, o que as deixa fora do diagrama: descartar o rascunho de um fluxo e reativar um usuário.
 
-Fonte: elaborado pelos autores (2026).
+Figura 5.8 — Diagrama de classes: acesso e cadastros
 
-Quadro 5.1 — Tipos enumerados do diagrama de classes
-
-| Tipo | Valores |
-| --- | --- |
-| Papel | ALUNO, ATENDENTE, ADMINISTRADOR |
-| StatusArtigo | RASCUNHO, PUBLICADO, ARQUIVADO |
-| DesfechoConversa | RESOLVIDA_AUTOATENDIMENTO, ESCALADA, RECUSADA, ABANDONADA |
-| EstadoChamado | ABERTO, EM_ATENDIMENTO, AGUARDANDO_ALUNO, RESOLVIDO, FECHADO |
-| MotivoFechamento | CONFIRMADO, FECHADO_AUTOMATICAMENTE, CANCELADO |
-| TipoMensagem | RESPOSTA_PUBLICA, NOTA_INTERNA |
-| TipoDestino | SETOR_FIXO, COORDENACAO_DO_CURSO |
+![Diagrama de classes de acesso e cadastros: Instituicao, Usuario, TipoDeUsuario, Matricula, TokenAcesso, CodigoRecuperacao, Setor, Categoria, Curso e RespostaPronta](diagramas/classes-acesso-e-cadastros.png)
 
 Fonte: elaborado pelos autores (2026).
 
-Os atributos são privados (-) e as operações são públicas (+). Cada operação vem de um caso de uso ou de uma transição do Quadro 2.6, e por isso o diagrama mostra o comportamento do domínio, e não só a estrutura das tabelas, como o professor pediu na aula de 07/10. A classe Chamado concentra as mudanças de estado: assumir (UC-302, F2), responder e registrar nota interna (UC-207 e UC-303), resolver (UC-305, F5), confirmar ou rejeitar a resolução (UC-208, F7 e F6), cancelar (UC-209, F8), encaminhar (UC-306, F9), reclassificar (UC-308) e fechar automaticamente (UC-604). A classe Conversa recebe as mensagens do aluno, abre o chamado e registra o desfecho (UC-201, UC-203 e UC-601). A classe Artigo é editada, publicada e arquivada (UC-401 e UC-402). A classe RegraRoteamento define o setor de destino do chamado (UC-203, RF-501). A classe MensagemChamado recebe os anexos (UC-207 e UC-303), e a classe Usuario pode ser inativada (UC-502).
+A Figura 5.9 traz a conversa, o chamado e as filas de envio. A Conversa guarda as mensagens do aluno e as respostas do assistente (MensagemConversa). Cada resposta exibida fica com o texto, o que o modelo devolveu (`tipoDevolvido`), o tipo final, depois da conferência (`tipoFinal`), a categoria sugerida e as fontes citadas (CitacaoArtigo). Como as mensagens e as citações só recebem acréscimos, e a citação aponta para a versão do artigo, uma edição posterior do artigo não altera o histórico (RF-209, BR-B8). A citação tem ao menos uma de duas fontes, a versão do artigo ou o trecho de fonte (nota da figura), e `categoriaSugerida`, `categoriasAlternativas` e `trechosBuscados` guardam só identificadores, sem chave estrangeira. O Chamado tem composições com MensagemChamado (que recebe os Anexos) e com EventoChamado, e se liga ao Usuario em dois papéis, o solicitante e o responsável, e à Categoria em dois, a atual e a original, que é a categoria com que foi aberto e se mantém quando ele é reclassificado. Todo chamado nasce de exatamente uma conversa, e uma conversa gera no máximo um chamado (RF-307). A nota do Chamado registra a versão do registro, `xmin`, com que o banco recusa duas alterações simultâneas (RNF-20). EmailSaida e PushSaida são as filas de aviso ao aluno, e SubscricaoPush guarda o endereço do navegador de quem aceitou o Web Push (RNF-09). Nas associações com Usuario e Categoria que se repetem, o papel (solicitante, responsável, categoria, categoria original, aluno, autor, ator e dono) vai como nome da associação, no meio da linha, e não como rótulo da ponta, porque o PlantUML sobrepõe os rótulos de ponta quando várias associações chegam à mesma classe.
+
+O Chamado concentra as mudanças de estado do Quadro 2.6: assumir (UC-302, F2), responder como aluno (UC-207, F4) e como equipe (UC-303 e UC-304, F2 e F3), anotar (UC-303), resolver (UC-305, F5), confirmar e rejeitar a resolução (UC-208, F7 e F6), cancelar (UC-209, F8), encaminhar (UC-306, F9), subir de etapa (UC-307 e UC-605, F10), reclassificar (UC-308), marcar como duplicado (UC-309, F11) e devolver à fila (UC-502, F13). As rotinas do agendador também são operações do Chamado: fechar por inatividade (UC-604, F7), lembrar o aluno (UC-602), resolver por falta de resposta (UC-603, F12) e marcar o atraso avisado (UC-606). A Conversa recebe as mensagens do aluno, avalia a resposta e encerra (UC-201), transfere para um atendente (UC-203, F1) e é abandonada por inatividade (UC-601).
+
+Figura 5.9 — Diagrama de classes: conversa, chamado e envio
+
+![Diagrama de classes de conversa, chamado e envio: Conversa, MensagemConversa, CitacaoArtigo, AnexoConversa, Chamado, MensagemChamado, Anexo, EventoChamado, EmailSaida, SubscricaoPush e PushSaida](diagramas/classes-conversa-e-chamado.png)
+
+Fonte: elaborado pelos autores (2026).
+
+A Figura 5.10 traz o conhecimento e os fluxos. Artigo e Documento têm versões imutáveis (VersaoArtigo e VersaoDocumento, em composição) e uma validade; a situação da validade (`/situacao`, atributo derivado) é calculada na leitura e nunca gravada (BR-C7). Cada versão se divide em trechos (TrechoFonte), com o texto e o vetor que a busca do assistente usa; a nota da figura diz que o vetor tem 1536 dimensões e que cada trecho pertence a exatamente uma versão, de artigo ou de documento. AvisoValidade guarda o marco de validade já avisado (BR-C9) e refere o item por tipo e `itemId`, sem chave estrangeira, o que a dependência tracejada e a nota mostram. Um artigo pode nascer de um chamado, e só há um por chamado (BR-C10). Cada Categoria tem no máximo um Fluxo, com versões publicadas imutáveis e um único rascunho (BR-E6); a VersaoFluxo tem até 10 caminhos (CaminhoFluxo), com condições de curso, semestre, turno e modalidade (CondicaoCaminho), e cada caminho tem de 1 a 5 etapas (EtapaFluxo, RF-503). As operações são do Artigo, que ganha versão (UC-401), é ativado e arquivado (UC-402) e tem a validade renovada (UC-403); do Documento, que ganha versão e é arquivado (UC-404) e tem a validade renovada (UC-403); e do Fluxo, que salva o rascunho (UC-506) e o publica (UC-508).
+
+Figura 5.10 — Diagrama de classes: conhecimento e fluxos
+
+![Diagrama de classes de conhecimento e fluxos: Artigo, VersaoArtigo, Documento, VersaoDocumento, TrechoFonte, AvisoValidade, Fluxo, VersaoFluxo, CaminhoFluxo, CondicaoCaminho e EtapaFluxo](diagramas/classes-conhecimento-e-fluxos.png)
+
+Fonte: elaborado pelos autores (2026).
+
+O Quadro 5.1 reúne os 20 tipos enumerados das três figuras, com o atributo que cada um tipa e os valores que o código aceita. A coluna "Garantia" diz o que impõe o valor: a API, quando só a aplicação o valida, ou o banco, quando há uma restrição CHECK ou um índice. As funções são as 13 do Quadro 2.9 e não se repetem aqui.
+
+Quadro 5.1 — Tipos enumerados dos diagramas de classes
+
+| Tipo | Atributo | Valores | Garantia |
+| --- | --- | --- | --- |
+| SistemaDoTipo | `tipo_usuario.sistema` | ALUNO, GESTOR, ATENDENTE; vazio nos tipos criados pela instituição | API; o banco só impede dois tipos do mesmo sistema na instituição (índice único parcial) |
+| Funcao | `tipo_usuario_funcao.funcao` | Os 13 códigos de função do Quadro 2.9 | API; o banco só impede repetir a função no mesmo tipo (índice único) |
+| SituacaoDaMatricula | `matricula.situacao` | ATIVA, INATIVA | API; só a importação do CSV a valida |
+| Turno | `matricula.turno` | MATUTINO, VESPERTINO, NOTURNO, INTEGRAL | Banco: CHECK `ck_matricula_turno` |
+| Modalidade | `matricula.modalidade` | PRESENCIAL, SEMIPRESENCIAL, EAD | Banco: CHECK `ck_matricula_modalidade` |
+| EstadoChamado | `chamado.estado` | ABERTO, EM_ATENDIMENTO, AGUARDANDO_ALUNO, RESOLVIDO, FECHADO | API; só as transições do Quadro 2.6 (BR-F1) |
+| MotivoFechamento | `chamado.motivo_fechamento` | CONFIRMADO, CANCELADO, DUPLICADO, FECHADO_AUTOMATICAMENTE | API |
+| OrigemCategoria | `chamado.origem_categoria` | IA, ALUNO, ARTIGO, PADRAO | API |
+| TipoMensagem | `mensagem_chamado.tipo` | PUBLICA, NOTA | API |
+| TipoEvento | `evento_chamado.tipo` | CRIACAO, TRANSICAO, ATRIBUICAO, LEMBRETE, NOTA, RESPOSTA, ANEXO, ENCAMINHAMENTO, RECLASSIFICACAO, SUBIDA | API |
+| DesfechoConversa | `conversa.desfecho` | RESOLVIDA_AUTOATENDIMENTO, TRANSFERIDA, ENCERRADA_PELO_ALUNO, ABANDONADA | API |
+| AutorMensagem | `mensagem_conversa.autor` | ALUNO, ASSISTENTE | API |
+| TipoDeResposta | `mensagem_conversa.tipo_devolvido` e `tipo_final` | `resposta`, `pergunta`, `sem_base`, `transferir`, `fora_do_escopo` (minúsculas no código) | API |
+| EstadoArtigo | `artigo.estado` | RASCUNHO, ATIVO, ARQUIVADO | API |
+| EstadoDocumento | `documento.estado` | ATIVO, ARQUIVADO | API |
+| TipoDeItem | `aviso_validade.tipo` | ARTIGO, DOCUMENTO | API |
+| MarcoDeValidade | `aviso_validade.marco` | EM_30_DIAS, EM_7_DIAS, VENCIDO | API |
+| SituacaoDaValidade | Derivado de `valido_ate` | VIGENTE, VENCE_EM_BREVE, VENCIDO | Não é gravada; calculada na leitura (BR-C7) |
+| DestinoDaEtapa | `etapa_fluxo.destino` | SETOR, COORDENACAO_CURSO, LIDERANCA_SEMESTRE | API |
+| AtributoDaCondicao | `condicao_caminho.atributo` | CURSO, SEMESTRE, TURNO, MODALIDADE | Banco: CHECK `ck_condicao_caminho_atributo` |
+
+Fonte: elaborado pelos autores (2026).
 
 ## Modelo conceitual
 
-Os dois modelos de dados a seguir, o conceitual e o lógico, usam notação de ER (Chen no conceitual, pé de galinha no lógico) e não são UML; o diagrama de classes da Figura 5.8 é o desenho UML do mesmo domínio.
+Os dois modelos de dados a seguir, o conceitual e o lógico, usam notação de ER (Chen no conceitual, pé de galinha no lógico) e não são UML; o diagrama de classes das Figuras 5.8 a 5.10 é o desenho UML do mesmo domínio.
 
-A Figura 5.9 traz o modelo conceitual de dados, na notação de Chen: as entidades são retângulos, os relacionamentos são losangos e o atributo identificador de cada entidade aparece sublinhado. A cardinalidade fica no formato (mínimo, máximo), junto da entidade a que se refere. Nele, cada conversa gera no máximo um chamado, cada chamado fica em exatamente um setor e cada artigo tem uma ou mais versões. Para ficar coerente com o diagrama de classes e com o modelo lógico, o modelo também registra quem atualizou cada versão de artigo (ATUALIZA), quem escreveu cada mensagem do chamado (ESCREVE), quem executou cada evento do histórico (EXECUTA) e a categoria com que o chamado foi aberto (ENQUADRA_NA_ABERTURA), que se mantém quando ele é reclassificado. Para manter a figura legível, os demais atributos aparecem no diagrama de classes (Figura 5.8) e no modelo lógico (Figura 5.10).
+O modelo conceitual segue a mesma divisão em três áreas, nas Figuras 5.11, 5.12 e 5.13, e está na notação de Chen: as entidades são retângulos, os relacionamentos são losangos e o identificador de cada entidade aparece sublinhado (o `Id`, ou o `Numero` no chamado). Para a figura caber, cada entidade traz só o identificador, e os demais atributos estão no diagrama de classes e no modelo lógico. As entidades de outra área aparecem sem o identificador, e é assim que se distinguem das da própria área. Como no diagrama de classes, `instituicao_id` não é desenhado.
 
-Figura 5.9 — Modelo conceitual de dados
+A cardinalidade tem o formato (mínimo, máximo), e o par ao lado de uma entidade diz quantas ocorrências dela se ligam a uma ocorrência da outra entidade. Em TIPO_USUARIO –(1,1)– CLASSIFICA –(0,n)– USUARIO, cada usuário tem exatamente um tipo, e um tipo pode ter nenhum ou vários usuários. O mínimo vem de a chave estrangeira ser obrigatória ou não, e o máximo 1 do lado oposto vem de um índice único na chave estrangeira. O mínimo 1 do lado "muitos", como (1,n), só aparece onde o diagrama de classes já diz 1..*, que é a conversa e as suas mensagens e o artigo, o documento e o fluxo com as suas versões, e vem de regra da API, e não do banco.
 
-![Modelo conceitual de dados na notação de Chen](diagramas/modelo-conceitual.png)
+Na Figura 5.11, o relacionamento ATENDE é o muitos-para-muitos entre USUARIO e SETOR (a tabela `atendente_setor` não é uma entidade), COORDENA liga o SETOR aos cursos que ele coordena, e LIDERA_TURMA, com o atributo `Semestre`, liga o curso e o semestre ao setor da liderança. A tabela `tipo_usuario_funcao` não aparece, porque as funções do tipo são um atributo multivalorado, que está no diagrama de classes.
+
+Figura 5.11 — Modelo conceitual de dados: acesso e cadastros
+
+![Modelo conceitual de acesso e cadastros na notação de Chen](diagramas/modelo-conceitual-acesso-e-cadastros.png)
+
+Fonte: elaborado pelos autores (2026).
+
+Na Figura 5.12, cada conversa gera no máximo um chamado (GERA, RF-307), e cada chamado fica em exatamente um setor (ESTA_EM). SOLICITA e ASSUME ligam o CHAMADO ao usuário que o abriu e ao que o atende. ENQUADRA e ENQUADRA_NA_ABERTURA o ligam à categoria atual e à categoria com que foi aberto, que se mantém quando ele é reclassificado. A CITACAO_ARTIGO refere uma versão de artigo (REFERE_VERSAO) ou um trecho de fonte (REFERE_TRECHO), as duas opcionais; a regra "ao menos uma" está na Figura 5.9. EMAIL_SAIDA, a fila de e-mails, não tem relacionamento.
+
+Figura 5.12 — Modelo conceitual de dados: conversa, chamado e envio
+
+![Modelo conceitual de conversa, chamado e envio na notação de Chen](diagramas/modelo-conceitual-conversa-e-chamado.png)
+
+Fonte: elaborado pelos autores (2026).
+
+Na Figura 5.13, VERSIONA_ARTIGO, VERSIONA_DOCUMENTO e VERSIONA_FLUXO ligam cada item às suas versões, e cada trecho de fonte pertence a uma versão de artigo (DIVIDE_ARTIGO) ou de documento (DIVIDE_DOCUMENTO). Cada categoria tem no máximo um fluxo (TEM_FLUXO), e um chamado dá origem a no máximo um artigo (ORIGINA, BR-C10). A ETAPA_FLUXO fica num caminho (PERCORRE) e aponta o setor de destino quando o destino é um setor fixo (ATENDE_ETAPA). AVISO_VALIDADE não tem relacionamento, porque refere o item por tipo e identificador. Os limites de 10 caminhos por fluxo e de 5 etapas por caminho (RF-503) ficam no texto, e não na figura.
+
+Figura 5.13 — Modelo conceitual de dados: conhecimento e fluxos
+
+![Modelo conceitual de conhecimento e fluxos na notação de Chen](diagramas/modelo-conceitual-conhecimento-e-fluxos.png)
 
 Fonte: elaborado pelos autores (2026).
 
 ## Modelo lógico
 
-A Figura 5.10 mostra o modelo lógico para o banco de dados PostgreSQL, com as chaves primárias (PK), estrangeiras (FK) e únicas (UK). Os relacionamentos muitos-para-muitos do modelo conceitual viraram as tabelas `aluno_curso` e `atendente_setor`, e os perfis do usuário ficam na tabela `usuario_papel`. Algumas regras dos requisitos ficam garantidas pelo próprio banco. O número do chamado é único e gerado por sequência (RF-306). A chave única em `chamado.conversa_id` impede que uma conversa tenha mais de um chamado (RF-307). Um índice único parcial sobre `setor.triagem` impede que exista mais de um setor de triagem (RF-502).
+As Figuras 5.14, 5.15 e 5.16 mostram o modelo lógico para o banco de dados PostgreSQL, uma figura por área, com as 34 tabelas do MVP: 12, 11 e 11. As colunas, os tipos e a obrigatoriedade vêm do estado final do banco do produto, e não de um modelo desenhado à parte. Cada tabela lista as colunas com o tipo, e o asterisco marca as colunas obrigatórias (NOT NULL). Abaixo da linha vêm as chaves únicas (UK), com o filtro quando são parciais, e as restrições CHECK (CK), com o nome que têm no banco; as colunas usadas para detectar alteração simultânea levam a marca «token de concorrência». Cada chave estrangeira tem a sua própria ligação, na notação pé de galinha: o lado da tabela referenciada mostra se a referência é obrigatória ou opcional, e o outro lado mostra quantas linhas podem apontar para ela, no máximo uma quando a chave estrangeira tem índice único, como em `chamado.conversa_id`. Quando duas ligações unem as mesmas tabelas, a linha traz o nome da coluna, como `solicitante_id` e `responsavel_id` ou `categoria_id` e `categoria_original_id`, em `chamado`.
 
-Cada tabela lista as colunas com o tipo, e o asterisco marca as colunas obrigatórias (NOT NULL). Cada chave estrangeira tem a sua própria ligação, na notação pé de galinha: o lado da tabela referenciada mostra se a referência é obrigatória ou opcional, e o outro lado mostra quantas linhas podem apontar para ela. Quando duas ligações unem as mesmas tabelas, a linha traz o nome da coluna, como `solicitante_id` e `responsavel_id` ou `categoria_id` e `categoria_original_id`, em `chamado`.
+Uma exceção simplifica a leitura: toda tabela, menos `instituicao`, tem a coluna `instituicao_id`, e as 33 ligações para `instituicao` não são desenhadas; cada figura traz uma nota dizendo isso. Uma tabela de outra área que uma ligação alcança aparece só com a chave primária e a marca «outra figura».
 
-Figura 5.10 — Modelo lógico de dados
+Figura 5.14 — Modelo lógico de dados: acesso e cadastros
 
-![Modelo lógico de dados para o PostgreSQL, com uma ligação por chave estrangeira](diagramas/modelo-logico.png)
+![Modelo lógico de acesso e cadastros para o PostgreSQL, com uma ligação por chave estrangeira](diagramas/modelo-logico-acesso-e-cadastros.png)
 
 Fonte: elaborado pelos autores (2026).
 
-As fontes editáveis dos diagramas, em PlantUML, ficam em `src/diagramas/`: `classes.puml`, `modelo-conceitual.puml` e `modelo-logico.puml`.
+Figura 5.15 — Modelo lógico de dados: conversa, chamado e envio
+
+![Modelo lógico de conversa, chamado e envio para o PostgreSQL, com uma ligação por chave estrangeira](diagramas/modelo-logico-conversa-e-chamado.png)
+
+Fonte: elaborado pelos autores (2026).
+
+Figura 5.16 — Modelo lógico de dados: conhecimento e fluxos
+
+![Modelo lógico de conhecimento e fluxos para o PostgreSQL, com uma ligação por chave estrangeira](diagramas/modelo-logico-conhecimento-e-fluxos.png)
+
+Fonte: elaborado pelos autores (2026).
+
+Algumas regras dos requisitos ficam garantidas pelo próprio banco. O número do chamado é único por instituição (`instituicao_id` e `numero`) e sai do contador `ultimo_numero_chamado` da instituição, que sobe na mesma transação da abertura; ele não vem de uma sequência do banco (RF-306, BR-D5). A chave única em `chamado.conversa_id` impede que uma conversa tenha mais de um chamado, até quando dois pedidos chegam juntos (RF-307). O CPF e o e-mail do usuário são únicos por instituição. Cada categoria tem um só fluxo (`ux_fluxo_categoria`) e cada fluxo tem um só rascunho (`ux_versao_rascunho`) (BR-E6); cada versão tem um só caminho padrão (`ux_caminho_fluxo_padrao`), e um chamado dá origem a no máximo um artigo (BR-C10). Duas pessoas que alteram o mesmo chamado ao mesmo tempo são separadas pela versão do registro, a coluna `xmin` (RNF-20), e `versao_fluxo.publicada_em` e `push_saida.enviado_em` também são tokens de concorrência. A busca do assistente usa a coluna `trecho_fonte.embedding`, do tipo `vector(1536)`, com um índice HNSW por distância de cosseno. Gatilhos do banco recusam alteração e exclusão nas sete tabelas de histórico (`mensagem_conversa`, `citacao_artigo`, `versao_artigo`, `mensagem_chamado`, `evento_chamado`, `anexo` e `versao_documento`, RNF-06), deixam o trecho de fonte mudar só no vetor ainda vazio e nas tentativas e impedem a troca do `slug` da instituição. Esses gatilhos são criados por SQL nas migrações do banco e por isso não aparecem nas figuras.
+
+O que não é garantia do banco é da API: o filtro global por instituição e a recusa de gravar registro de outra (RNF-21), a validação do CPF, os limites da descrição (300 caracteres) e dos exemplos (5, de até 120 caracteres cada) da categoria, a existência de uma única categoria padrão, que não é renomeada nem desativada, a situação da matrícula (ATIVA ou INATIVA, que só a importação do CSV valida) e as enumerações marcadas "API" no Quadro 5.1. A tabela `etapa_fluxo` guarda duas chaves, `caminho_fluxo_id` e `versao_fluxo_id`, e o modelo conceitual só liga a etapa ao caminho, porque a versão se obtém por ele.
+
+O banco não tem coluna nem índice de triagem. "Triagem" é só o nome do setor de partida que o produto cria junto com a instituição, para receber o fluxo geral de "Não classificado" (RF-502).
+
+Nove tabelas do banco ficam fora das figuras: `operador_plataforma` e `auditoria_plataforma` (a área do operador da plataforma), `plataforma_moodle`, `vinculo_moodle` e `lti_lancamento` (a entrada pelo Moodle), `token_mcp` (o acesso por MCP), `configuracao_ia` (a troca do provedor de IA por instituição) e `imagem_instituicao` (a aparência da instituição). Em `instituicao`, as 11 colunas de aparência (nome curto, cor, textos de entrada e do assistente e contato) também ficam de fora. A tabela `usuario_papel` é legada: o código ainda a declara, mas a API não a lê nem a grava. Todas estão fora do recorte do MVP e serão descritas no anexo "Além do MVP", que o fechamento da documentação cria.
+
+As fontes editáveis dos diagramas, em PlantUML, ficam em `src/diagramas/`: `classes-acesso-e-cadastros.puml`, `classes-conversa-e-chamado.puml`, `classes-conhecimento-e-fluxos.puml`, `modelo-conceitual-acesso-e-cadastros.puml`, `modelo-conceitual-conversa-e-chamado.puml`, `modelo-conceitual-conhecimento-e-fluxos.puml`, `modelo-logico-acesso-e-cadastros.puml`, `modelo-logico-conversa-e-chamado.puml` e `modelo-logico-conhecimento-e-fluxos.puml`, com os PNG de mesmo nome em `docs/diagramas/`.
 
 ## Tecnologias utilizadas
 
