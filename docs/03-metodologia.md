@@ -9,9 +9,9 @@ O grupo usa o Git e o GitHub. Até 20/10/2026, o projeto ficava em dois reposit�
 - `prototipo-v1-one`: documentação de requisitos, pesquisas, roadmap e o protótipo visual navegável;
 - `One`: esta documentação e o código do produto, com o front-end em React e a API REST em ASP.NET Core. <!-- nome-antigo: histórico -->
 
-Em 20/10/2026, os dois foram reunidos neste repositório, organizado como o modelo de projeto integrador da PUC Minas: a documentação em `docs/`, o código em `src/` e as apresentações em `presentation/`. O histórico de commits do repositório `One` foi preservado. O protótipo entrou na versão publicada (commit `e10c6d3` de `prototipo-v1-one`), e aquele repositório continua publicando o site do protótipo. <!-- nome-antigo: histórico -->
+Em 20/10/2026, os dois foram reunidos neste repositório, organizado como o modelo de projeto integrador da PUC Minas: a documentação em `docs/`, o código em `src/` e as apresentações em `presentation/`. O histórico de commits do repositório `One` foi preservado. A primeira versão do grupo foi um protótipo visual navegável, que entrou neste repositório pela versão que estava publicada (commit `e10c6d3` de `prototipo-v1-one`); o produto o substituiu, e o site dele está fora do ar. <!-- nome-antigo: histórico -->
 
-Depois, o código do produto saiu deste repositório e hoje fica em [Bitforgee/Esclari](https://github.com/Bitforgee/Esclari). Este repositório guarda a documentação (`docs/`), as fontes dos diagramas (`src/diagramas/`), o protótipo histórico (`src/prototipo/`) e as apresentações (`presentation/`).
+Depois, o código do produto saiu deste repositório e hoje fica em [Bitforgee/Esclari](https://github.com/Bitforgee/Esclari). Este repositório guarda a documentação (`docs/`), as fontes dos diagramas (`src/diagramas/`) e as apresentações (`presentation/`).
 
 O Manual do PEI IV pede a entrega do software em mídia física e/ou em repositório público Git; o grupo usa o GitHub.
 
@@ -25,7 +25,7 @@ Quadro 3.1 — Regras do Git nos dois repositórios
 | --- | --- | --- |
 | Branch de trabalho | `main`, sem branch por funcionalidade (AD-043) | `main` |
 | Revisão | Verificação independente por um agente que não escreveu o código; não há pull request | O dono revisa a proposta antes da aplicação, e o subagente `spec-reviewer` confere o resultado contra a proposta |
-| Mensagem de commit | Conventional Commits (CONVENTIONAL COMMITS, [s. d.]), com o resumo em inglês: `<tipo>(<escopo>): <resumo>`, com os tipos `feat`, `fix`, `refactor`, `test`, `docs` e `chore` | O mesmo formato, com o escopo opcional; os escopos em uso são `figuras`, `src`, `presentation` e `prototipo` |
+| Mensagem de commit | Conventional Commits (CONVENTIONAL COMMITS, [s. d.]), com o resumo em inglês: `<tipo>(<escopo>): <resumo>`, com os tipos `feat`, `fix`, `refactor`, `test`, `docs` e `chore` | O mesmo formato, com o escopo opcional; os escopos em uso são `figuras`, `src` e `presentation` |
 | Commit e envio | O commit local é livre depois que o plano foi aprovado; `git push`, merge na `main`, deploy e dado de produção só com o "ok" explícito do dono | `git push`, deploy e acesso à produção só com o "ok" explícito do dono |
 | Segredos e dados pessoais | Nunca ler, imprimir ou versionar `.env`, chaves e tokens; nunca usar CPF, nome ou matrícula reais em teste, registro ou commit | A mesma regra, e os dados pessoais de alunos nunca vão para a documentação |
 
@@ -70,7 +70,7 @@ Quadro 3.3 — Fases do projeto
 | Fase | Nome | Objetivo | Critério de saída |
 | --- | --- | --- | --- |
 | 1 | Descoberta | Provar que o problema existe, com números, e obter os dados do piloto. | Responder, com evidência: quem é o primeiro usuário, quais as cinco principais demandas, como são resolvidas hoje e qual melhoria mensurável o Esclari deve produzir sobre uma baseline medida. |
-| 2 | Validação | Testar o fluxo com usuários reais antes de escrever código, com um protótipo navegável. | Requisitos sem perguntas abertas e marcados como acordados; protótipo testado e ajustado. |
+| 2 | Validação | Testar o fluxo com usuários reais antes de escrever código. | Requisitos sem perguntas abertas e marcados como acordados; fluxo testado e ajustado. |
 | 3 | MVP | Fazer o fluxo completo funcionar de ponta a ponta (fatia vertical). | Critérios de aceite AC1 a AC9 passando; verificação do repositório passando. |
 | 4 | Piloto | Usar o Esclari na Univag, com uma coordenação, um ou dois cursos (ADS), três setores, 10 a 30 artigos, dois a cinco atendentes e um grupo controlado de alunos. | Saber se o aluno preferiu o Esclari, se a coordenação recebeu menos perguntas repetitivas e quais funções não foram usadas ou foram pedidas, com comparação antes e depois. |
 | 5 | Validação de produto | Evoluir com base na evidência do piloto, uma melhoria por vez, e incluir mais cursos. | Não definido no roadmap. |
@@ -114,7 +114,7 @@ Fonte: elaborado pelos autores (2026), com base nos dois repositórios em 09/12/
 
 As decisões ficam em `openspec/decisoes.md`, no repositório do código, uma por linha, com a data e o motivo; uma decisão ativa vale mais do que o código antigo, e uma decisão nova substitui a anterior por escrito, como o AD-043 fez com o AD-039. As mudanças desta documentação ficam em `openspec/changes/archive/` deste repositório.
 
-Cada repositório tem um check obrigatório (`.claude/cctk.json`) que roda sozinho ao fim de cada turno com edição. No código, ele roda o build do .NET e a checagem de tipos do front-end, e não roda os testes, que se rodam à parte. Nesta documentação, ele roda `node .claude/scripts/check-docs.mjs`, com cinco etapas: se os diagramas alterados têm o PNG gerado, se o nome antigo do produto aparece fora do histórico, se o protótipo passa nos testes quando muda, se os identificadores de requisitos e de casos de uso citados existem no capítulo 2 e se os diagramas de estados e de classes seguem o padrão da UML 2.5.1. Só se diz que algo está pronto com o check passando.
+Cada repositório tem um check obrigatório (`.claude/cctk.json`) que roda sozinho ao fim de cada turno com edição. No código, ele roda o build do .NET e a checagem de tipos do front-end, e não roda os testes, que se rodam à parte. Nesta documentação, ele roda `node .claude/scripts/check-docs.mjs`, com cinco etapas: se os diagramas alterados têm o PNG gerado, se o nome antigo do produto aparece fora do histórico, se o protótipo antigo passa nos testes quando muda, se os identificadores de requisitos e de casos de uso citados existem no capítulo 2 e se os diagramas de estados e de classes seguem o padrão da UML 2.5.1. Só se diz que algo está pronto com o check passando.
 
 O acompanhamento segue as exigências do PEI IV: um relatório semanal no AVA, no modelo do Apêndice G do Manual do PEI IV, e ao menos um integrante em cada aula. As atas de reunião ficam em `docs/acompanhamento/atas/`.
 
@@ -129,7 +129,6 @@ Quadro 3.6 — Ferramentas
 | Ferramenta | Uso no projeto |
 | --- | --- |
 | GitHub | Hospedagem dos repositórios `Bitforgee/Esclari` (código) e `Bitforgee/esclari-docs` (documentação). |
-| GitHub Actions e GitHub Pages | O workflow `deploy-pages.yml` do repositório `prototipo-v1-one` publica a pasta `prototipo-visual/` no GitHub Pages a cada push na `main` que altere o protótipo. |
 | OpenSpec | Propostas, tarefas, verificação e arquivamento das mudanças, nos dois repositórios (FISSION-AI, 2025). |
 | Claude Code e outros agentes de IA | Escrevem e conferem código e documentação, instruídos pelo `AGENTS.md` de cada repositório; o do código é lido também pelo opencode e pelo Codex. |
 | .NET 10 e ASP.NET Core | API do produto, com minimal APIs, EF Core 10 e Npgsql; testes com xUnit v3. |
@@ -140,11 +139,11 @@ Quadro 3.6 — Ferramentas
 | Playwright | Testes de ponta a ponta do produto. |
 | PlantUML local em Docker | Diagramas. O arquivo-fonte (`.puml`) fica em `src/diagramas/`, e o PNG de mesmo nome, em `docs/diagramas/`, é gerado no servidor local (porta 8085), pelo MCP `plantuml` ou por `curl`. |
 | AVA | Entregas do PEI IV e relatórios semanais. |
-| Node.js e Google Chrome | O check desta documentação, o servidor estático e as suítes de teste do protótipo. Os testes do protótipo usam só a biblioteca padrão do Node e o Chrome instalado, sem dependências externas. |
+| Node.js | Roda o check desta documentação (`.claude/scripts/check-docs.mjs`). |
 | Editor de código | [a preencher — grupo] |
 | Comunicação do grupo | [a preencher — grupo] |
 
-Fonte: elaborado pelos autores (2026), com base nos arquivos `AGENTS.md` e `docker-compose.yml` dos repositórios do código e desta documentação e nos READMEs dos repositórios `prototipo-v1-one` e `One`. <!-- nome-antigo: histórico -->
+Fonte: elaborado pelos autores (2026), com base nos arquivos `AGENTS.md` e `docker-compose.yml` dos repositórios do código e desta documentação e no README do repositório `One`. <!-- nome-antigo: histórico -->
 
 ## Cronograma
 

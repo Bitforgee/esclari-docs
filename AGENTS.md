@@ -10,7 +10,7 @@ com protocolo, encaminhado ao setor certo. Projeto Extensionista Integrador IV (
 - Documentação (o grosso do repo): capítulos `docs/00-*.md` a `docs/13-*.md`, índice em `docs/README.md`
 - Diagramas: fontes PlantUML em `src/diagramas/*.puml`; os PNG em `docs/diagramas/` são gerados a partir delas
 - Código do produto (API e front-end): repositório `Bitforgee/Esclari` (https://github.com/Bitforgee/Esclari), fora deste repo
-- Protótipo (registro histórico): HTML, CSS e JS puros com Bootstrap, dados simulados — `src/prototipo/` (publicado no GitHub Pages)
+- Protótipo antigo, fora do ar, sem manutenção: `src/prototipo/`
 - Repositório: `Bitforgee/esclari-docs` (GitHub) · Branch principal: `main`
 
 ## Comandos (rode para verificar; não presuma que funciona)
@@ -19,10 +19,10 @@ com protocolo, encaminhado ao setor certo. Projeto Extensionista Integrador IV (
 |---|---|
 | Check do repositório | `node .claude/scripts/check-docs.mjs` (diagramas alterados, nome antigo, IDs de requisitos e de casos de uso, padrão UML 2.5.1 dos diagramas de estados e de classes e, se ele mudar, o protótipo) |
 | PNG de um diagrama | `curl -X POST --data-binary @src/diagramas/<nome>.puml -H "Content-Type: text/plain; charset=utf-8" http://localhost:8085/png -o docs/diagramas/<nome>.png` |
-| Protótipo | `node src/prototipo/tests/static-server.mjs 4178` e, com ele no ar, `node src/prototipo/tests/run-headless.mjs` e `smoke-app.mjs` (precisam de Chrome ou Edge) |
+| Protótipo antigo (só se alterar `src/prototipo/`) | `node src/prototipo/tests/static-server.mjs 4178` e, com ele no ar, `node src/prototipo/tests/run-headless.mjs` e `smoke-app.mjs` (precisam de Chrome ou Edge) |
 
 O check obrigatório está em `.claude/cctk.json` (`node .claude/scripts/check-docs.mjs`) e roda sozinho ao fim de cada turno
-com edição. Com `.puml` alterado, ele precisa do PlantUML local na porta 8085. Os demais testes do protótipo estão em `src/README.md`.
+com edição. Com `.puml` alterado, ele precisa do PlantUML local na porta 8085.
 
 ## Como trabalhar aqui
 
@@ -36,7 +36,7 @@ Em qualquer caminho, só diga "pronto" com o check passando, e mostre a saída.
 ## Convenções
 - Documentação, README e textos de tela em português do Brasil; código (identificadores) em inglês.
 - Diagrama novo ou alterado: edite o `.puml` em `src/diagramas/` e gere o PNG com o mesmo nome em `docs/diagramas/`. Nunca edite só o PNG.
-- Commits (Conventional Commits, resumo em inglês): `<tipo>(<escopo opcional>): <resumo>`. Escopos em uso: `figuras`, `src`, `presentation`, `prototipo`.
+- Commits (Conventional Commits, resumo em inglês): `<tipo>(<escopo opcional>): <resumo>`. Escopos em uso: `figuras`, `src`, `presentation`.
 
 ## Fontes de verdade (consulte antes de chutar uma API)
 - Bibliotecas e frameworks → MCP `context7`

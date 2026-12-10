@@ -1,12 +1,12 @@
 # Registro de testes de usabilidade
 
-Este capítulo vai registrar os resultados dos testes de usabilidade planejados no capítulo anterior. **Até 16/10/2026, nenhum teste de usabilidade foi executado.** Os quadros abaixo são modelos, que o grupo preenche depois de cada sessão.
+Este capítulo vai registrar os resultados dos testes de usabilidade planejados no capítulo anterior. **Até 09/12/2026, os arquivos do projeto não registram nenhum teste de usabilidade executado.** Os quadros abaixo são modelos, que o grupo preenche depois de cada sessão.
 
 ## Perfil dos participantes
 
 Os participantes são identificados só como P1, P2 e assim por diante, para atender à LGPD.
 
-Perfil de cada participante (grupo, perfil no protótipo e familiaridade com tecnologia): [a preencher pelo grupo].
+Perfil de cada participante (grupo, perfil no Esclari e familiaridade com tecnologia): [a preencher pelo grupo].
 
 ## Registro por cenário
 

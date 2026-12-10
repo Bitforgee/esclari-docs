@@ -64,13 +64,18 @@ O grupo respondeu que o primeiro produto mínimo viável vai cobrir as dúvidas 
 
 O professor aprovou a proposta: disse que ela ficou boa e, ao encerrar a aula, que as propostas estavam ficando muito boas e que a próxima etapa é a execução.
 
-## Apresentação do protótipo inicial
+## Slides do pitch do produto
 
-Os slides da apresentação do protótipo inicial, de 14/10/2026, estão em [`presentation/2026-10-14-prototipo-inicial/`](../presentation/2026-10-14-prototipo-inicial/One_Apresentacao_Prototipo.pdf), em PDF e em [HTML](../presentation/2026-10-14-prototipo-inicial/slides.html). Eles mostram o problema, os três perfis, o fluxo principal e as telas do protótipo publicado. A lista de todas as apresentações fica em [`presentation/README.md`](../presentation/README.md).
+Os slides do pitch do Esclari estão em PDF, no Drive do grupo, na pasta "0 Inbox". Há duas versões:
+
+- `esclari-pitch.pdf`: o pitch da pré-banca, de novembro de 2026, com 11 slides. Mostra para quem é o produto (com dados do Censo da Educação Superior 2024, do Inep/MEC), a dor do aluno e a da instituição, os três passos do Esclari (o aluno pergunta, a IA responde com fonte e um atendente assume), o que o produto traz para o aluno, para a equipe e para a gestão, a comparação com WhatsApp e e-mail e com um *chatbot* genérico, as garantias de confiança, a situação do produto e o modelo de receita, que é a assinatura por instituição;
+- `pitch-esclari-v3.pdf`: a terceira versão, de 09/12/2026. Parte do que a coordenação da Univag contou na entrevista (as mensagens recebidas em uma semana, por canal, e o tempo de cada demanda) e dos dados de evasão do ensino superior privado do Instituto Semesp. Compara o Esclari com o sistema de chamados e com o *chatbot* genérico, usa o caso Moffatt v. Air Canada para mostrar o risco de uma resposta errada, explica que o assistente só responde quando a fonte confere, mostra o caminho do aluno ao líder de semestre e deste à coordenação, trata de privacidade e de arquitetura e termina no próximo passo: um piloto com o curso de ADS, medindo com alunos reais. Os próprios slides dizem que ainda não há resultados de uso real.
+
+A versão 3 diz que a Univag é a primeira instituição e que o Esclari está no ar em `esclari.com.br/univag`. Este documento registra a afirmação dos slides e não a verificou. Os PDFs não estão versionados neste repositório. Link de acesso aos slides: [a preencher — grupo]. A lista das outras apresentações do grupo fica em [`presentation/README.md`](../presentation/README.md).
 
 ## Apresentação do produto
 
-O produto que o grupo apresenta na Feira de Projetos é o Esclari, e não mais o protótipo: o código está em [Bitforgee/Esclari](https://github.com/Bitforgee/Esclari), e o que ele faz está descrito nos capítulos [Especificação do projeto](02-especificacao-do-projeto.md) e [Programação de funcionalidades](07-programacao-de-funcionalidades.md). O que o código já traz além do produto mínimo viável está no [Apêndice A](apendice-a-alem-do-mvp.md). O repositório do código registra que a Esclari é apresentada na feira em 09/12/2026 e que a mudança `marca-univag-na-producao`, ainda aberta naquele repositório, prepara para essa apresentação a identidade da UNIVAG. Onde a aplicação roda na feira e o endereço dela: [a preencher — grupo].
+O produto que o grupo apresenta na Feira de Projetos é o Esclari. O código está em [Bitforgee/Esclari](https://github.com/Bitforgee/Esclari), e o que ele faz está descrito nos capítulos [Especificação do projeto](02-especificacao-do-projeto.md) e [Programação de funcionalidades](07-programacao-de-funcionalidades.md). O que o código já traz além do produto mínimo viável está no [Apêndice A](apendice-a-alem-do-mvp.md). O repositório do código registra que a Esclari é apresentada na feira em 09/12/2026 e que a mudança `marca-univag-na-producao`, ainda aberta naquele repositório, prepara para essa apresentação a identidade da UNIVAG. Segundo os slides do pitch (versão 3, de 09/12/2026), a aplicação está no ar em `esclari.com.br/univag`. Onde a aplicação roda na feira: [a preencher — grupo].
 
 ## Vídeos
 
@@ -81,7 +86,6 @@ Quadro 12.1 — Vídeos do projeto
 | Vídeo | Link |
 | --- | --- |
 | Pitch (ideia inicial) | [a preencher — grupo] |
-| Demonstração do protótipo | [a preencher — grupo] |
 | Demonstração do produto (gerada pelo roteiro do repositório do código) | [a preencher — grupo] |
 | Apresentação final | [a preencher — grupo] |
 
@@ -96,7 +100,7 @@ Quadro 12.2 — Materiais da Feira de Projetos
 | Material | Link ou situação |
 | --- | --- |
 | Banner | [a preencher — grupo] |
-| Slides | Os de 14/10/2026 estão em [`presentation/`](../presentation/README.md); os finais: [a preencher — grupo] |
-| Aplicação em funcionamento | Código em [Bitforgee/Esclari](https://github.com/Bitforgee/Esclari); endereço da instalação: [a preencher — grupo] |
+| Slides | `esclari-pitch.pdf` (pré-banca, novembro de 2026) e `pitch-esclari-v3.pdf` (09/12/2026), no Drive do grupo; link: [a preencher — grupo] |
+| Aplicação em funcionamento | Código em [Bitforgee/Esclari](https://github.com/Bitforgee/Esclari); no ar em `esclari.com.br/univag`, segundo o pitch v3; instalação da feira: [a preencher — grupo] |
 
 Fonte: elaborado pelos autores (2026).

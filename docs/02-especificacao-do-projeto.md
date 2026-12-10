@@ -116,7 +116,7 @@ Quadro 2.2 — Requisitos funcionais
 
 Fonte: elaborado pelos autores com base na especificação de regras de negócio do projeto e no código do produto (2026).
 
-Os requisitos funcionais foram renumerados nesta versão, e os requisitos não funcionais, as regras de negócio e as transições do chamado foram reescritos. O Quadro 2.3 mostra, para cada identificador da versão anterior, o identificador novo e o que mudou. O protótipo em `src/prototipo/`, as pesquisas e os relatórios guardam a numeração da época em que foram escritos e não foram alterados.
+Os requisitos funcionais foram renumerados nesta versão, e os requisitos não funcionais, as regras de negócio e as transições do chamado foram reescritos. O Quadro 2.3 mostra, para cada identificador da versão anterior, o identificador novo e o que mudou. As pesquisas e os relatórios guardam a numeração da época em que foram escritos e não foram alterados.
 
 Quadro 2.3 — Correspondência entre os identificadores antigos e novos
 

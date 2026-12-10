@@ -91,10 +91,6 @@ dotnet run --project Esclari.Api -- instituicao criar --slug demo --nome "Instit
 
 **Usuário de demonstração.** Com a API no contêiner, `npm --prefix web run e2e:preparar` cria as instituições `demo` e `e2e` (a segunda é a dos testes ponta a ponta), cada uma com um administrador fictício: `Admin Demo`, CPF `12345678909` (só o formato é válido; não pertence a pessoa nenhuma) e e-mail `admin@demo.esclari`. Não há senha pronta: o link para criar a senha chega ao Mailpit, a caixa de e-mail de desenvolvimento, em `http://localhost:8025`. Depois de criar a senha, a instituição `demo` abre em `http://localhost:8080/demo` (ou em `http://localhost:5173/demo`, com o servidor de desenvolvimento). Os testes automatizados estão descritos no capítulo 8.
 
-## Protótipo (histórico)
-
-Antes do produto, o grupo construiu um protótipo visual em HTML, CSS e JavaScript puros, com Bootstrap e dados simulados, que roda só no navegador e valida o fluxo completo com o cliente. Ele continua em `src/prototipo/` e publicado em <https://bitforgee.github.io/prototipo-v1-one/>, e as instruções para rodá-lo estão em [`src/README.md`](../src/README.md). Em 20/10/2026, as suítes do protótipo tinham 67 testes de unidade e de integração, 20 cenários de navegação e 20 verificações ponta a ponta, todos aprovados (capítulo 9, seção "Histórico do protótipo"). No protótipo, a triagem era um setor marcado nos dados de demonstração; no produto, o chamado sem regra segue o fluxo geral (RF-502). O protótipo não tem back-end, autenticação real nem inteligência artificial: o assistente compara palavras-chave com os artigos.
-
 ## Repositório
 
-A documentação e o protótipo ficam neste repositório, e o código do produto fica em [Bitforgee/Esclari](https://github.com/Bitforgee/Esclari).
+A documentação fica neste repositório, e o código do produto (API e front-end) fica em [Bitforgee/Esclari](https://github.com/Bitforgee/Esclari).

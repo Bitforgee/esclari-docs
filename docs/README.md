@@ -1,6 +1,6 @@
 # Documentação do Esclari (BitForge)
 
-Documentação do Projeto Extensionista Integrador IV, organizada como o template de projeto da PUC Minas (`ICEI-PUC-Minas-PMV-ADS/IntApplicationProject-Template`), com as correções pedidas pelo professor nas aulas. Os arquivos estão em Markdown; o documento final nas normas da ABNT será montado a partir deles, na estrutura do Apêndice D.5 do manual do PEI (tabela no fim desta página). O código do produto fica no repositório [Bitforgee/Esclari](https://github.com/Bitforgee/Esclari); o protótipo e as fontes dos diagramas, em [`src/`](../src/README.md); e as apresentações em [`presentation/`](../presentation/README.md).
+Documentação do Projeto Extensionista Integrador IV, organizada como o template de projeto da PUC Minas (`ICEI-PUC-Minas-PMV-ADS/IntApplicationProject-Template`), com as correções pedidas pelo professor nas aulas. Os arquivos estão em Markdown; o documento final nas normas da ABNT será montado a partir deles, na estrutura do Apêndice D.5 do manual do PEI (tabela no fim desta página). O código do produto fica no repositório [Bitforgee/Esclari](https://github.com/Bitforgee/Esclari); as fontes dos diagramas, em [`src/`](../src/README.md); e as apresentações em [`presentation/`](../presentation/README.md).
 
 **Entrega atual:** [Relatório periódico 3 (RP3)](relatorios-periodicos/rp3.md).
 
@@ -27,7 +27,7 @@ Documentação do Projeto Extensionista Integrador IV, organizada como o templat
 | Pasta | O que guarda |
 | --- | --- |
 | `diagramas/` | Imagens PNG dos diagramas; a fonte editável de cada uma, em PlantUML (`.puml`), fica em `src/diagramas/` |
-| `figuras/` | `figuras/sistema/`: capturas de tela do produto, na instituição `demo`, em 09/12/2026, citadas nos capítulos 04 e 06; `figuras/telas/`: telas do protótipo, histórico (nenhum capítulo a cita) |
+| `figuras/` | `figuras/sistema/`: capturas de tela do produto, na instituição `demo`, em 09/12/2026, citadas nos capítulos 04 e 06 |
 | `pesquisas/` | Visão do produto, pesquisa de mercado, refinamento do nome, roteiro da entrevista e *roadmap*, copiados sem alteração do repositório do protótipo |
 | `acompanhamento/` | [Feedback do cliente](acompanhamento/feedback-cliente.md), atas (`atas/`, modelo em `modelo-ata.md`) e relatórios semanais (`relatorios-semanais/`); cópias nomeadas `AAAA-MM-DD.md` |
 | `relatorios-periodicos/` | Relatórios periódicos enviados pelo AVA |
@@ -81,7 +81,7 @@ Toda figura dos capítulos está em um destes dois grupos. Os diagramas têm a f
 
 ### Capturas de tela do produto
 
-Capturas do Esclari na instituição `demo`, em 09/12/2026. A pasta `figuras/telas/`, com as telas do protótipo, é histórica e nenhum capítulo a cita.
+Capturas do Esclari na instituição `demo`, em 09/12/2026.
 
 | Arquivo | Capítulo | Figura |
 | --- | --- | --- |

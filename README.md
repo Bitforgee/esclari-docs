@@ -23,8 +23,7 @@ Em 09/12/2026, o projeto está assim:
 | Artefato | O que existe |
 | --- | --- |
 | Documentação | Capítulos 00 a 13 em [`docs/`](docs/README.md): contexto, requisitos (RF, RNF e regras de negócio), 44 casos de uso especificados, arquitetura, diagramas, interface e testes. O [Apêndice A](docs/apendice-a-alem-do-mvp.md) descreve o que o código já traz além do produto mínimo viável. A [versão 1 do documento ABNT](docs/requisitos-abnt-v1/README.md), de 02/10/2026, fica arquivada. |
-| Protótipo | Registro histórico da fase de validação: protótipo visual navegável, com dados simulados, publicado em <https://bitforgee.github.io/prototipo-v1-one/>. Código em [`src/prototipo/`](src/prototipo/README.md); 67 testes unitários e de integração, 20 cenários de navegação e 20 verificações ponta a ponta passando. |
-| Produto (API e front-end) | O código fica no repositório [Bitforgee/Esclari](https://github.com/Bitforgee/Esclari), que traz as instruções de execução e de teste. A mudança `marca-univag-na-producao`, ainda aberta nesse repositório, prepara a identidade da UNIVAG para a apresentação de 09/12/2026; onde a aplicação roda e o endereço dela: [a preencher — grupo]. |
+| Produto (API e front-end) | O código fica no repositório [Bitforgee/Esclari](https://github.com/Bitforgee/Esclari), que traz as instruções de execução e de teste. A mudança `marca-univag-na-producao`, ainda aberta nesse repositório, prepara a identidade da UNIVAG para a apresentação de 09/12/2026; segundo os slides do pitch (versão 3, de 09/12/2026), a aplicação está no ar em `esclari.com.br/univag`; onde ela roda na feira: [a preencher — grupo]. |
 
 O produto mínimo viável cobre, de ponta a ponta: identidade e acesso, base de conhecimento, assistente, conversa que vira chamado, fluxos de atendimento, atendimento, histórico auditável e indicadores. O recorte está na [Documentação de contexto](docs/01-documentacao-de-contexto.md). O que o código traz além do MVP (o console do operador da plataforma, a aparência por instituição, a entrada pelo Moodle, o servidor MCP e o Google Gemini como provedor de IA) está no [Apêndice A](docs/apendice-a-alem-do-mvp.md).
 
@@ -42,21 +41,7 @@ O produto mínimo viável cobre, de ponta a ponta: identidade e acesso, base de 
 
 ## Instruções de Instalação, Execução e Acesso
 
-**Acesso rápido (protótipo)**
-
-* URL: <https://bitforgee.github.io/prototipo-v1-one/>
-* Ambiente: GitHub Pages, com dados demonstrativos guardados no próprio navegador
-* Acesso: não há senha; na tela inicial, escolha o perfil Aluno, Atendente ou Administrador
-
-**Execução local**
-
-Com o Node.js instalado, a partir da raiz do repositório:
-
-```bash
-node src/prototipo/tests/static-server.mjs 4178   # protótipo em http://localhost:4178
-```
-
-Todas as instruções, incluindo as suítes de teste do protótipo, estão em [`src/README.md`](src/README.md).
+As instruções de instalação, execução e teste do produto estão no README do repositório [Bitforgee/Esclari](https://github.com/Bitforgee/Esclari). As fontes dos diagramas e como gerar as imagens deles estão em [`src/README.md`](src/README.md).
 
 # Documentação
 
@@ -86,7 +71,7 @@ Material de apoio:
 # Código
 
 * [Código do produto](https://github.com/Bitforgee/Esclari) (API e front-end)
-* [Protótipo e fontes dos diagramas](src/README.md)
+* [Fontes dos diagramas](src/README.md)
 
 # Apresentação
 

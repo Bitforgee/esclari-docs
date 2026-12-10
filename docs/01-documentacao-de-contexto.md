@@ -6,7 +6,7 @@ Este capítulo explica por que o Esclari existe antes de dizer o que ele faz. A 
 
 Esta documentação registra o ambiente do cliente, o problema que ele enfrenta e a solução que o grupo propõe: o Esclari (BitForge). BitForge é o grupo, Esclari é o produto, e o UNIVAG é a primeira instituição cliente. O trabalho é desenvolvido no Projeto Extensionista Integrador IV do Curso Superior de Tecnologia em Análise e Desenvolvimento de Sistemas do UNIVAG (UNIVAG, 2026).
 
-O texto faz parte da entrega do Relatório Periódico 3 (RP3), que pede a documentação dos requisitos com diagramas, o protótipo e o retorno do cliente. Ele serve de base para o protótipo, para a implementação e para a avaliação do piloto.
+O texto faz parte da entrega do Relatório Periódico 3 (RP3), que pede a documentação dos requisitos com diagramas, o protótipo e o retorno do cliente. O protótipo foi uma versão antiga, substituída pelo produto; o fluxo principal e as telas do Esclari estão no capítulo [Projeto de interface](04-projeto-de-interface.md). Este texto serve de base para a implementação e para a avaliação do piloto.
 
 A documentação tem três leitores:
 
@@ -68,7 +68,7 @@ Documentar o ambiente do cliente, a coordenação dos cursos de tecnologia do UN
 
 1. Levantar com a coordenação a situação atual do atendimento e registrar a linha de base de volume e de tempo (Quadro 1.1).
 2. Especificar os requisitos funcionais e não funcionais do produto mínimo viável, cada requisito funcional ligado a uma regra de negócio, e os casos de uso ([Especificação do projeto](02-especificacao-do-projeto.md)).
-3. Prototipar o fluxo principal e publicar o protótipo navegável ([Projeto de interface](04-projeto-de-interface.md)).
+3. Descrever o fluxo principal e as telas do produto ([Projeto de interface](04-projeto-de-interface.md)). O protótipo visual que o grupo fez antes foi uma versão antiga, substituída pelo produto.
 4. Validar com a coordenação as premissas Q5 a Q19 (Quadro 1.4) e trocar cada premissa pela resposta recebida.
 5. Definir como medir o piloto, comparando os indicadores do Esclari com a linha de base (Quadro 1.2).
 

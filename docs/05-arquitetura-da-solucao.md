@@ -50,7 +50,7 @@ Além do produto mínimo viável, o código também traz a área do operador da 
 
 Um exemplo mostra o caminho de uma pergunta (Figuras 5.4 e 5.5). O aluno escreve no front-end, que envia a mensagem à API. A API confere a sessão e o limite de mensagens, mascara o texto, gera o *embedding* da pergunta, busca no PostgreSQL os cinco trechos mais próximos entre as fontes vigentes e consulta o provedor de IA. Se a resposta passa na conferência, a API grava a mensagem e uma cópia da resposta exibida (RF-209) e devolve a resposta ao front-end em JSON. Se o aluno pedir um atendente, a API abre o chamado com o protocolo ESC-NNNNNN, define o setor pelo fluxo da categoria (RF-501) e registra o evento no histórico.
 
-O código do produto (API e front-end) fica no repositório [Bitforgee/Esclari](https://github.com/Bitforgee/Esclari). O protótipo visual (capítulo 4, código em `src/prototipo/`) não segue esta arquitetura: ele roda só no navegador, com dados simulados no `localStorage`, sem back-end, sem IA e sem autenticação real.
+O código do produto (API e front-end) fica no repositório [Bitforgee/Esclari](https://github.com/Bitforgee/Esclari).
 
 ## Diagramas de sequência
 
@@ -233,17 +233,12 @@ As fontes editáveis dos diagramas, em PlantUML, ficam em `src/diagramas/`: `cla
 
 ## Tecnologias utilizadas
 
-O Quadro 5.2 lista as tecnologias do protótipo visual, as do produto implementado e as ferramentas de documentação. As versões do produto são as dos arquivos `Esclari.Api.csproj`, `Esclari.Api.Tests.csproj`, `web/package.json`, `docker-compose.yml` e `Dockerfile` do repositório do produto, no *commit* `65fa99d`. Só entram tecnologias que o código usa.
+O Quadro 5.2 lista as tecnologias do produto implementado e as ferramentas de documentação. As versões do produto são as dos arquivos `Esclari.Api.csproj`, `Esclari.Api.Tests.csproj`, `web/package.json`, `docker-compose.yml` e `Dockerfile` do repositório do produto, no *commit* `65fa99d`. Só entram tecnologias que o código usa.
 
 Quadro 5.2 — Tecnologias utilizadas
 
 | Camada | Tecnologia | Uso |
 | --- | --- | --- |
-| Protótipo visual | HTML5 semântico | Estrutura das telas |
-| Protótipo visual | CSS3 | *Design tokens*, temas claro e escuro e *layout* responsivo |
-| Protótipo visual | JavaScript ES6+, com módulos nativos e sem *framework* | Navegação, regras simuladas e dados no `localStorage` do navegador |
-| Protótipo visual | Bootstrap 5.3.3 e Bootstrap Icons 1.11.3, em arquivos locais | Componentes e ícones; o protótipo funciona *offline*, sem CDN |
-| Testes do protótipo | Node.js (só a biblioteca padrão) e Google Chrome em modo *headless* | Testes unitários, de integração, de navegação, ponta a ponta, de console e de acessibilidade |
 | Front-end | React 19.3.1, TypeScript 6.0.3 e Vite 8.3.5 | SPA/PWA instalável (RNF-01) |
 | Front-end (PWA) | vite-plugin-pwa 2.0.0 e Workbox 7.4.1 (core, precaching e routing) | Manifesto e *service worker* próprio (`sw.ts`, modo `injectManifest`) |
 | Front-end (dados e rotas) | TanStack Query 5.105.3, TanStack Table 8.21.3, React Router 8.5.1, React Hook Form 7.91.0 e Zod 4.6.7 | Consultas à API, tabelas, rotas e validação de formulários |
@@ -261,8 +256,7 @@ Quadro 5.2 — Tecnologias utilizadas
 | Testes do produto | xUnit v3 3.2.2 e Microsoft.NET.Test.Sdk 18.11.0; Vitest 5.0.5, Testing Library (react 16.3.3, user-event 14.6.8 e jest-dom 7.0.1), jsdom 30.1.3 e Playwright 1.64.1 | Testes do back-end e do front-end |
 | Build e contêineres | Node 24 (Alpine), SDK .NET 10 e ASP.NET 10, em um Dockerfile de três estágios; Docker Compose | Compilação e execução local |
 | Documentação e diagramas | Markdown e PlantUML | Documentos e diagramas, com a fonte de cada diagrama em `src/diagramas/` |
-| Versionamento e publicação | Git, GitHub, GitHub Actions e GitHub Pages | Repositórios públicos (RNF-10) e publicação do protótipo |
-| Ambiente de desenvolvimento | Kiro IDE | Desenvolvimento do protótipo visual |
+| Versionamento | Git e GitHub | Repositórios públicos (RNF-10) |
 
 Fonte: elaborado pelos autores (2026).
 
@@ -333,13 +327,11 @@ O acesso por MCP, que fica além do MVP, tem um limite próprio de 60 requisiç�
 
 ## Hospedagem
 
-O protótipo visual está publicado no GitHub Pages, em <https://bitforgee.github.io/prototipo-v1-one/>. A publicação é automática, pelo *workflow* do GitHub Actions `.github/workflows/deploy-pages.yml` do repositório `prototipo-v1-one`. Ele roda a cada *push* na branch `main` que altere a pasta `prototipo-visual/` ou o próprio *workflow*, e também pode ser disparado manualmente. Só a pasta `prototipo-visual/` é publicada; a documentação fica no repositório, mas não vira página do site. Como o protótipo não tem back-end, um serviço de arquivos estáticos como o GitHub Pages basta para ele.
-
-O código do produto (API e front-end) fica no repositório [Bitforgee/Esclari](https://github.com/Bitforgee/Esclari). Este repositório guarda a documentação e o protótipo, em `src/prototipo/` (RNF-10). O repositório `Bitforgee/prototipo-v1-one` continua no GitHub só para publicar o site do protótipo.
+O código do produto (API e front-end) fica no repositório [Bitforgee/Esclari](https://github.com/Bitforgee/Esclari), e este repositório guarda a documentação (RNF-10).
 
 O produto roda em um só contêiner de aplicação, como mostra a Figura 5.2. O `Dockerfile` do repositório do produto tem três estágios: o primeiro compila o front-end com o Node 24; o segundo publica a API com o SDK do .NET 10; e a imagem final, `aspnet:10.0`, junta a API e a aplicação compilada em `wwwroot` e escuta na porta 8080. O `docker-compose.yml` sobe esse contêiner junto com o PostgreSQL, o MinIO, o Mailpit e o Docling, e serve de ambiente de desenvolvimento e de demonstração; ele não é a configuração de produção.
 
-A produção precisa definir as variáveis de configuração que a API lê do ambiente. Os nomes são `ConnectionStrings__Esclari` (o banco), `App__UrlBase` (o endereço público), `Smtp__*` (servidor, porta, usuário, senha e remetente do e-mail), `Armazenamento__*` (endereço, *bucket* e credenciais do armazenamento S3), `Llm__*` (endereço, chave, modelo de conversa e modelo de *embeddings* do provedor de IA), `Push__*` (as chaves VAPID e o assunto do Web Push) e, para ler PDF digitalizado, `Docling__Url`. Os valores ficam fora do repositório e desta documentação. A hospedagem de produção do front-end, da API e do banco ainda não foi definida: [a preencher pelo grupo]. O marco de 20/11, em que a aplicação ficaria disponível para a banca, vem do calendário da disciplina (capítulo 03).
+A produção precisa definir as variáveis de configuração que a API lê do ambiente. Os nomes são `ConnectionStrings__Esclari` (o banco), `App__UrlBase` (o endereço público), `Smtp__*` (servidor, porta, usuário, senha e remetente do e-mail), `Armazenamento__*` (endereço, *bucket* e credenciais do armazenamento S3), `Llm__*` (endereço, chave, modelo de conversa e modelo de *embeddings* do provedor de IA), `Push__*` (as chaves VAPID e o assunto do Web Push) e, para ler PDF digitalizado, `Docling__Url`. Os valores ficam fora do repositório e desta documentação. Segundo os slides do pitch (versão 3, de 09/12/2026), a aplicação da Univag está no ar em `esclari.com.br/univag`; onde ficam hospedados o front-end, a API e o banco: [a preencher — grupo]. O marco de 20/11, em que a aplicação ficaria disponível para a banca, vem do calendário da disciplina (capítulo 03).
 
 O código registra *logs* estruturados pelo `ILogger` (provedor, duração, *tokens* e motivo do `sem_base`), mas não tem métrica, rastreamento nem alerta; a observabilidade fica para depois do piloto.
 

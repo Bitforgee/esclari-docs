@@ -1,50 +1,25 @@
 # Instruções de utilização
 
-Esta pasta do Esclari (BitForge) guarda o protótipo e as fontes dos diagramas. O código do produto (API e front-end) fica no repositório [Bitforgee/Esclari](https://github.com/Bitforgee/Esclari).
+Esta pasta do Esclari (BitForge) guarda as fontes dos diagramas. O código do produto (API e front-end) fica no repositório [Bitforgee/Esclari](https://github.com/Bitforgee/Esclari).
 
 | Pasta | Conteúdo | Situação |
 | --- | --- | --- |
 | [Bitforgee/Esclari](https://github.com/Bitforgee/Esclari) | API e front-end do produto | Fora deste repositório |
 | [`src/diagramas/`](./diagramas/) | Fontes PlantUML (`.puml`) dos diagramas da documentação; as imagens PNG ficam em [`docs/diagramas/`](../docs/diagramas/) | 29 diagramas |
-| [`src/prototipo/`](./prototipo/README.md) | Protótipo visual navegável em HTML, CSS e JavaScript, com dados simulados e sem back-end | Registro histórico da fase de validação, publicado em <https://bitforgee.github.io/prototipo-v1-one/> |
 
 Todos os comandos abaixo rodam a partir da raiz do repositório.
-
-## Pré-requisitos
-
-- Node.js, para o servidor estático e os testes do protótipo.
-- Google Chrome ou Microsoft Edge, para os testes do protótipo.
 
 ## Código do produto
 
 A API e o front-end ficam no repositório [Bitforgee/Esclari](https://github.com/Bitforgee/Esclari), com as instruções de execução e de teste no README dele.
 
-## Protótipo
+## Diagramas
 
-O protótipo é um registro histórico da fase de validação.
-
-O protótipo publicado abre direto no navegador, no computador ou no celular: <https://bitforgee.github.io/prototipo-v1-one/>.
-
-Para rodar no próprio computador, suba o servidor estático:
+O PNG de cada diagrama fica em [`docs/diagramas/`](../docs/diagramas/), com o mesmo nome da fonte, e não se edita à mão: muda-se o `.puml` e gera-se o PNG de novo, no PlantUML local (porta 8085; ver o [índice da documentação](../docs/README.md)):
 
 ```bash
-node src/prototipo/tests/static-server.mjs 4178
+curl -X POST --data-binary @src/diagramas/<nome>.puml -H "Content-Type: text/plain; charset=utf-8" http://localhost:8085/png -o docs/diagramas/<nome>.png
 ```
-
-Depois, abra `http://localhost:4178` e escolha um perfil: Aluno, Atendente ou Administrador.
-
-Com o servidor ativo, rode os testes em outro terminal:
-
-```bash
-node src/prototipo/tests/run-headless.mjs          # unitários e integração (67 testes)
-node src/prototipo/tests/smoke-app.mjs             # navegação (20 cenários)
-node src/prototipo/tests/console-check.mjs         # erros de JavaScript
-node src/prototipo/tests/a11y-check.mjs            # acessibilidade estrutural
-node src/prototipo/tests/e2e.mjs                   # ponta a ponta; rode sozinho
-node src/prototipo/tests/reclassificar-closed.mjs  # regressão do defeito D1
-```
-
-Os resultados dos testes do protótipo estão na seção "Histórico do protótipo" do [registro de testes de software](../docs/09-registro-de-testes-de-software.md). Os detalhes do protótipo estão no [README do protótipo](prototipo/README.md).
 
 # Histórico de versões
 
@@ -52,7 +27,7 @@ Os resultados dos testes do protótipo estão na seção "Histórico do protóti
 
 ### Adicionado
 
-- Protótipo visual em `src/prototipo/`, trazido do repositório `prototipo-v1-one` (commit `e10c6d3`, a versão publicada).
+- Protótipo visual em `src/prototipo/`, trazido do repositório `prototipo-v1-one` (commit `e10c6d3`, a versão que estava publicada).
 
 ### Alterado
 
@@ -69,4 +44,4 @@ Os resultados dos testes do protótipo estão na seção "Histórico do protóti
 
 ### Adicionado
 
-- Protótipo visual navegável publicado no GitHub Pages.
+- Protótipo visual navegável, a primeira versão do grupo (hoje fora do ar, substituída pelo produto).

@@ -217,10 +217,6 @@ Fonte: captura do sistema (instituição demo), 09/12/2026.
 
 O grupo não declara conformidade com a WCAG 2.2 AA. Os controles acima foram conferidos no código e nas capturas, e a conformidade só se declara depois de teste manual com leitor de tela e de auditoria, que este documento não registra.
 
-## Protótipo (histórico)
-
-O protótipo visual navegável, publicado no GitHub Pages e guardado em `src/prototipo/`, foi a primeira versão da interface, só com HTML, CSS e JavaScript e dados fictícios. Ele tinha padrões próprios de cores e de layout, e os relatórios de reformulação visual, de responsividade e de homologação dele valem só para ele. O padrão deste capítulo é o do produto, e o capítulo 4 descreve o protótipo como etapa histórica.
-
 ## Como o front-end reaproveita a identidade
 
 O front-end do produto é a própria implementação deste padrão, e não um artefato paralelo. A identidade chega a ele por quatro caminhos: os tokens de cor, de raio e de fonte ficam em `web/src/index.css` e viram as classes do Tailwind; os logotipos e os ícones ficam em `web/public/marca/` e `web/public/icons/`; os temas são aplicados por classes na tag `<html>` pelo `ThemeProvider`; e a cor, o logotipo e o ícone de cada instituição vêm da consulta pública da instituição e entram pela variável `--marca` e pelas imagens, com a marca do Esclari como padrão. Quem criar uma tela nova usa os componentes de `web/src/ui/` e os tokens, sem cores fixas.

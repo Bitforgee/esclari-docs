@@ -323,17 +323,13 @@ Figura 4.33 — Menu "Gerir" no celular
 
 Fonte: captura do sistema (instituição demo), 09/12/2026.
 
-## Protótipo (histórico)
-
-Antes do produto, o grupo fez um protótipo visual navegável, só com front-end e dados fictícios guardados no navegador, para demonstrar o fluxo de ponta a ponta e validá-lo com o cliente. O protótipo está publicado no GitHub Pages, no endereço <https://bitforgee.github.io/prototipo-v1-one/>, e o código está neste repositório, em [`src/prototipo/`](../src/prototipo/), copiado da versão publicada (commit `e10c6d3` do repositório `Bitforgee/prototipo-v1-one`). Ele fica como registro da etapa de prototipação e não é o produto: o assistente dele não usa inteligência artificial, e as permissões são simuladas no navegador. As telas deste capítulo são as do produto.
-
 ## Validação com o cliente
 
 O professor orientou, na aula de 06/10/2026, que cada grupo se sente com as pessoas do cliente e apresente o que fez, em vez de apenas enviar. Segundo ele, a proposta deve ser validada antes de avançar para o desenvolvimento.
 
 O roadmap do projeto prevê testes de usabilidade com tarefas reais, como "descubra como emitir seu atestado", sem explicar a interface ao usuário. Esses testes ainda não foram feitos.
 
-Até a data deste documento, os arquivos do projeto não registram a apresentação do protótipo nem do produto à coordenação. A validação com o cliente continua pendente.
+Até a data deste documento, os arquivos do projeto não registram a apresentação do Esclari à coordenação. A validação com o cliente continua pendente.
 
 - Data da apresentação à coordenação: [a preencher pelo grupo]
 - Participantes: [a preencher pelo grupo]
